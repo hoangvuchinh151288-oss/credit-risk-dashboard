@@ -1,14 +1,15 @@
 {
  "source": "ttcagris.com.vn — Quan hệ nhà đầu tư › Công bố thông tin (Định kỳ, Bất thường)",
  "source_urls": [
+  "https://ttcagris.com.vn/quan-he-nha-dau-tu/cong-bo-thong-tin?year=2026&cate=2",
   "https://ttcagris.com.vn/quan-he-nha-dau-tu/cong-bo-thong-tin?year=2026&cate=3",
-  "https://ttcagris.com.vn/quan-he-nha-dau-tu/cong-bo-thong-tin?year=2026&cate=2"
+  "https://ttcagris.com.vn/quan-he-nha-dau-tu/cong-bo-thong-tin?year=2025&cate=2",
+  "https://ttcagris.com.vn/quan-he-nha-dau-tu/cong-bo-thong-tin?year=2025&cate=3"
  ],
- "checked_at": "2026-12-12T16:30+07:00",
- "updated_at": "2026-12-12T16:30+07:00",
- "new_in_last_run": 127,
- "count": 127,
- "note": "Bản khởi tạo: chép tay từ trang IR ngày 12/12/2026 (Bất thường từ 25/03, Định kỳ cả năm 2026). Lần chạy tự động đầu tiên sẽ bổ sung phần còn lại.",
+ "checked_at": "2026-12-12T16:37+07:00",
+ "updated_at": "2026-12-12T16:37+07:00",
+ "new_in_last_run": 155,
+ "count": 282,
  "items": [
   {
    "date": "01/12/2026",
@@ -161,6 +162,13 @@
    "date": "24/09/2026",
    "time": "04:16 CH",
    "title": "CBTT Định kỳ của Doanh nghiệp phát hành Trái phiếu - Tình hình thực hiện các cam kết với người sở hữu trái phiếu Niên độ 2025-2026",
+   "link": "https://ttcagris.com.vn/media/Quan%20he%20nha%20dau%20tu/20260922%20-%20SBT%20-%20CBTT%20tinh%20hinh%20thuc%20hiem%20cam%20ket%20ND2526.pdf",
+   "cat_src": "Định kỳ"
+  },
+  {
+   "date": "24/09/2026",
+   "time": "04:16 CH",
+   "title": "CBTT Định kỳ của Doanh nghiệp phát hành Trái phiếu - Tình hình thực hiện các cam kết với người sở hữu trái phiếu Niên độ 2025-2026",
    "link": "https://ttcagris.com.vn/media/Quan%20he%20nha%20dau%20tu/20260922%20-%20SBT%20-%20CBTT%20tinh%20hinh%20thuc%20hiem%20cam%20ket%20ND2526.pdf",
    "cat_src": "Định kỳ"
   },
@@ -571,6 +579,13 @@
    "cat_src": "Bất thường"
   },
   {
+   "date": "05/06/2026",
+   "time": "08:54 SA",
+   "title": "CBTT Nghị quyết HĐQT thông qua kết quả đăng ký mua và nộp tiền mua TPCĐ ra công chúng tính đến ngày 05/05/2026 và thông qua phương án xử lý số trái phiếu còn lại chưa phân phối hết của đợt chào bán",
+   "link": "https://ttcagris.com.vn/media/20260605%20-%20SBT%20-%20CBTT%20NQ%20HDQT%20thong%20qua%20KQPH%20TPC%C4%90%20den%20het%205.5%20va%20thong%20qua%20PA%20xu%20ly%20TP%20chua%20phan%20phoi%20het.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
    "date": "02/06/2026",
    "time": "05:35 CH",
    "title": "Thông báo ngày đăng ký cuối cùng thực hiện quyền nhận cổ tức bằng tiền cho cổ đông sở hữu cổ phiếu ưu đãi",
@@ -684,6 +699,13 @@
   },
   {
    "date": "07/05/2026",
+   "time": "04:16 CH",
+   "title": "Công văn UBCKNN về tài liệu báo cáo kết quả phát hành cổ phiếu để trả cổ tức NĐ 2024-2025",
+   "link": "https://ttcagris.com.vn/media/20260507%20-%20SBT%20-%20CBTT%20cong%20van%20SSC%20ve%20tai%20lieu%20BCKQ%20PHCP%20tra%20co%20tuc%2024-25..pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "07/05/2026",
    "time": "04:04 CH",
    "title": "Thông báo ngày đăng ký cuối cùng để thực hiện quyền chi trả lãi kỳ 06 của trái phiếu riêng lẻ mã SBT12402",
    "link": "https://ttcagris.com.vn/media/20260507%20-%20SBT%20-%20Thong%20bao%20NDKCC%20chi%20tra%20lai%20ky%2006%20TP%20SBT12402..pdf",
@@ -698,8 +720,22 @@
   },
   {
    "date": "29/04/2026",
+   "time": "05:21 CH",
+   "title": "Công bố thông tin hồ sơ báo cáo kết quả phát hành cổ phiếu để trả cổ tức NĐ 2024-2025",
+   "link": "https://ttcagris.com.vn/media/20260429%20-%20SBT%20-%20Cong%20van%20CBTT%20KQPH%20CP%20tra%20co%20tuc%2024-25.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "29/04/2026",
    "time": "05:20 CH",
    "title": "Nghị quyết HĐQT thông qua tăng vốn điều lệ",
+   "link": "https://ttcagris.com.vn/media/20260429%20-%20SBT%20-%20NQ%20HDQT%20thong%20qua%20tang%20VDL.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "29/04/2026",
+   "time": "05:20 CH",
+   "title": "Nghị quyết HĐQT thông qua tăng vốn điều lệ",
    "link": "https://ttcagris.com.vn/media/20260429%20-%20SBT%20-%20NQ%20HDQT%20thong%20qua%20tang%20VDL.pdf",
    "cat_src": "Bất thường"
   },
@@ -712,6 +748,13 @@
   },
   {
    "date": "29/04/2026",
+   "time": "05:13 CH",
+   "title": "Nghị quyết HĐQT thông qua kết quả phát hành cổ phiếu để trả cổ tức NĐ 2024-2025",
+   "link": "https://ttcagris.com.vn/media/20260429%20-%20SBT%20-%20NQ%20HDQT%20thong%20qua%20BCKQPH%20CP%20tra%20co%20tuc%2024-25.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "29/04/2026",
    "time": "05:12 CH",
    "title": "Báo cáo kết quả đợt phát hành cổ phiếu để trả cổ tức NĐ 2024-2025",
    "link": "https://ttcagris.com.vn/media/20260429%20-%20SBT%20-%20Bao%20cao%20KQPH%20CP%20tra%20co%20tuc%2024-25.pdf",
@@ -719,8 +762,22 @@
   },
   {
    "date": "29/04/2026",
+   "time": "05:12 CH",
+   "title": "Báo cáo kết quả đợt phát hành cổ phiếu để trả cổ tức NĐ 2024-2025",
+   "link": "https://ttcagris.com.vn/media/20260429%20-%20SBT%20-%20Bao%20cao%20KQPH%20CP%20tra%20co%20tuc%2024-25.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "29/04/2026",
    "time": "05:11 CH",
    "title": "Thông báo thay đổi số lượng cổ phiếu có quyền biểu quyết",
+   "link": "https://ttcagris.com.vn/media/20260429%20-%20SBT%20-%20Thong%20bao%20thay%20doi%20SLCP%20bieu%20quyet.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "29/04/2026",
+   "time": "05:11 CH",
+   "title": "Thông báo thay đổi số lượng cổ phiếu có quyền biểu quyết",
    "link": "https://ttcagris.com.vn/media/20260429%20-%20SBT%20-%20Thong%20bao%20thay%20doi%20SLCP%20bieu%20quyet.pdf",
    "cat_src": "Bất thường"
   },
@@ -754,6 +811,13 @@
   },
   {
    "date": "07/04/2026",
+   "time": "03:50 CH",
+   "title": "Thông báo về ngày đăng ký cuối cùng để thực hiện quyền nhận cổ tức bằng cổ phiếu NĐ 2024-2025",
+   "link": "https://ttcagris.com.vn/media/20260407%20-%20SBT%20-%20Thong%20bao%20NDKCC%20THQ%20nhan%20co%20tuc%20bang%20co%20phieu%20ND%2024-25.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "07/04/2026",
    "time": "03:40 CH",
    "title": "CBTT Nghị quyết HĐQT thông qua ngày đăng ký cuối cùng để thực hiện quyền nhận cổ tức bằng cổ phiếu NĐ 2024-2025",
    "link": "https://ttcagris.com.vn/media/20260407%20-%20SBT%20-%20CBTT%20NQ%20HDQT%20ve%20NDKCC%20THQ%20nhan%20co%20tuc%20co%20phieu%20ND%2024-25.pdf",
@@ -761,8 +825,22 @@
   },
   {
    "date": "07/04/2026",
+   "time": "03:40 CH",
+   "title": "CBTT Nghị quyết HĐQT thông qua ngày đăng ký cuối cùng để thực hiện quyền nhận cổ tức bằng cổ phiếu NĐ 2024-2025",
+   "link": "https://ttcagris.com.vn/media/20260407%20-%20SBT%20-%20CBTT%20NQ%20HDQT%20ve%20NDKCC%20THQ%20nhan%20co%20tuc%20co%20phieu%20ND%2024-25.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "07/04/2026",
    "time": "03:38 CH",
    "title": "Thông báo về việc phát hành cổ phiếu để trả cổ tức NĐ 2024-2025",
+   "link": "https://ttcagris.com.vn/media/20260407%20-%20SBT%20-%20Thong%20bao%20phat%20hanh%20co%20phieu%20tra%20co%20tuc%20nien%20do%2024-25.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "07/04/2026",
+   "time": "03:38 CH",
+   "title": "Thông báo về việc phát hành cổ phiếu để trả cổ tức NĐ 2024-2025",
    "link": "https://ttcagris.com.vn/media/20260407%20-%20SBT%20-%20Thong%20bao%20phat%20hanh%20co%20phieu%20tra%20co%20tuc%20nien%20do%2024-25.pdf",
    "cat_src": "Bất thường"
   },
@@ -777,6 +855,13 @@
    "date": "02/04/2026",
    "time": "05:17 CH",
    "title": "Công văn UBCKNN về việc chấp nhận Phương án phát hành cổ phiếu để trả cổ tức NĐ 2024-2025",
+   "link": "https://ttcagris.com.vn/media/20260402%20-%20SBT%20-%20CBTT%20bat%20thuong%20ve%20viec%20tai%20lieu%20bao%20cao%20phat%20hanh%20co%20phieu%20de%20tra%20co%20tuc.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "02/04/2026",
+   "time": "05:17 CH",
+   "title": "Công văn UBCKNN về việc chấp nhận Phương án phát hành cổ phiếu để trả cổ tức NĐ 2024-2025",
    "link": "https://ttcagris.com.vn/media/20260402%20-%20SBT%20-%20CBTT%20bat%20thuong%20ve%20viec%20tai%20lieu%20bao%20cao%20phat%20hanh%20co%20phieu%20de%20tra%20co%20tuc.pdf",
    "cat_src": "Bất thường"
   },
@@ -802,6 +887,13 @@
    "cat_src": "Bất thường"
   },
   {
+   "date": "30/03/2026",
+   "time": "10:48 SA",
+   "title": "Thông báo của Tổng Công ty Lưu ký và Bù trừ Chứng khoán Việt Nam về Ngày ĐKCC và xác nhận Danh sách NSHCK thực hiện quyền mua trái phiếu chuyển đổi thông qua thực hiện quyền mua cho cổ đông hiện hữu",
+   "link": "https://ttcagris.com.vn/media/20260326%20-%20VSDC%20-%20TB%20NDKCC%20va%20xac%20nhan%20DS%20NSHCK%20thuc%20hien%20quyen%20mua%20TPCD.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
    "date": "26/03/2026",
    "time": "10:58 SA",
    "title": "CBTT Nghị quyết HĐQT triển khai phương án phát hành cổ phiếu trả cổ tức 2024-2025",
@@ -816,11 +908,74 @@
    "cat_src": "Bất thường"
   },
   {
+   "date": "25/03/2026",
+   "time": "11:15 CH",
+   "title": "CBTT Nghị quyết HĐQT thông qua kế hoạch phân phối trái phiếu chuyển đổi ra công chúng 2026",
+   "link": "https://ttcagris.com.vn/media/20260325%20-%20SBT%20-%20CBTT%20NQ%20HDQT%20thong%20qua%20ke%20hoach%20phan%20phoi%20TPCD%20ra%20cong%20chung.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "25/03/2026",
+   "time": "11:11 CH",
+   "title": "Thông báo chào bán trái phiếu chuyển đổi ra công chúng 2026",
+   "link": "https://ttcagris.com.vn/media/20260325%20-%20SBT%20-%20Thong%20bao%20chao%20ban%20TP%20ra%20cong%20chung.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "25/03/2026",
+   "time": "11:10 CH",
+   "title": "Giấy chứng nhận đăng ký chào bán trái phiếu chuyển đổi ra công chúng 2026",
+   "link": "https://ttcagris.com.vn/media/20260325%20-%20SBT%20-%20Giay%20CN%20dang%20ky%20chao%20ban%20TP%20ra%20cong%20chung.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "25/03/2026",
+   "time": "11:06 CH",
+   "title": "Bản cáo bạch chào bán trái phiếu chuyển đổi ra công chúng 2026",
+   "link": "https://ttcagris.com.vn/media/20260325-%20SBT%20-%20Ban%20cao%20bach%20chao%20ban%20TPCD%20ra%20cong%20chung.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "25/03/2026",
+   "time": "11:05 CH",
+   "title": "Phụ lục Bản cáo bạch chào bán trái phiếu chuyển đổi ra công chúng 2026",
+   "link": "https://ttcagris.com.vn/media/20260325%20-%20SBT%20-%20Phu%20luc%20ban%20cao%20bach%20chao%20ban%20trai%20phieu%20chuyen%20doi%20ra%20cong%20chung%202026.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "25/03/2026",
+   "time": "11:00 SA",
+   "title": "Thông báo hướng dẫn thực hiện quyền mua, chuyển nhượng quyền mua trái phiếu chuyển đổi - Mẫu giấy chuyển nhượng quyền mua - Mẫu giấy đăng ký mua trái phiếu chuyển đổi 2026",
+   "link": "https://ttcagris.com.vn/media/20260325%20-%20SBT%20-%20huong%20dan%20thuc%20hien%20dang%20ky%20va%20nop%20tien%20-%20mau%20giay%20de%20nghi%20chuyen%20nhuong%20-%20mau%20giay%20dang%20ky%20mua.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "24/03/2026",
+   "time": "04:41 CH",
+   "title": "CBTT Giấy chứng nhận đăng ký hoạt động chi nhánh Công ty Cổ phần Thành Thành Công - Biên Hòa tại Tây Ninh thay đổi lần thứ 4",
+   "link": "https://ttcagris.com.vn/media/20260324%20-%20SBT%20-%20CBTT%20GCNDK%20chi%20nhanh%20Tay%20Ninh%20thay%20doi%20lan%204.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
    "date": "17/03/2026",
    "time": "05:32 CH",
    "title": "Thông báo lãi suất Kỳ Tính Lãi 12 của Trái phiếu SBTH2327001 mã chứng khoán SBT12301",
    "link": "https://ttcagris.com.vn/media/20260317%20-%20SBT%20-%20Thong%20bao%20lai%20suat%20ky%2012%20TP%20SBT12301.pdf",
    "cat_src": "Định kỳ"
+  },
+  {
+   "date": "13/03/2026",
+   "time": "05:01 CH",
+   "title": "Bản cung cấp thông tin Người đứng đầu chi nhánh - Ông Huỳnh Văn Pháp",
+   "link": "https://ttcagris.com.vn/media/20260313%20-%20SBT%20-%20Ban%20CCTT%20Nguoi%20dung%20dau%20CN%20-%20Huynh%20Van%20Phap.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "13/03/2026",
+   "time": "05:00 CH",
+   "title": "CBTT miễn nhiệm Người đứng đầu Chi nhánh đối với Ông Nguyễn Minh Tín và bổ nhiệm Ông Huỳnh Văn Pháp giữ chức vụ Người đứng đầu Chi nhánh",
+   "link": "https://ttcagris.com.vn/media/20260313%20-%20SBT%20-%20Thong%20bao%20TDNS%20-%20Nghi%20quyet%20HDQT%20mien%20nhiem%20NDDCN%20va%20bo%20nhiem%20NDDCN%20-%20Mr%20Phap.pdf",
+   "cat_src": "Bất thường"
   },
   {
    "date": "10/03/2026",
@@ -852,6 +1007,13 @@
   },
   {
    "date": "27/02/2026",
+   "time": "05:22 CH",
+   "title": "CBTT Định kỳ của Doanh nghiệp phát hành Trái phiếu - Tình hình thực hiện các cam kết với người sở hữu trái phiếu 6 tháng đầu niên độ 2025-2026",
+   "link": "https://ttcagris.com.vn/media/20260226%20-%20SBT%20-%20CBTT%20tinh%20hinh%20thuc%20hien%20cam%20ket.pdf",
+   "cat_src": "Định kỳ"
+  },
+  {
+   "date": "27/02/2026",
    "time": "05:21 CH",
    "title": "CBTT Định kỳ của Doanh nghiệp phát hành Trái phiếu - Tình hình thanh toán gốc, lãi trái phiếu doanh nghiệp 6 tháng đầu Niên độ 2025-2026",
    "link": "https://ttcagris.com.vn/media/20260226%20-%20SBT%20-%20CBTT%20tinh%20hinh%20TTGL.pdf",
@@ -872,11 +1034,32 @@
    "cat_src": "Định kỳ"
   },
   {
+   "date": "03/02/2026",
+   "time": "06:01 CH",
+   "title": "CBTT Giấy chứng nhận đăng ký hoạt động văn phòng đại diện Công ty Cổ phần Thành Thành Công - Biên Hòa tại Nghệ An thay đổi lần thứ 2",
+   "link": "https://ttcagris.com.vn/media/20260203%20-%20SBT%20-%20CBTT%20GCN%20DKHD%20VPDD%20Nghe%20An%20thay%20doi%20lan%20thu%202.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
    "date": "02/02/2026",
    "time": "04:57 CH",
    "title": "Thông báo ngày đăng ký cuối cùng để thực hiện quyền chi trả lãi kỳ 05 của Trái phiếu riêng lẻ SBTB2427001 (Mã SBT12402)",
    "link": "https://ttcagris.com.vn/media/20260202%20-%20SBT%20-%20Thong%20bao%20NDKCC%20chi%20tra%20lai%20ky%2005%20TP%20SBT12402.pdf",
    "cat_src": "Định kỳ"
+  },
+  {
+   "date": "02/02/2026",
+   "time": "03:57 CH",
+   "title": "Bản cung cấp thông tin Phó Tổng Giám đốc - Bà Nguyễn Bạch Kim Vy",
+   "link": "https://ttcagris.com.vn/media/20260202%20-%20SBT%20-%20Ban%20cung%20cap%20TT%20-%20Pho%20TGD%20-%20Nguyen%20Bach%20Kim%20Vy.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "02/02/2026",
+   "time": "03:50 CH",
+   "title": "Thông báo thay đổi nhân sự - Nghị quyết HĐQT bổ nhiệm Phó Tổng Giám đốc - Bà Nguyễn Bạch Kim Vy",
+   "link": "https://ttcagris.com.vn/media/20260202%20-%20SBT%20-%20TB%20TDNS%20-%20NQ%20HDQT%20bo%20nhiem%20PTGD%20-%20Nguyen%20Bach%20Kim%20Vy.pdf",
+   "cat_src": "Bất thường"
   },
   {
    "date": "28/01/2026",
@@ -898,6 +1081,909 @@
    "title": "Thông báo lãi suất Kỳ Tính Lãi 5 của Trái phiếu SBTH2427001 mã chứng khoán SBT12401",
    "link": "https://ttcagris.com.vn/media/20260115%20-%20SBT%20-%20CBTT%20Thong%20bao%20lai%20suat%20cho%20ky%20tinh%20lai%2005%20ma%20TP%20SBT12401.pdf",
    "cat_src": "Định kỳ"
+  },
+  {
+   "date": "06/01/2026",
+   "time": "03:08 CH",
+   "title": "CBTT về việc ký Hợp đồng kiểm toán BCTC Bán niên và BCTC Niên độ 2025-2026 với Công ty TNHH Ernst & Young Việt Nam",
+   "link": "https://ttcagris.com.vn/media/20260106%20-%20SBT%20-%20CBTT%20don%20vi%20kiem%20toan%20ND%202526.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "01/01/2026",
+   "time": "08:20 CH",
+   "title": "CBTT Nghị quyết HĐQT về việc thông qua chủ trương ký kết các hợp đồng, giao dịch giữa Công ty với người có liên quan phát sinh trong năm 2026",
+   "link": "https://ttcagris.com.vn/media/20260101%20-%20SBT%20-%20CBTT%20NQ%20HDQT%20thong%20qua%20chu%20truong%20ky%20ket%20HD%20GD%20voi%20NLQ%20nam%202026.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "31/12/2025",
+   "time": "03:46 CH",
+   "title": "CBTT Quyết định HĐQT thông qua thay đổi mẫu dấu Công ty",
+   "link": "https://ttcagris.com.vn/media/20251231%20-%20SBT%20-%20CBTT%20Thay%20doi%20mau%20dau%20Cong%20ty.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "30/12/2025",
+   "time": "12:30 CH",
+   "title": "CBTT Nghị quyết HĐQT về việc thông qua hồ sơ đăng ký chào bán trái phiếu chuyển đổi ra công chúng cho cổ đông sở hữu cổ phần phổ thông",
+   "link": "https://ttcagris.com.vn/media/20251229%20-%20SBT%20-%20CBTT%20NQ%20H%C4%90QT%20ho%20so%20dang%20ky%20chao%20ban%20TPC%C4%90%20ra%20cong%20chung%202025.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "30/12/2025",
+   "time": "12:29 CH",
+   "title": "CBTT Nghị quyết HĐQT về việc thông qua chi tiết phương án phát hành, phương án sử dụng vốn của đợt phát hành trái phiếu chuyển đổi ra công chúng",
+   "link": "https://ttcagris.com.vn/media/20251229%20-%20SBT%20-%20CBTT%20NQ%20H%C4%90QT%20thong%20qua%20PAPH%20TPC%C4%90%20ra%20cong%20chung%202025.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "22/12/2025",
+   "time": "05:16 CH",
+   "title": "Thông báo lãi suất Kỳ Tính Lãi 11 của Trái phiếu SBTH2327001 mã chứng khoán SBT12301",
+   "link": "https://ttcagris.com.vn/media/20251222%20-%20SBT%20-%20CBTT%20Thong%20bao%20lai%20suat%20cho%20ky%20tinh%20lai%2011%20ma%20TP%20SBT12301.pdf",
+   "cat_src": "Định kỳ"
+  },
+  {
+   "date": "17/12/2025",
+   "time": "10:40 SA",
+   "title": "Thông báo ngày đăng ký cuối cùng để thực hiện quyền chi trả lãi kỳ 4 của trái phiếu riêng lẻ mã SBT12401",
+   "link": "https://ttcagris.com.vn/media/20251216%20-%20SBT%20-%20Thong%20bao%20Ngay%20DKCC%20thuc%20hien%20quyen%20chi%20tra%20lai%20ky%2004%20TP%20SBT12401.pdf",
+   "cat_src": "Định kỳ"
+  },
+  {
+   "date": "02/12/2025",
+   "time": "03:19 CH",
+   "title": "Thông báo ngày đăng ký cuối cùng để thực hiện quyền chi trả lãi kỳ 10 của trái phiếu riêng lẻ mã SBT12301",
+   "link": "https://ttcagris.com.vn/media/20251202%20-%20SBT%20-%20Thong%20bao%20NDKCC%20chi%20tra%20lai%20ky%2010%20TP%20SBT12301.pdf",
+   "cat_src": "Định kỳ"
+  },
+  {
+   "date": "02/12/2025",
+   "time": "09:33 SA",
+   "title": "Thông báo về việc thực hiện quyền chi trả lãi Kỳ 01 của trái phiếu SBT425026 cho Trái chủ chưa lưu ký",
+   "link": "https://ttcagris.com.vn/media/20251201%20-%20SBT%20-%20Thong%20bao%20chi%20tra%20lai%20ky%201%20cho%20trai%20chu%20chua%20luu%20ky.pdf",
+   "cat_src": "Định kỳ"
+  },
+  {
+   "date": "26/11/2025",
+   "time": "09:09 SA",
+   "title": "Thông báo của Sở Giao dịch Chứng khoán TP. Hồ Chí Minh về việc giao dịch chứng khoán thay đổi niêm yết",
+   "link": "https://ttcagris.com.vn/media/Quan%20he%20nha%20dau%20tu/20251126%20-%20SBT%20-%20Thong%20bao%20cua%20So%20GDCK%20Tp.HCM%20ve%20viec%20thay%20doi%20CP%20thay%20doi%20niem%20yet.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "25/11/2025",
+   "time": "02:53 CH",
+   "title": "CBTT Quyết định thay đổi niêm yết cổ phiếu",
+   "link": "https://ttcagris.com.vn/media/20251125%20-%20CBTT%20quyet%20dinh%20thay%20doi%20niem%20yet%20co%20phieu.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "25/11/2025",
+   "time": "02:51 CH",
+   "title": "CBTT về việc chấm dứt hoạt động của văn phòng đại diện CTCP Thành Thành Công - Biên Hòa tại TP. HCM (253 Hoàng Văn Thụ)",
+   "link": "https://ttcagris.com.vn/media/20251125%20-%20SBT%20-%20CBTT%20cham%20dut%20VPDD%20tai%20TP.HCM%20(253%20Hoang%20Van%20Thu).pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "20/11/2025",
+   "time": "03:23 CH",
+   "title": "Thông báo ngày đăng ký cuối cùng để thực hiện quyền chi trả lãi kỳ 1 của trái phiếu phát hành ra công chúng mã SBT425026",
+   "link": "https://ttcagris.com.vn/media/20251120%20-%20SBT%20-%20Thong%20bao%20NDKCC%20thuc%20hien%20quyen%20chi%20tra%20lai%20ky%201%20cua%20TP%20SBT425026.pdf",
+   "cat_src": "Định kỳ"
+  },
+  {
+   "date": "18/11/2025",
+   "time": "04:59 CH",
+   "title": "Thông báo ngày đăng ký cuối cùng để thực hiện quyền chi trả lãi kỳ 2 của trái phiếu riêng lẻ mã SBT12501",
+   "link": "https://ttcagris.com.vn/media/20251118%20-%20SBT%20-%20Thong%20NDKCC%20thuc%20hien%20quyen%20chi%20tra%20lai%20ky%202%20TP%20SBT12501.pdf",
+   "cat_src": "Định kỳ"
+  },
+  {
+   "date": "17/11/2025",
+   "time": "05:02 CH",
+   "title": "CBTT Công văn của Sở GDCK Hà Nội (HNX) về ngày giao dịch đầu tiên trái phiếu niêm yết SBT425001 (mã chứng khoán SBT425026)",
+   "link": "https://ttcagris.com.vn/media/20251117%20-%20SBT%20-%20CBTT%20CV%20HNX%20thong%20bao%20ngay%20giao%20dich%20dau%20tien%20trai%20phieu%20niem%20yet.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "13/11/2025",
+   "time": "02:41 CH",
+   "title": "CBTT Công văn của Sở GDCK Hà Nội (HNX) về việc chấp thuận niêm yết trái phiếu SBT425001 (mã chứng khoán SBT425026)",
+   "link": "https://ttcagris.com.vn/media/20251113%20-%20SBT%20-%20CBTT%20CV%20HNX%20chap%20thuan%20niem%20yet%20trai%20phieu.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "12/11/2025",
+   "time": "02:24 CH",
+   "title": "Thông báo ngày đăng ký cuối cùng để thực hiện quyền chi trả lãi kỳ 04 của Trái phiếu riêng lẻ SBTB2427001 (Mã SBT12402)",
+   "link": "https://ttcagris.com.vn/media/20251111-%20SBT%20-%20Thong%20bao%20NDKCC%20chi%20tra%20lai%20ky%2004%20TP%20SBT12402.pdf",
+   "cat_src": "Định kỳ"
+  },
+  {
+   "date": "10/11/2025",
+   "time": "06:30 CH",
+   "title": "CBTT Giấy chứng nhận đăng ký hoạt động chi nhánh Công ty Cổ phần Thành Thành Công - Biên Hòa tại Hà Nội thay đổi lần thứ 1 và tại Cần Thơ thay đổi lần thứ 3",
+   "link": "https://ttcagris.com.vn/media/20251110%20-%20SBT%20-%20CBTT%20GCN%20DKKD%20CN%20Ha%20Noi%20thay%20doi%20lan%201%20va%20GCN%20DKKD%20CN%20Can%20Tho%20thay%20doi%20lan%203.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "10/11/2025",
+   "time": "04:00 CH",
+   "title": "CBTT Giấy chứng nhận đăng ký hoạt động văn phòng đại diện Công ty Cổ phần Thành Thành Công - Biên Hòa tại Cần Thơ thay đổi lần thứ 4",
+   "link": "https://ttcagris.com.vn/media/Quan%20he%20nha%20dau%20tu/20251110%20-%20SBT%20-%20CBTT%20GCN%20dang%20ky%20hoat%20dong%20VPDD%20Can%20Tho%20thay%20doi%20lan%204.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "07/11/2025",
+   "time": "03:30 CH",
+   "title": "CBTT Công văn của Tổng Công ty Lưu ký và Bù trừ Chứng khoán Việt Nam về việc điều chỉnh thông tin số lượng cổ phiếu đăng ký",
+   "link": "https://ttcagris.com.vn/media/Quan%20he%20nha%20dau%20tu/20251107%20-%20SBT%20-%20CBTT%20cong%20van%20VSDC%20dieu%20chinh%20thong%20tin%20so%20luong%20co%20phieu%20dang%20ky.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "04/11/2025",
+   "time": "04:35 CH",
+   "title": "Thông báo thay đổi giấy Chứng nhận đăng ký doanh nghiệp lần thứ 20",
+   "link": "https://ttcagris.com.vn/media/20251104%20-%20SBT%20-%20Thong%20bao%20thay%20doi%20Giay%20chung%20nhan%20dang%20ky%20doanh%20nghiep%20lan%20thu%2020.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "01/11/2025",
+   "time": "04:17 CH",
+   "title": "CBTT Giấy chứng nhận đăng ký hoạt động chi nhánh Công ty Cổ phần Thành Thành Công - Biên Hòa tại Đà Nẵng thay đổi lần thứ 4",
+   "link": "https://ttcagris.com.vn/media/20251031%20-%20SBT%20-%20CBTT%20GCN%20DKHD%20chi%20nhanh%20Da%20Nang%20thay%20doi%20lan%204.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "30/10/2025",
+   "time": "02:42 CH",
+   "title": "Thông báo ngày đăng ký cuối cùng để thực hiện quyền chi trả lãi kỳ 8 của Trái phiếu riêng lẻ SBTB2326002 (Mã SBT12302)",
+   "link": "https://ttcagris.com.vn/media/20251030%20-%20SBT%20-%20Thong%20NDKCC%20thuc%20hien%20quyen%20chi%20tra%20lai%208%20TP%20SBT12302.pdf",
+   "cat_src": "Định kỳ"
+  },
+  {
+   "date": "30/10/2025",
+   "time": "02:36 CH",
+   "title": "CBTT Công văn của UBCK về việc báo cáo kết quả phát hành cổ phiếu theo chương trình lựa chọn cho người lao động (ESOP)",
+   "link": "https://ttcagris.com.vn/media/20251030%20-%20SBT%20-%20CBTT%20Cong%20van%20SSC%20xac%20nhan%20BC%20ket%20qua%20phat%20hanh%20ESOP.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "30/10/2025",
+   "time": "10:00 SA",
+   "title": "CBTT Giấy chứng nhận đăng ký hoạt động chi nhánh Công ty Cổ phần Thành Thành Công - Biên Hòa tại Tây Ninh thay đổi lần thứ 3",
+   "link": "https://ttcagris.com.vn/media/20251029%20-%20SBT%20-%20CBTT%20GCN%20dang%20ky%20hoat%20dong%20CN%20thay%20doi%20lan%20thu%203.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "29/10/2025",
+   "time": "04:57 CH",
+   "title": "CBTT Giấy chứng nhận đăng ký hoạt động văn phòng đại diện số 2 Công ty Cổ phần Thành Thành Công - Biên Hòa tại TP. HCM thay đổi lần thứ 1",
+   "link": "https://ttcagris.com.vn/media/20251028%20-%20SBT%20-%20CBTT%20GCN%20DKHD%20VPDD%20so%202%20tai%20HCM%20thay%20doi%20lan%20thu%201.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "29/10/2025",
+   "time": "04:56 CH",
+   "title": "CBTT Giấy chứng nhận đăng ký hoạt động văn phòng đại diện Công ty Cổ phần Thành Thành Công - Biên Hòa tại TP. HCM thay đổi lần thứ 1 (địa chỉ: 63 Cao Thắng) và thay đổi lần thứ 3 (địa chỉ: 253 Hoàng Văn Thụ)",
+   "link": "https://ttcagris.com.vn/media/20251028%20-%20SBT%20-%20CBTT%20GCN%20DKHD%20VPDD%20tai%20HCM%20thay%20doi%20lan%20thu%201%20va%20thay%20doi%20lan%20thu%203.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "27/10/2025",
+   "time": "09:22 CH",
+   "title": "CBTT Giấy chứng nhận đăng ký hoạt động văn phòng đại diện Công ty Cổ phần Thành Thành Công - Biên Hòa tại Nghệ An thay đổi lần thứ 1",
+   "link": "https://ttcagris.com.vn/media/20251027%20-%20SBT%20-%20CBTT%20GCN%20dang%20ky%20hoat%20dong%20VPDD%20Nghe%20An.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "27/10/2025",
+   "time": "07:46 CH",
+   "title": "Công bố thông tin hồ sơ báo cáo kết quả phát hành cổ phiếu theo chương trình lựa chọn cho người lao động (ESOP)",
+   "link": "https://ttcagris.com.vn/media/20251027%20-%20SBT%20-%20CBTT%20ho%20so%20bao%20cao%20ket%20qua%20phat%20hanh%20ESOP.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "27/10/2025",
+   "time": "07:45 CH",
+   "title": "Nghị quyết HĐQT thông qua báo cáo kết quả phát hành cổ phiếu theo chương trình lựa chọn cho người lao động (ESOP)",
+   "link": "https://ttcagris.com.vn/media/20251027%20-%20SBT%20-%20Nghi%20quyet%20HDQT%20thong%20qua%20bao%20cao%20ket%20qua%20phat%20hanh%20ESOP.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "27/10/2025",
+   "time": "07:44 CH",
+   "title": "Nghị quyết HĐQT về việc tăng vốn điều lệ và sửa đổi điều lệ công ty",
+   "link": "https://ttcagris.com.vn/media/20251027%20-%20SBT%20-%20Nghi%20quyet%20HDQT%20tang%20VDL%20va%20sua%20doi%20DL%20cong%20ty.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "27/10/2025",
+   "time": "07:43 CH",
+   "title": "Thông báo thay đổi số lượng cổ phiếu có quyền biểu quyết",
+   "link": "https://ttcagris.com.vn/media/20251027%20-%20SBT%20-%20Thong%20bao%20thay%20doi%20so%20luong%20CP%20co%20quyen%20bieu%20quyet.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "27/10/2025",
+   "time": "07:42 CH",
+   "title": "Báo cáo kết quả phát hành cổ phiếu theo chương trình lựa chọn cho người lao động (ESOP)",
+   "link": "https://ttcagris.com.vn/media/20251027%20-%20SBT%20-%20Bao%20cao%20ket%20qua%20phat%20hanh%20ESOP.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "20/10/2025",
+   "time": "08:44 CH",
+   "title": "Thông báo về ngày đăng ký cuối cùng để thực hiện quyền tham dự họp ĐHĐCĐ thường niên NĐ 2024-2025",
+   "link": "https://ttcagris.com.vn/media/20251020%20-%20SBT%20-%20Thong%20bao%20ngay%20DKCC%20to%20chuc%20AGM%2024-25.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "20/10/2025",
+   "time": "08:40 CH",
+   "title": "CBTT Nghị quyết HĐQT thông qua việc gia hạn và điều chỉnh thời gian tổ chức Đại hội đồng cổ đông thường niên niên độ 2024-2025",
+   "link": "https://ttcagris.com.vn/media/20251020%20-%20SBT%20-%20CBTT%20Nghi%20quyet%20HDQT%20gia%20han%20thoi%20gian%20to%20chuc%20AGM%2024-25.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "20/10/2025",
+   "time": "05:48 CH",
+   "title": "Thông báo thay đổi giấy Chứng nhận đăng ký doanh nghiệp lần thứ 19",
+   "link": "https://ttcagris.com.vn/media/20251020%20-%20SBT%20-%20Thong%20bao%20thay%20doi%20Giay%20chung%20nhan%20dang%20ky%20doanh%20nghiep%20lan%20thu%2019.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "17/10/2025",
+   "time": "06:56 CH",
+   "title": "CBTT Nghị quyết HĐQT thông qua việc hủy ngày đăng ký cuối cùng thực hiện quyền tham dự Đại hội đồng cổ đông thường niên niên độ 2024-2025",
+   "link": "https://ttcagris.com.vn/media/20251017%20-%20SBT%20-%20CBTT%20NQ%20HDQT%20Huy%20ngay%20DKCC%20to%20chuc%20DHDCD%20thuong%20nien%20ND%202425.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "17/10/2025",
+   "time": "04:47 CH",
+   "title": "CBTT Nghị quyết HĐQT thông qua việc xử lý số cổ phiếu chưa phân phối hết theo Phương án phát hành cổ phiếu theo chương trình lựa chọn cho người lao động (ESOP)",
+   "link": "https://ttcagris.com.vn/media/20251017%20-%20SBT%20-%20CBTT%20Nghi%20quyet%20xu%20ly%20co%20phieu%20ESOP%20chua%20phan%20phoi%20het.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "15/10/2025",
+   "time": "04:14 CH",
+   "title": "CBTT Công văn của Tổng Công ty Lưu ký và Bù trừ Chứng khoán Việt Nam (VSDC) về việc đăng ký trái phiếu với mã chứng khoán SBT425026",
+   "link": "https://ttcagris.com.vn/media/20251015%20-%20SBT%20-%20CBTT%20Cong%20van%20VSDC%20vv%20dang%20ky%20trai%20phieu%20ma%20chung%20khoan%20SBT425026.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "01/10/2025",
+   "time": "06:09 CH",
+   "title": "CBTT về việc giảm tỷ lệ sở hữu trong một công ty dẫn đến công ty đó không còn là công ty con - Công ty TNHH MTV Sản xuất Thương mại Dịch vụ TTC An Hoà",
+   "link": "https://ttcagris.com.vn/media/20251001%20-%20SBT%20-%20CBTT%20giam%20ty%20le%20so%20huu%20cong%20ty%20con%20-%20TTC%20An%20Hoa.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "01/10/2025",
+   "time": "05:00 CH",
+   "title": "Bản cung cấp thông tin Kế toán trưởng - Bà Đặng Thị Diễm Trinh",
+   "link": "https://ttcagris.com.vn/media/20251001%20-%20SBT%20-%20Ban%20CBTT%20-%20KTT%20Dang%20Thi%20Diem%20Trinh.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "01/10/2025",
+   "time": "04:59 CH",
+   "title": "Thông báo thay đổi nhân sự - Nghị quyết HĐQT tái bổ nhiệm Kế toán trưởng - Bà Đặng Thị Diễm Trinh",
+   "link": "https://ttcagris.com.vn/media/20251001%20-%20SBT%20-%20Thong%20bao%20thay%20doi%20nhan%20su%20-%20NQ%20HDQT%20bo%20nhiem%20KTT.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "28/09/2025",
+   "time": "03:04 CH",
+   "title": "CBTT Định kỳ của Doanh nghiệp phát hành Trái phiếu - Tình hình tài chính niên độ 2024-2025",
+   "link": "https://ttcagris.com.vn/media/20250927%20-%20SBT%20-%20CBTT%20tinh%20hinh%20tai%20chinh%20nien%20do%202024-2025.pdf",
+   "cat_src": "Định kỳ"
+  },
+  {
+   "date": "26/09/2025",
+   "time": "10:28 SA",
+   "title": "CBTT Định kỳ của Doanh nghiệp phát hành Trái phiếu - Tình hình sử dụng số tiền thu được từ việc phát hành trái phiếu niên độ 2024-2025",
+   "link": "https://ttcagris.com.vn/media/20250925%20-%20SBT%20-%20CBTT%20tinh%20hinh%20su%20dung%20von%20trai%20phieu%20nien%20do%202024-2025.pdf",
+   "cat_src": "Định kỳ"
+  },
+  {
+   "date": "24/09/2025",
+   "time": "05:33 CH",
+   "title": "CBTT Định kỳ của Doanh nghiệp phát hành Trái phiếu - Tình hình thực hiện các cam kết với người sở hữu trái phiếu niên độ 2024-2025",
+   "link": "https://ttcagris.com.vn/media/20250924%20-%20SBT%20-%20CBTT%20tinh%20hinh%20thuc%20hien%20cam%20ket%20voi%20NSHTP%20nien%20do%202024-2025.pdf",
+   "cat_src": "Định kỳ"
+  },
+  {
+   "date": "24/09/2025",
+   "time": "05:32 CH",
+   "title": "CBTT Định kỳ của Doanh nghiệp phát hành Trái phiếu - Tình hình thanh toán gốc, lãi trái phiếu doanh nghiệp niên độ 2024-2025",
+   "link": "https://ttcagris.com.vn/media/20250924%20-%20SBT%20-%20CBTT%20tinh%20hinh%20thanh%20toan%20goc,%20lai%20nien%20do%202024-2025.pdf",
+   "cat_src": "Định kỳ"
+  },
+  {
+   "date": "23/09/2025",
+   "time": "11:00 SA",
+   "title": "CBTT Công văn của UBCK về việc nhận tài liệu báo cáo kết quả chào bán TPCĐ và Thông báo về việc thực hiện chốt danh sách chủ sở hữu TPCĐ phát hành ra công chúng",
+   "link": "https://ttcagris.com.vn/media/20250922%20-%20SBT%20-%20CBTT%20cong%20van%20cua%20SSC%20va%20Thong%20bao%20chot%20DS%20CSHTP%20phat%20hanh%20ra%20cong%20chung.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "17/09/2025",
+   "time": "01:49 CH",
+   "title": "Thông báo lãi suất Kỳ Tính Lãi 10 của Trái phiếu SBTH2327001 mã chứng khoán SBT12301",
+   "link": "https://ttcagris.com.vn/media/20250917%20-%20SBT%20-%20Thong%20bao%20lai%20suat%20cho%20ky%20tinh%20lai%2010%20ma%20TP%20SBT12301.pdf",
+   "cat_src": "Định kỳ"
+  },
+  {
+   "date": "16/09/2025",
+   "time": "04:55 CH",
+   "title": "Báo cáo kết quả chào bán trái phiếu chuyển đổi ra công chúng",
+   "link": "https://ttcagris.com.vn/media/20250915%20-%20SBT%20-%20Bao%20cao%20ket%20qua%20chao%20ban%20TPC%C4%90.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "16/09/2025",
+   "time": "04:52 CH",
+   "title": "CBTT Nghị quyết HĐQT thông qua kết quả chào bán trái phiếu chuyển đổi ra công chúng",
+   "link": "https://ttcagris.com.vn/media/20250915%20-%20SBT%20-%20CBTT%20NQ%20H%C4%90QT%20thong%20qua%20ket%20qua%20chao%20ban%20TPC%C4%90.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "12/09/2025",
+   "time": "06:03 CH",
+   "title": "Thông báo phát hành cổ phiếu theo chương trình lựa chọn cho người lao động trong công ty (ESOP)",
+   "link": "https://ttcagris.com.vn/media/20250912%20-%20SBT%20-%20Thong%20bao%20phat%20hanh%20ESOP.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "11/09/2025",
+   "time": "05:13 CH",
+   "title": "Công văn UBCKNN về việc nhận được Tài liệu báo cáo phát hành cổ phiếu theo chương trình lựa chọn cho người lao động của SBT",
+   "link": "https://ttcagris.com.vn/media/20250911%20-%20SBT%20-%20CV%20UBCKNN%20nhan%20duoc%20tai%20lieu%20bao%20cao%20phat%20hanh%20co%20phieu%20ESOP.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "10/09/2025",
+   "time": "05:00 CH",
+   "title": "Bản cung cấp thông tin Người đứng đầu chi nhánh - Ông Nguyễn Minh Tín",
+   "link": "https://ttcagris.com.vn/media/20250909%20-%20SBT%20-%20Ban%20CCTT%20Nguoi%20dung%20dau%20CN%20-%20Nguyen%20Minh%20Tin.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "10/09/2025",
+   "time": "04:59 CH",
+   "title": "Thông báo thay đổi nhân sự - Nghị quyết HĐQT tái bổ nhiệm Người đứng đầu chi nhánh - Ông Nguyễn Minh Tín",
+   "link": "https://ttcagris.com.vn/media/20250909%20-%20SBT%20-%20TB%20TDNS%20-%20Nghi%20quyet%20tai%20bo%20nhiem%20Nguoi%20dung%20dau%20CN%20-%20Nguyen%20Minh%20Tin.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "10/09/2025",
+   "time": "07:25 SA",
+   "title": "CBTT về việc tham gia mua để tăng sở hữu trong một công ty dẫn đến công ty đó trở thành công ty con gián tiếp - Công ty Cổ phần Global Mind Business",
+   "link": "https://ttcagris.com.vn/media/Quan%20he%20nha%20dau%20tu/20250909%20-%20SBT%20-%20CBTT%20vv%20GMBC%20tro%20thanh%20cong%20ty%20con%20gian%20tiep.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "09/09/2025",
+   "time": "05:22 CH",
+   "title": "CBTT Nghị quyết HĐQT thông qua kết quả đăng ký mua và nộp tiền mua TPCĐ ra công chúng tính đến ngày 25/8/2025 và thông qua phương án xử lý số trái phiếu còn lại chưa phân phối hết của đợt chào bán",
+   "link": "https://ttcagris.com.vn/media/20250909%20-%20SBT%20-%20CBTT%20NQ%20HDQT%20thong%20qu%20KQPH%20TPC%C4%90%20den%20het%2025.8%20va%20thong%20qua%20PA%20xu%20ly%20TP%20chua%20phan%20phoi%20het.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "09/09/2025",
+   "time": "03:52 CH",
+   "title": "Thông báo ngày đăng ký cuối cùng để thực hiện quyền chi trả lãi kỳ 9 của trái phiếu riêng lẻ mã SBT12301",
+   "link": "https://ttcagris.com.vn/media/20250908%20-%20SBT%20-%20Thong%20bao%20NDKCC%20chi%20tra%20lai%20ky%209%20TP%20SBT12301.pdf",
+   "cat_src": "Định kỳ"
+  },
+  {
+   "date": "29/08/2025",
+   "time": "09:39 SA",
+   "title": "CBTT Nghị quyết HĐQT thông qua điều chỉnh Quy chế phát hành cổ phiếu ESOP và Danh sách đối tượng tham gia",
+   "link": "https://ttcagris.com.vn/media/20250828%20-%20SBT%20-%20CBTT%20Nghi%20quyet%20HDQT%20dieu%20chinh%20Quy%20che%20ESOP%20va%20DS%20doi%20tuong%20tham%20gia.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "27/08/2025",
+   "time": "09:39 SA",
+   "title": "Thông báo ngày đăng ký cuối cùng để thực hiện quyền chi trả lãi kỳ 1 của trái phiếu riêng lẻ mã SBT12501",
+   "link": "https://ttcagris.com.vn/media/20250826%20-%20SBT%20-%20Thong%20NDKCC%20thuc%20hien%20quyen%20chi%20tra%20lai%20ky%201%20TP%20SBT12501.pdf",
+   "cat_src": "Định kỳ"
+  },
+  {
+   "date": "15/08/2025",
+   "time": "09:13 SA",
+   "title": "CBTT Nghị quyết HĐQT thông qua thực hiện phương án phát hành cổ phiếu ESOP và Quy chế phát hành cổ phiếu ESOP",
+   "link": "https://ttcagris.com.vn/media/20250815%20-%20SBT%20-%20CBTT%20Nghi%20quyet%20HDQT%20thong%20qua%20thuc%20hien%20PAPH%20ESOP%20va%20Quy%20che%20ESOP.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "07/08/2025",
+   "time": "09:24 SA",
+   "title": "Thông báo ngày đăng ký cuối cùng để thực hiện quyền chi trả lãi kỳ 03 của Trái phiếu riêng lẻ SBTB2427001 (Mã SBT12402)",
+   "link": "https://ttcagris.com.vn/media/20250806%20-%20SBT%20-%20Thong%20bao%20Ngay%20DKCC%20thuc%20hien%20quyen%20chi%20tra%20lai%20ky%2003%20TP%20SBT12402.pdf",
+   "cat_src": "Định kỳ"
+  },
+  {
+   "date": "01/08/2025",
+   "time": "11:51 SA",
+   "title": "Bản cung cấp thông tin Phó Tổng Giám đốc - Ông Nguyễn Đức Hùng Linh",
+   "link": "https://ttcagris.com.vn/media/20250801%20-%20SBT%20-%20Ban%20cung%20cap%20thong%20tin%20Pho%20TGD%20-%20Nguyen%20Duc%20Hung%20Linh.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "01/08/2025",
+   "time": "11:50 SA",
+   "title": "Thông báo thay đổi nhân sự - Nghị quyết HĐQT bổ nhiệm Phó Tổng Giám đốc - Ông Nguyễn Đức Hùng Linh",
+   "link": "https://ttcagris.com.vn/media/20250801%20-%20SBT%20-%20TB%20TDNS%20-%20Nghi%20quyet%20tai%20bo%20nhiem%20Pho%20TGD%20-%20Nguyen%20Duc%20Hung%20Linh.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "29/07/2025",
+   "time": "04:38 CH",
+   "title": "Bản cung cấp thông tin Tổng Giám đốc - Ông Thái Văn Chuyện",
+   "link": "https://ttcagris.com.vn/media/20250729%20-%20SBT%20-%20Ban%20cung%20cap%20thong%20tin%20TGD%20-%20Thai%20Van%20Chuyen.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "29/07/2025",
+   "time": "04:37 CH",
+   "title": "Thông báo thay đổi nhân sự - Nghị quyết HĐQT tái bổ nhiệm Tổng Giám đốc - Ông Thái Văn Chuyện",
+   "link": "https://ttcagris.com.vn/media/20250729%20-%20SBT%20-%20TB%20TDNS%20-%20Nghi%20quyet%20tai%20bo%20nhiem%20TGD%20-%20Thai%20Van%20Chuyen.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "29/07/2025",
+   "time": "04:36 CH",
+   "title": "Bản cung cấp thông tin Phó Tổng Giám đốc - Bà Nguyễn Thị Phương Thảo",
+   "link": "https://ttcagris.com.vn/media/20250729%20-%20SBT%20-%20Ban%20cung%20cap%20thong%20tin%20Pho%20TGD%20-%20Nguyen%20Thi%20Phuong%20Thao.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "29/07/2025",
+   "time": "04:35 CH",
+   "title": "Thông báo thay đổi nhân sự - Nghị quyết HĐQT tái bổ nhiệm Phó Tổng Giám đốc - Bà Nguyễn Thị Phương Thảo",
+   "link": "https://ttcagris.com.vn/media/20250729%20-%20SBT%20-%20TB%20TDNS%20-%20Nghi%20quyet%20tai%20bo%20nhiem%20Pho%20TGD%20-%20Nguyen%20Thi%20Phuong%20Thao.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "25/07/2025",
+   "time": "04:00 CH",
+   "title": "Thông báo ngày đăng ký cuối cùng để thực hiện quyền chi trả lãi kỳ 7 của Trái phiếu riêng lẻ SBTB2326002 (Mã SBT12302)",
+   "link": "https://ttcagris.com.vn/media/20250724%20-%20SBT%20-%20Thong%20NDKCC%20thuc%20hien%20quyen%20chi%20tra%20lai%207%20TP%20SBT12302.pdf",
+   "cat_src": "Định kỳ"
+  },
+  {
+   "date": "17/07/2025",
+   "time": "04:43 CH",
+   "title": "Bản cung cấp thông tin Phó Tổng Giám đốc - Ông Trần Quốc Thảo",
+   "link": "https://ttcagris.com.vn/media/Quan%20he%20nha%20dau%20tu/20250717%20-%20SBT%20-%20Ban%20cung%20cap%20thong%20tin%20Pho%20TGD%20Mr.%20Tran%20Quoc%20Thao.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "17/07/2025",
+   "time": "04:42 CH",
+   "title": "Thông báo thay đổi nhân sự - Nghị quyết HĐQT tái bổ nhiệm Phó Tổng Giám đốc - Ông Trần Quốc Thảo",
+   "link": "https://ttcagris.com.vn/media/Quan%20he%20nha%20dau%20tu/20250717%20-%20SBT%20-%20TB%20TDNS%20-%20Nghi%20quyet%20tai%20bo%20nhiem%20Pho%20TGD%20-%20Tran%20Quoc%20Thao.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "17/07/2025",
+   "time": "04:10 CH",
+   "title": "Thông báo lãi suất Kỳ Tính Lãi 4 của Trái phiếu SBTH2427001 mã chứng khoán SBT12401",
+   "link": "https://ttcagris.com.vn/media/Quan%20he%20nha%20dau%20tu/20250717%20-%20SBT%20-%20CBTT%20Thong%20bao%20lai%20suat%20cho%20ky%20tinh%20lai%2004%20ma%20TP%20SBT12401.pdf",
+   "cat_src": "Định kỳ"
+  },
+  {
+   "date": "16/07/2025",
+   "time": "05:33 CH",
+   "title": "Bản cung cấp thông tin Người phụ trách Quản trị Công ty kiêm Thư ký Công ty - Ông Đinh Vũ Quốc Huy",
+   "link": "https://ttcagris.com.vn/media/Quan%20he%20nha%20dau%20tu/20250715%20-%20SBT%20-%20Ban%20cung%20cap%20TT%20-%20Dinh%20Vu%20Quoc%20Huy.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "16/07/2025",
+   "time": "05:32 CH",
+   "title": "Thông báo thay đổi nhân sự - Nghị quyết HĐQT Miễn nhiệm Thư ký Công ty đối với Bà Võ Thị Tuyết Oanh và bổ nhiệm Người phụ trách Quản trị công ty kiêm Thư ký Công ty đối với Ông Đinh Vũ Quốc Huy",
+   "link": "https://ttcagris.com.vn/media/Quan%20he%20nha%20dau%20tu/20250715%20-%20SBT%20-%20Thong%20bao%20TDNS%20-%20Nghi%20quyet%20HDQT%20ve%20viec%20mien%20nhiem%20TKCT%20va%20bo%20nhiem%20Nguoi%20phu%20trach%20QTCT%20kiem%20TKCT.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "14/07/2025",
+   "time": "10:37 SA",
+   "title": "Thông báo của Tổng Công ty Lưu ký và Bù trừ Chứng khoán Việt Nam về Ngày ĐKCC và xác nhận Danh sách NSHCK thực hiện quyền mua trái phiếu chuyển đổi thông qua thực hiện quyền mua cho cổ đông hiện hữu",
+   "link": "https://ttcagris.com.vn/media/Quan%20he%20nha%20dau%20tu/20250714%20-%20VSDC%20-%20TB%20NDKCC%20va%20xac%20nhan%20DS%20NSHCK%20thuc%20hien%20quyen%20mua%20TPCD.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "11/07/2025",
+   "time": "07:30 CH",
+   "title": "CBTT đính chính nội dung Thông báo hướng dẫn thực hiện quyền mua, chuyển nhượng quyền mua trái phiếu chuyển đổi",
+   "link": "https://ttcagris.com.vn/media/20250711%20-%20SBT%20-%20CBTT%20dinh%20chinh%20noi%20dung%20TB%20huong%20dan%20thuc%20hien%20quyen%20mua%20TPCD.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "10/07/2025",
+   "time": "02:19 CH",
+   "title": "Thông báo ngày đăng ký cuối cùng thực hiện quyền mua trái phiếu chuyển đổi chào bán ra công chúng",
+   "link": "https://ttcagris.com.vn/media/20250709%20-%20SBT%20-%20Thong%20bao%20NDKCC%20thuc%20hien%20quyen%20mua%20trai%20phieu%20chuyen%20doi%20ra%20cong%20chung.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "10/07/2025",
+   "time": "02:06 CH",
+   "title": "CBTT Nghị quyết HĐQT thông qua kế hoạch phân phối trái phiếu chuyển đổi ra công chúng",
+   "link": "https://ttcagris.com.vn/media/20250709%20-%20SBT%20-%20CBTT%20NQ%20HDQT%20thong%20qua%20ke%20hoach%20phan%20phoi%20TPCD%20ra%20cong%20chung.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "10/07/2025",
+   "time": "01:58 CH",
+   "title": "Thông báo chào bán trái phiếu chuyển đổi ra công chúng",
+   "link": "https://ttcagris.com.vn/media/20250709%20-%20SBT%20-%20TB%20chao%20ban%20TP%20ra%20cong%20chung.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "10/07/2025",
+   "time": "01:45 CH",
+   "title": "Giấy chứng nhận đăng ký chào bán trái phiếu chuyển đổi ra công chúng",
+   "link": "https://ttcagris.com.vn/media/20250703%20-%20SBT%20-%20Giay%20chung%20nhan%20dang%20ky%20chao%20ban%20TP%20ra%20cong%20chung.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "10/07/2025",
+   "time": "01:43 CH",
+   "title": "Bản cáo bạch chào bán trái phiếu chuyển đổi ra công chúng",
+   "link": "https://ttcagris.com.vn/media/SBT%20-%20Ban%20cao%20bach%20chao%20ban%20TPC%C4%90%20ra%20cong%20chung.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "10/07/2025",
+   "time": "01:40 CH",
+   "title": "Phụ lục Bản cáo bạch chào bán trái phiếu chuyển đổi ra công chúng",
+   "link": "https://ttcagris.com.vn/media/20250710%20-%20SBT%20-%20Phu%20luc%20Ban%20cao%20bach%20chao%20ban%20TP%20ra%20cong%20chung.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "10/07/2025",
+   "time": "01:39 CH",
+   "title": "Thông báo hướng dẫn thực hiện quyền mua, chuyển nhượng quyền mua trái phiếu chuyển đổi - Mẫu giấy chuyển nhượng quyền mua - Mẫu giấy đăng ký mua trái phiếu chuyển đổi",
+   "link": "https://ttcagris.com.vn/media/20250709%20-%20SBT%20-%20Huong%20dan%20thuc%20hien%20quyen%20mua%20TPCD%20-%20Mau%20giay%20chuyen%20nhuong%20quyen%20mua%20-%20Mau%20giay%20dang%20ky%20mua.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "04/07/2025",
+   "time": "02:09 CH",
+   "title": "CBTT kết quả chào bán trái phiếu riêng lẻ SBT12501",
+   "link": "https://ttcagris.com.vn/media/20250704%20-%20SBT%20-%20CBTT%20ket%20qua%20chao%20ban%20trai%20phieu%20rieng%20le%20SBT12501.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "02/07/2025",
+   "time": "01:27 CH",
+   "title": "Thông báo ngày đăng ký cuối cùng để thực hiện quyền chi trả lãi kỳ 3 của trái phiếu riêng lẻ mã SBT12401",
+   "link": "https://ttcagris.com.vn/media/20250630%20-%20SBT%20-%20Thong%20bao%20Ngay%20DKCC%20thuc%20hien%20quyen%20chi%20tra%20lai%20ky%2003%20TP%20SBT12401.pdf",
+   "cat_src": "Định kỳ"
+  },
+  {
+   "date": "01/07/2025",
+   "time": "05:30 CH",
+   "title": "Bản cung cấp thông tin Phó Tổng Giám đốc Khối Cung ứng - Bà Nguyễn Thị Lan Phương",
+   "link": "https://ttcagris.com.vn/media/20250630%20-%20SBT%20-%20Ban%20cung%20cap%20TT%20-%20Pho%20TGD%20Khoi%20cung%20ung%20-%20Nguyen%20Thi%20Lan%20Phuong.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "01/07/2025",
+   "time": "05:29 CH",
+   "title": "Thông báo thay đổi nhân sự - Nghị quyết HĐQT Bổ nhiệm Phó Tổng Giám đốc Khối Cung ứng - Bà Nguyễn Thị Lan Phương",
+   "link": "https://ttcagris.com.vn/media/20250630%20-%20SBT%20-%20Thong%20bao%20TDNS%20-%20Nghi%20quyet%20HDQT%20bo%20nhiem%20Pho%20TGD%20Khoi%20cung%20ung%20-%20Ba%20Nguyen%20Thi%20Lan%20Phuong.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "01/07/2025",
+   "time": "05:25 CH",
+   "title": "Thông báo thay đổi nhân sự - Nghị quyết HĐQT Miễn nhiệm Phó Tổng Giám đốc - Bà Đoàn Vũ Uyên Duyên",
+   "link": "https://ttcagris.com.vn/media/20250630%20-%20SBT%20-%20Thong%20bao%20TDNS%20-%20Nghi%20quyet%20HDQT%20mien%20nhiem%20Pho%20TGD%20-%20Ba%20Doan%20Vu%20Uyen%20Duyen.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "30/06/2025",
+   "time": "07:01 CH",
+   "title": "CBTT tỷ lệ sở hữu nước ngoài tối đa của CTCP Thành Thành Công - Biên Hòa",
+   "link": "https://ttcagris.com.vn/media/20250630%20-%20SBT%20-%20CBTT%20ty%20le%20SHNN%20toi%20da%20tai%20SBT.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "27/06/2025",
+   "time": "05:29 CH",
+   "title": "CBTT Nghị quyết HĐQT phê duyệt các công việc liên quan đến việc chào bán và phát hành trái phiếu doanh nghiệp năm 2025 theo hình thức cháo bán riêng lẻ",
+   "link": "https://ttcagris.com.vn/media/20250626%20-%20SBT%20-%20CBTT%20NQ%20H%C4%90QT%20thong%20qua%20phat%20hanh%20trai%20phieu%20doanh%20nghiep%20rieng%20le.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "26/06/2025",
+   "time": "04:59 CH",
+   "title": "CBTT về việc giảm tỷ lệ sở hữu trong một công ty dẫn đến công ty đó không còn là công ty con - Công ty Cổ phần Cao Su Nước Trong",
+   "link": "https://ttcagris.com.vn/media/20250626%20-%20SBT%20-%20CBTT%20ve%20viec%20giam%20ty%20le%20so%20huu%20tai%20cong%20ty%20con%20-%20CTCP%20Cao%20Su%20Nuoc%20Trong.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "18/06/2025",
+   "time": "11:07 SA",
+   "title": "CBTT về việc giảm tỷ lệ sở hữu trong một công ty dẫn đến công ty đó không còn là công ty con - Công ty Cổ phần In Thanh Niên",
+   "link": "https://ttcagris.com.vn/media/20250617%20-%20SBT%20-%20CBTT%20ve%20viec%20giam%20ty%20le%20so%20huu%20tai%20cong%20ty%20con.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "17/06/2025",
+   "time": "04:39 CH",
+   "title": "Thông báo lãi suất Kỳ Tính Lãi 9 của Trái phiếu SBTH2327001 mã chứng khoán SBT12301",
+   "link": "https://ttcagris.com.vn/media/service/20250617%20-%20SBT%20-%20CBTT%20Thong%20bao%20lai%20suat%20cho%20ky%20tinh%20lai%2009%20ma%20TP%20SBT12301.pdf",
+   "cat_src": "Định kỳ"
+  },
+  {
+   "date": "06/06/2025",
+   "time": "01:53 CH",
+   "title": "Thông báo ngày đăng ký cuối cùng để thực hiện quyền chi trả lãi kỳ 8 của trái phiếu riêng lẻ mã SBT12301",
+   "link": "https://ttcagris.com.vn/media/service/20250606%20-%20SBT%20-%20Thong%20bao%20NDKCC%20chi%20tra%20lai%20ky%208%20TP%20SBT12301.pdf",
+   "cat_src": "Định kỳ"
+  },
+  {
+   "date": "29/05/2025",
+   "time": "02:12 CH",
+   "title": "CBTT Nghị quyết HĐQT về việc thông qua phương án đảm bảo việc phát hành cổ phiếu để thực hiện quyền chuyển đổi trái phiếu đáp ứng quy định tỷ lệ SHNN và thông qua hồ sơ chào bán TPCĐ ra công chúng",
+   "link": "https://ttcagris.com.vn/media/service/20250529%20-%20SBT%20-%20CBTT%20NQ%20HDQT%20thong%20qua%20PA%20dam%20bao%20PHCP%20dap%20ung%20ty%20le%20SHNN%20va%20ho%20so%20chao%20ban%20TPC%C4%90.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "14/05/2025",
+   "time": "09:01 SA",
+   "title": "Thông báo ngày đăng ký cuối cùng để thực hiện quyền chi trả lãi kỳ 02 của Trái phiếu riêng lẻ SBTB2427001 (Mã SBT12402)",
+   "link": "https://ttcagris.com.vn/media/service/20250513%20-%20SBT%20-%20Thong%20bao%20Ngay%20DKCC%20thuc%20hien%20quyen%20chi%20tra%20lai%20ky%2002%20TP%20SBTB2427001.pdf",
+   "cat_src": "Định kỳ"
+  },
+  {
+   "date": "09/05/2025",
+   "time": "04:56 CH",
+   "title": "Bản cung cấp thông tin Phó Tổng Giám đốc - Ông Huỳnh Văn Pháp",
+   "link": "https://ttcagris.com.vn/media/service/20250508%20-%20SBT%20-%20Ban%20cung%20cap%20TT%20-%20Pho%20TGD%20Huynh%20Van%20Phap.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "09/05/2025",
+   "time": "04:54 CH",
+   "title": "Thông báo thay đổi nhân sự - Nghị quyết HĐQT Bổ nhiệm Phó Tổng Giám đốc - Ông Huỳnh Văn Pháp",
+   "link": "https://ttcagris.com.vn/media/service/20250508%20-%20SBT%20-%20Thong%20bao%20thay%20doi%20nhan%20su%20-%20NQ%20HDQT%20bo%20nhiem%20PTGD%20-%20Huynh%20Van%20Phap.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "08/05/2025",
+   "time": "07:37 CH",
+   "title": "CBTT về việc tham gia góp vốn thành lập để tăng sở hữu trong một công ty dẫn đến công ty đó trở thành công ty con",
+   "link": "https://ttcagris.com.vn/media/service/20250508%20-%20SBT%20-%20CBTT%20tham%20gia%20gop%20von%20thanh%20lap%20cong%20ty%20con.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "23/04/2025",
+   "time": "08:34 SA",
+   "title": "Thông báo ngày đăng ký cuối cùng để thực hiện quyền chi trả lãi kỳ 6 của Trái phiếu riêng lẻ SBTB2326002 (Mã SBT12302)",
+   "link": "https://ttcagris.com.vn/media/service/20250422%20-%20SBT%20-%20Thong%20bao%20NDKCC%20chi%20tra%20la%20ky%206%20TP%20SBT12302.pdf",
+   "cat_src": "Định kỳ"
+  },
+  {
+   "date": "11/04/2025",
+   "time": "08:30 SA",
+   "title": "CBTT Nghị quyết HĐQT về việc thành lập văn phòng đại diện của Công ty tại Thành phố Hồ Chí Minh",
+   "link": "https://ttcagris.com.vn/media/service/20250410%20-%20SBT%20-%20CBTT%20NQ%20HDQT%20ve%20viec%20thanh%20lap%20van%20phong%20dai%20dien%20cua%20cong%20ty.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "21/03/2025",
+   "time": "04:31 CH",
+   "title": "CBTT Nghị quyết HĐQT về việc thông qua hồ sơ đăng ký chào bán trái phiếu chuyển đổi ra công chúng cho cổ đông sở hữu cổ phần phổ thông",
+   "link": "https://ttcagris.com.vn/media/service/20250320%20-%20SBT%20-%20CBTT%20NQ%20HDQT%20thong%20qua%20ho%20so%20dang%20ky%20chao%20ban%20TPCD%20ra%20cong%20chung.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "21/03/2025",
+   "time": "04:30 CH",
+   "title": "CBTT Nghị quyết HĐQT về việc thông qua chi tiết phương án phát hành, phương án sử dụng vốn của đợt phát hành trái phiếu chuyển đổi ra công chúng năm 2025",
+   "link": "https://ttcagris.com.vn/media/service/20250320%20-%20SBT%20-%20CBTT%20NQ%20HDQT%20thong%20qua%20chi%20tiet%20PAPH%20TPCD%20ra%20cong%20chung%202025.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "18/03/2025",
+   "time": "01:27 CH",
+   "title": "Thông báo lãi suất Kỳ Tính Lãi 8 của Trái phiếu SBTH2327001 mã chứng khoán SBT12301",
+   "link": "https://ttcagris.com.vn/media/service/20250318%20-%20SBT%20-%20CBTT%20Thong%20bao%20lai%20suat%20cho%20ky%20tinh%20lai%2008%20ma%20TP%20SBT12301.pdf",
+   "cat_src": "Định kỳ"
+  },
+  {
+   "date": "04/03/2025",
+   "time": "01:30 CH",
+   "title": "Thông báo ngày đăng ký cuối cùng để thực hiện quyền chi trả lãi kỳ 7 của trái phiếu riêng lẻ mã SBT12301",
+   "link": "https://ttcagris.com.vn/media/service/20250304%20-%20SBT%20-%20Thong%20bao%20NDKCC%20thuc%20hien%20quyen%20chi%20tra%20lai%20ky%207%20cua%20TPRL%20SBT12301.pdf",
+   "cat_src": "Định kỳ"
+  },
+  {
+   "date": "03/03/2025",
+   "time": "11:07 SA",
+   "title": "Thông báo của Tổng Công ty Lưu ký và Bù trừ Chứng khoán Việt Nam về Ngày ĐKCC và xác nhận Danh sách NSHCK thực hiện quyền nhận cổ tức 2024 bằng tiền cho cổ đông sở hữu cổ phần ưu đãi",
+   "link": "https://ttcagris.com.vn/media/service/20250226%20-%20VSDC%20-%20Thong%20bao%20NDKCC%20va%20xac%20nhan%20DS%20NSHCK%20tra%20co%20tuc%202024%20cho%20CP%20uu%20dai%20co%20tuc.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "01/03/2025",
+   "time": "03:51 CH",
+   "title": "CBTT Định kỳ của Doanh nghiệp phát hành Trái phiếu - Tình hình tài chính 6 tháng đầu Niên độ 2024-2025",
+   "link": "https://ttcagris.com.vn/media/service/20250301%20-%20SBT%20-%20BC%20tinh%20hinh%20tai%20chinh.pdf",
+   "cat_src": "Định kỳ"
+  },
+  {
+   "date": "28/02/2025",
+   "time": "04:14 CH",
+   "title": "CBTT Định kỳ của Doanh nghiệp phát hành Trái phiếu - Tình hình sử dụng số tiền thu được từ việc phát hành trái phiếu 6 tháng đầu Niên độ 2024-2025",
+   "link": "https://ttcagris.com.vn/media/service/20250225%20-%20SBT%20-%20CBTT%20BC%20tinh%20hinh%20sdv%20trai%20phieu.pdf",
+   "cat_src": "Định kỳ"
+  },
+  {
+   "date": "25/02/2025",
+   "time": "05:11 CH",
+   "title": "CBTT Định kỳ của Doanh nghiệp phát hành Trái phiếu - Tình hình thực hiện các cam kết với người sở hữu trái phiếu 6 tháng đầu niên độ 2024-2025",
+   "link": "https://ttcagris.com.vn/media/service/20250225%20-%20SBT%20-%20BC%20cam%20ket%20voi%20NSHTP%206T%20ND%2024-25.pdf",
+   "cat_src": "Định kỳ"
+  },
+  {
+   "date": "25/02/2025",
+   "time": "05:10 CH",
+   "title": "CBTT Định kỳ của Doanh nghiệp phát hành Trái phiếu - Tình hình thanh toán gốc, lãi trái phiếu doanh nghiệp 6 tháng đầu Niên độ 2024-2025",
+   "link": "https://ttcagris.com.vn/media/service/20250225%20-%20SBT%20-%20BC%20tinh%20hinh%20thanh%20toan%20goc%20lai%206T%20ND%2024-25.pdf",
+   "cat_src": "Định kỳ"
+  },
+  {
+   "date": "25/02/2025",
+   "time": "04:30 CH",
+   "title": "Thông báo ngày đăng ký cuối cùng thực hiện quyền nhận cổ tức năm 2024 bằng tiền cho cổ đông sở hữu cổ phiếu ưu đãi",
+   "link": "https://ttcagris.com.vn/media/service/20250225%20-%20SBT%20-%20Thong%20bao%20NDKCC%20THQ%20nhan%20co%20tuc%20cua%20CP%20uu%20dai%202024.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "25/02/2025",
+   "time": "04:29 CH",
+   "title": "CBTT Nghị quyết HĐQT thông qua việc chi trả cổ tức năm 2024 bằng tiền cho cổ đông sở hữu cổ phiếu ưu đãi",
+   "link": "https://ttcagris.com.vn/media/service/20250225%20-%20SBT%20-%20CBTT%20NQ%20HDQT%20ve%20viec%20chi%20tra%20co%20tuc%20CP%20uu%20dai%202024.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "14/02/2025",
+   "time": "09:25 SA",
+   "title": "Thông báo của Sở Giao dịch Chứng khoán TP. Hồ Chí Minh về việc giao dịch chứng khoán thay đổi niêm yết",
+   "link": "https://ttcagris.com.vn/media/service/20250212%20-%20SBT%20-%20THONG%20BAO%20NGAY%20GD%20CUA%20CP%20TDNY.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "13/02/2025",
+   "time": "05:49 CH",
+   "title": "Thông báo thay đổi giấy Chứng nhận đăng ký doanh nghiệp lần thứ 18",
+   "link": "https://ttcagris.com.vn/media/service/20250213%20-%20SBT%20-%20Thong%20bao%20thay%20doi%20Giay%20chung%20nhan%20dang%20ky%20doanh%20nghiep%20lan%20thu%2018.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "12/02/2025",
+   "time": "03:35 CH",
+   "title": "CBTT Quyết định thay đổi đăng ký niêm yết",
+   "link": "https://ttcagris.com.vn/media/service/20250212%20-%20SBT%20-%20CBTT%20Quy%E1%BA%BFt%20%C4%91%E1%BB%8Bnh%20thay%20%C4%91%E1%BB%95i%20%C4%91%C4%83ng%20k%C3%BD%20ni%C3%AAm%20y%E1%BA%BFt.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "07/02/2025",
+   "time": "03:42 CH",
+   "title": "CBTT về việc chứng nhận điều chỉnh thông tin số lượng cổ phiếu đăng ký",
+   "link": "https://ttcagris.com.vn/media/service/20250207%20-%20SBT%20-%20CBTT%20chung%20nhan%20dieu%20chinh%20thong%20tin%20so%20luong%20co%20phieu%20dang%20ky.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "04/02/2025",
+   "time": "03:04 CH",
+   "title": "Thông báo ngày đăng ký cuối cùng để thực hiện quyền chi trả lãi kỳ 01 của Trái phiếu riêng lẻ SBTB2427001 (Mã SBT12402)",
+   "link": "https://ttcagris.com.vn/media/service/20250204%20-%20SBT%20-%20Thong%20bao%20Ngay%20DKCC%20thuc%20hien%20quyen%20chi%20tra%20lai%20ky%2001%20TP%20SBTB2427001%20(ma%20SBT12402).pdf",
+   "cat_src": "Định kỳ"
+  },
+  {
+   "date": "24/01/2025",
+   "time": "11:00 CH",
+   "title": "Thông báo thay đổi nhân sự - Nghị quyết HĐQT Miễn nhiệm Phó Tổng Giám đốc Khối Cung ứng - Bà Lâm Thị Cẩm Lệ",
+   "link": "https://ttcagris.com.vn/media/service/20250124%20-%20SBT%20-%20Thong%20bao%20TDNS%20-%20Nghi%20quyet%20HDQT%20mien%20nhiem%20Pho%20TGD%20Khoi%20cung%20ung%20-%20Ba%20Lam%20Thi%20Cam%20Le.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "24/01/2025",
+   "time": "05:05 CH",
+   "title": "UBCKNN xác nhận kết quả phát hành cổ phiếu để trả cổ tức NĐ 2022-2023 và NĐ 2023-2024",
+   "link": "https://ttcagris.com.vn/media/service/20250124%20-%20CBTT%20%20UBCKNN%20nhan%20tai%20lieu%20BC%20KQPH%20co%20phieu%20de%20tra%20co%20tuc%20SBT.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "21/01/2025",
+   "time": "05:52 CH",
+   "title": "CBTT điều lệ công ty được sửa đổi, bổ sung tháng 1/2025 (do phát hành cổ phiếu trả cổ tức NĐ 2022-2023 và NĐ 2023-2024)",
+   "link": "https://ttcagris.com.vn/media/service/20250121%20-%20CBTT%20thay%20doi%20dieu%20le%20(do%20phat%20hanh%20co%20phieu%20tra%20co%20tuc).pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "21/01/2025",
+   "time": "08:48 SA",
+   "title": "CBTT Định kỳ của Doanh nghiệp phát hành Trái phiếu - Tình hình thanh toán gốc, lãi trái phiếu doanh nghiệp - Trái phiếu SBTB2124001 (Mã chứng khoán: SBT121002) năm 2024",
+   "link": "https://ttcagris.com.vn/media/service/20250121%20-%20SBT%20-%20BC%20tinh%20hinh%20thanh%20toan%20goc%20lai%2031.12.2024%20trai%20phieu%20SBTB2124001.pdf",
+   "cat_src": "Định kỳ"
+  },
+  {
+   "date": "21/01/2025",
+   "time": "08:42 SA",
+   "title": "Thông báo ngày đăng ký cuối cùng để thực hiện quyền chi trả lãi kỳ 5 của Trái phiếu riêng lẻ SBTB2326002 (Mã SBT12302)",
+   "link": "https://ttcagris.com.vn/media/service/20250120%20-%20SBT%20-%20Thong%20bao%20Ngay%20DKCC%20thuc%20hien%20quyen%20chi%20tra%20lai%20ky%205%20TP%20SBT12302.pdf",
+   "cat_src": "Định kỳ"
+  },
+  {
+   "date": "20/01/2025",
+   "time": "11:30 CH",
+   "title": "Công bố thông tin hồ sơ báo cáo kết quả phát hành cổ phiếu để trả cổ tức NĐ 2022-2023 và NĐ 2023-2024",
+   "link": "https://ttcagris.com.vn/media/service/20250120%20-%20SBT%20-%20CBTT%20ho%20so%20Bao%20cao%20ket%20qua%20dot%20phat%20hanh%20co%20phieu%20de%20tra%20co%20tuc%20ND2223%20%26%202324.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "20/01/2025",
+   "time": "11:29 CH",
+   "title": "Nghị quyết HĐQT v/v thông qua kết quả phát hành cổ phiếu để trả cổ tức NĐ 2022-2023 và NĐ 2023-2024, đăng ký lưu ký, niêm yết bổ sung cổ phiếu, tăng vốn điều lệ và các vấn đề liên quan",
+   "link": "https://ttcagris.com.vn/media/service/20250120%20-%20SBT%20-%20NQ%20HDQT%20vv%20thong%20qua%20ket%20qua%20phat%20hanh%20co%20phieu%20tra%20co%20tuc%20ND2223%20%26%202324.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "20/01/2025",
+   "time": "11:28 CH",
+   "title": "Báo cáo kết quả đợt phát hành cổ phiếu để trả cổ tức NĐ 2022-2023 và NĐ 2023-2024",
+   "link": "https://ttcagris.com.vn/media/service/20250120%20-%20SBT%20-%20Bao%20cao%20ket%20qua%20dot%20phat%20hanh%20co%20phieu%20de%20tra%20co%20tuc%20ND2223%20%26%202324.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "20/01/2025",
+   "time": "11:27 CH",
+   "title": "Thông báo thay đổi số lượng cổ phiếu có quyền biểu quyết",
+   "link": "https://ttcagris.com.vn/media/service/20250120%20-%20SBT%20-%20Thong%20bao%20thay%20doi%20so%20luong%20co%20phieu%20co%20quyen%20bieu%20quyet.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "14/01/2025",
+   "time": "04:47 CH",
+   "title": "Thông báo lãi suất Kỳ Tính Lãi 3 của Trái phiếu SBTH2427001 mã chứng khoán SBT12401",
+   "link": "https://ttcagris.com.vn/media/20250114%20-%20SBT%20-%20CBTT%20Thong%20bao%20lai%20suat%20cho%20ky%20tinh%20lai%2003%20ma%20TP%20SBT12401.pdf",
+   "cat_src": "Định kỳ"
+  },
+  {
+   "date": "03/01/2025",
+   "time": "01:24 CH",
+   "title": "CBTT về việc ký Hợp đồng kiểm toán BCTC Bán niên và BCTC Niên độ 2024-2025 với Công ty TNHH Ernst & Young Việt Nam",
+   "link": "https://ttcagris.com.vn/media/service/20250103%20-%20SBT%20-%20CBTT%20don%20vi%20kiem%20toan%20BCTC%202425.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "02/01/2025",
+   "time": "07:09 CH",
+   "title": "Thông báo của Tổng Công ty Lưu ký và Bù trừ Chứng khoán Việt Nam về Ngày ĐKCC và xác nhận Danh sách NSHCK thực hiện quyền nhận cổ tức bằng cổ phiếu niên độ 2022-2023 và 2023-2024",
+   "link": "https://ttcagris.com.vn/media/service/20250102%20-%20VSDC%20-%20Thong%20bao%20NDKCC%20va%20xac%20nhan%20DS%20NSHCK%20tra%20co%20tuc%20ND%2022-23%20va%2023-24.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "02/01/2025",
+   "time": "04:45 CH",
+   "title": "CBTT Nghị quyết HĐQT về việc thông qua chủ trương ký kết các hợp đồng giao dịch giữa Công ty với người có liên quan",
+   "link": "https://ttcagris.com.vn/media/service/20250102%20-%20SBT%20-%20CBTT%20Nghi%20quyet%20HDQT%20thong%20qua%20giao%20dich%20voi%20nguoi%20co%20lien%20quan%202025.pdf",
+   "cat_src": "Bất thường"
   }
  ]
 }
