@@ -1306,7 +1306,7 @@ var wfData=[
   {l:'= EBITDA',v:2975,c:'#18c8e8',sub:true},
 ];
 var wfDiv=document.getElementById('wfDiv');
-wfData.forEach(function(r){
+if(wfDiv) wfData.forEach(function(r){
   var row=document.createElement('div');row.className='wfr';
   var max=26892;var pct=Math.abs(r.v)/max*100;
   var ind=r.indent?'padding-left:14px':'';
