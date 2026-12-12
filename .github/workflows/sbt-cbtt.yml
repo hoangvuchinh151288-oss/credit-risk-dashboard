@@ -1,0 +1,40 @@
+name: Cập nhật CBTT SBT
+
+on:
+  schedule:
+    - cron: "15 2,11 * * *"   # 09:15 và 18:15 giờ Việt Nam
+  workflow_dispatch: {}        # cho phép bấm chạy tay trong tab Actions
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sbt-cbtt
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Cài Playwright
+        run: |
+          pip install playwright==1.47.0
+          python -m playwright install --with-deps chromium
+      - name: Lấy danh sách công bố thông tin
+        run: python scripts/fetch_sbt_cbtt.py
+      - name: Commit nếu có thay đổi
+        run: |
+          if git diff --quiet -- data/sbt-cbtt.json; then
+            echo "Không có thay đổi."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/sbt-cbtt.json
+          git commit -m "CBTT SBT: cập nhật tự động $(TZ=Asia/Ho_Chi_Minh date '+%d/%m/%Y %H:%M')"
+          git push

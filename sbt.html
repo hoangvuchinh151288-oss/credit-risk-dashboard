@@ -1131,7 +1131,7 @@ calcDerived();
 function loadFromSheets(){
   var statusEl = document.getElementById('sheets-status');
   if(!SHEET_ID || SHEET_ID.length < 10){
-    if(statusEl){ statusEl.textContent = '⚠️ Chưa cấu hình Google Sheets ID — đang dùng dữ liệu cache: ' + D.ten_ky; statusEl.style.color='var(--amber)'; }
+    if(statusEl){ statusEl.textContent = 'Số liệu tài chính: nhúng sẵn trong trang (' + D.ten_ky + ') — cập nhật khi có BCTC mới'; statusEl.style.color='var(--muted)'; }
     return;
   }
   if(statusEl){ statusEl.textContent = '⟳ Đang tải dữ liệu từ Google Sheets...'; statusEl.style.color='var(--amber)'; }
@@ -1682,11 +1682,13 @@ monitors.forEach(function(m){
 });
 
 /* ════════════════════════════════════════════════════
-   TAB 6 · CÔNG BỐ THÔNG TIN — Live crawler
-   Nguồn: ttcagris.com.vn/quan-he-nha-dau-tu/cong-bo-thong-tin?year=2026&cate=3
+   TAB 6 · CÔNG BỐ THÔNG TIN
+   Danh sách thô: data/sbt-cbtt.json — GitHub Actions (.github/workflows/sbt-cbtt.yml)
+   lấy từ ttcagris.com.vn (mục Định kỳ + Bất thường, năm hiện tại và năm trước) 2 lần/ngày.
+   CBTT_CACHE bên dưới = các mục phân tích viết tay (BCTC, ĐHĐCĐ, tin báo chí), gộp chung khi hiển thị.
    ════════════════════════════════════════════════════ */
 
-// Cached data scraped 27/03/2026
+// Mục phân tích viết tay + danh sách dự phòng khi không đọc được data/sbt-cbtt.json
 var CBTT_CACHE = [
   {date:'30/10/2026',title:'🆕 BCTC HỢP NHẤT Q1 NĐ 2026-2027 (01/07–30/09/2026, tự lập): DT 7,616 tỷ (+41.8%) · biên gộp 6.24% (cùng kỳ 9.30%) · LNTT 205 tỷ (+0.9%) · LNST 155 tỷ (−21.8%) · lãi vay 487 tỷ (+43.8%). ⚠️ Phải thu KH 5,667 tỷ (+126% so với 30/06) · trả trước các bên khác 5,731 tỷ · LCTT HĐKD −385 tỷ · miễn truy đòi 5,218 tỷ · tổng vay 19,556 tỷ. NCI giảm 495 tỷ do thanh lý công ty con.',link:'https://ttcagris.com.vn/quan-he-nha-dau-tu/cong-bo-thong-tin',cat:'bctc'},
   {date:'28/09/2026',title:'📗 BCTC HỢP NHẤT KIỂM TOÁN NĐ 2025-2026 (EY, chấp nhận toàn phần): DT 26,733 tỷ, LNTT 911 tỷ, LNST 846 tỷ; tổng tài sản 37,799 tỷ (tự lập 38,324), phải thu KH 2,503 (2,662), trả trước NB NH 6,459 (tự lập NH+DH 7,283), tiền 2,003 (2,042), LCTT HĐKD −135 (−333). Dashboard đã chuyển sang số kiểm toán 12/12/2026.',link:'https://ttcagris.com.vn/quan-he-nha-dau-tu/cong-bo-thong-tin',cat:'bctc'},
@@ -1728,6 +1730,8 @@ var cbttCats={
   'trai-phieu':  {label:'Trái phiếu / Tăng vốn', col:'var(--red)',    bg:'rgba(224,64,64,.08)',   icon:'🔴'},
   'co-tuc':      {label:'Cổ tức / Cổ phiếu',     col:'var(--amber)', bg:'rgba(232,160,32,.07)', icon:'🟡'},
   'nhan-su':     {label:'Nhân sự',                col:'var(--blue)',  bg:'rgba(74,144,226,.07)', icon:'🔵'},
+  'tra-lai':     {label:'Trả lãi / gốc / mua lại TP', col:'var(--teal)', bg:'rgba(24,200,232,.07)', icon:'🧾'},
+  'dau-tu':      {label:'Công ty con / liên kết', col:'var(--purple)', bg:'rgba(155,127,232,.07)', icon:'🏢'},
   'bctc':        {label:'BCTC / Kiểm toán',       col:'var(--green)', bg:'rgba(31,200,122,.07)', icon:'🟢'},
   'hanh-chinh':  {label:'Hành chính',             col:'var(--muted)', bg:'rgba(255,255,255,.03)',icon:'⚪'},
   'giao-dich-lq':{label:'Giao dịch người liên quan',col:'var(--purple)',bg:'rgba(155,127,232,.07)',icon:'🟣'}
@@ -1735,7 +1739,9 @@ var cbttCats={
 
 // Risk tags for credit-relevant disclosures
 var cbttRiskMap = {
-  'trai-phieu': {risk:'⚠️ TĂNG NỢ', color:'var(--red)'},
+  'trai-phieu': {risk:'⚠️ NỢ TRÁI PHIẾU', color:'var(--red)'},
+  'tra-lai':    {risk:'📅 NGHĨA VỤ NỢ', color:'var(--teal)'},
+  'dau-tu':     {risk:'🔍 PHẠM VI HỢP NHẤT', color:'var(--purple)'},
   'co-tuc':     {risk:'ℹ️ VỐN', color:'var(--amber)'},
   'giao-dich-lq':{risk:'📋 LIÊN QUAN', color:'var(--purple)'},
   'bctc':       {risk:'✅ BCTC', color:'var(--green)'}
@@ -1747,6 +1753,7 @@ var cbttFilter = 'all';
 function loadCBTT(){
   if(cbttLoaded) return;
   cbttLoaded = true;
+  renderCBTTAnalysis();  // phần tử #cbtt-analysis nằm sau thẻ <script>, nên vẽ khi mở tab
   renderCBTT(CBTT_CACHE);
   // Attempt live fetch via proxy
   fetchLiveCBTT();
@@ -1779,94 +1786,56 @@ function mergeCBTT(fresh){
   out.sort(function(a,b){ return pd(b.date)-pd(a.date); });
   return out;
 }
+function cbttParseISO(t){ var d = t ? new Date(t) : null; return (d && !isNaN(d)) ? d : null; }
+function cbttFmt(d){ return d.toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}); }
 function fetchLiveCBTT(){
   var statusEl = document.getElementById('cbtt-status');
-  if(statusEl) { statusEl.textContent = '⟳ Đang tải dữ liệu mới nhất từ ttcagris.com.vn...'; statusEl.style.color='var(--amber)'; }
-
-  // Fix: dùng Promise.race thay AbortSignal.timeout (tương thích mọi trình duyệt)
-  var timeout = new Promise(function(_, reject){
-    setTimeout(function(){ reject(new Error('Timeout sau 8 giây')); }, 8000);
-  });
-  var proxyUrl = 'https://api.allorigins.win/get?url=' + encodeURIComponent('https://ttcagris.com.vn/quan-he-nha-dau-tu/cong-bo-thong-tin?year=2026&cate=3');
-  Promise.race([fetch(proxyUrl), timeout])
-    .then(function(r){ return r.json(); })
+  if(statusEl){ statusEl.textContent = '⟳ Đang đọc danh sách công bố...'; statusEl.style.color='var(--amber)'; }
+  // File do GitHub Actions cập nhật trên chính repo này — không dùng proxy bên ngoài nên không bị chặn CORS.
+  fetch('data/sbt-cbtt.json?t=' + Date.now(), {cache:'no-store'})
+    .then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then(function(j){
-      var html = j.contents || '';
-      if(!html){ throw new Error('Nội dung rỗng từ proxy'); }
-      var parser = new DOMParser();
-      var doc = parser.parseFromString(html, 'text/html');
-      var rows = doc.querySelectorAll('table tbody tr');
-      if(rows.length === 0){ throw new Error('Không tìm thấy dữ liệu trong trang'); }
-      var fresh = [];
-      rows.forEach(function(r){
-        var tds = r.querySelectorAll('td');
-        var link = r.querySelector('a');
-        if(tds.length >= 2 && tds[1].innerText.trim()){
-          var dateStr = tds[0].innerText.trim();
-          var parts = dateStr.split('|');
-          fresh.push({
-            date: parts[0]?parts[0].trim():'',
-            time: parts[1]?parts[1].trim():'',
-            title: tds[1].innerText.trim(),
-            link: fixCBTTLink(link),
-            cat: categorizeCBTT(tds[1].innerText.trim())
-          });
-        }
+      var raw = (j && j.items) || [];
+      if(!raw.length) throw new Error('File rỗng');
+      var fresh = raw.map(function(it){
+        return {date:it.date, time:it.time||'', title:it.title, link:it.link||'',
+                cat:categorizeCBTT(it.title), src:it.cat_src||''};
       });
-      if(fresh.length > 0){
-        var merged = mergeCBTT(fresh);
-        renderCBTT(merged);
-        var badge = document.getElementById('cbtt-badge');
-        if(badge) badge.textContent = merged.length;
-        if(statusEl){ statusEl.textContent = '✅ Cập nhật lúc ' + new Date().toLocaleTimeString('vi-VN') + ' · ' + fresh.length + ' CBTT live + ' + (merged.length - fresh.length) + ' mục phân tích'; statusEl.style.color='var(--green)'; }
-      } else {
-        throw new Error('Không có dữ liệu hợp lệ');
+      var merged = mergeCBTT(fresh);
+      renderCBTT(merged);
+      var badge = document.getElementById('cbtt-badge');
+      if(badge) badge.textContent = merged.length;
+      var chk = cbttParseISO(j.checked_at), upd = cbttParseISO(j.updated_at);
+      var ageDays = chk ? (Date.now() - chk.getTime())/864e5 : 99;
+      if(statusEl){
+        var txt = '✅ ' + raw.length + ' công bố từ trang IR AgriS (Định kỳ + Bất thường) + ' + (merged.length - raw.length) + ' mục phân tích'
+          + (chk ? ' · kiểm tra lần cuối ' + cbttFmt(chk) : '')
+          + (upd ? ' · có tin mới lần cuối ' + cbttFmt(upd) : '');
+        if(ageDays > 3){ txt = '⚠️ Bộ lấy tin tự động chưa chạy ' + Math.floor(ageDays) + ' ngày — danh sách có thể thiếu tin mới. ' + txt; statusEl.style.color='var(--amber)'; }
+        else statusEl.style.color='var(--green)';
+        statusEl.textContent = txt;
       }
     })
     .catch(function(e){
-      // Fallback: dùng proxy thứ 2
-      var proxy2 = 'https://corsproxy.io/?' + encodeURIComponent('https://ttcagris.com.vn/quan-he-nha-dau-tu/cong-bo-thong-tin?year=2026&cate=3');
-      var timeout2 = new Promise(function(_, reject){ setTimeout(function(){ reject(new Error('Timeout proxy 2')); }, 6000); });
-      Promise.race([fetch(proxy2), timeout2])
-        .then(function(r){ return r.text(); })
-        .then(function(html){
-          var parser = new DOMParser();
-          var doc = parser.parseFromString(html, 'text/html');
-          var rows = doc.querySelectorAll('table tbody tr');
-          if(rows.length === 0) throw new Error('Proxy 2: không có dữ liệu');
-          var fresh = [];
-          rows.forEach(function(r){
-            var tds = r.querySelectorAll('td');
-            var link = r.querySelector('a');
-            if(tds.length >= 2 && tds[1].innerText.trim()){
-              var dateStr = tds[0].innerText.trim();
-              var parts = dateStr.split('|');
-              fresh.push({ date: parts[0]?parts[0].trim():'', time: parts[1]?parts[1].trim():'', title: tds[1].innerText.trim(), link: fixCBTTLink(link), cat: categorizeCBTT(tds[1].innerText.trim()) });
-            }
-          });
-          if(fresh.length > 0){
-            var merged = mergeCBTT(fresh);
-            renderCBTT(merged);
-            var badge = document.getElementById('cbtt-badge');
-            if(badge) badge.textContent = merged.length;
-            if(statusEl){ statusEl.textContent = '✅ Cập nhật lúc ' + new Date().toLocaleTimeString('vi-VN') + ' (proxy 2) · ' + fresh.length + ' CBTT live + ' + (merged.length - fresh.length) + ' mục phân tích'; statusEl.style.color='var(--green)'; }
-          } else throw new Error('Không có dữ liệu từ proxy 2');
-        })
-        .catch(function(e2){
-          // Cuối cùng: dùng cache có sẵn
-          renderCBTT(CBTT_CACHE);
-          if(statusEl){ statusEl.textContent = '⚠️ Không thể kết nối trực tiếp — hiển thị cache (08/07/2026). Nhấn "Làm mới" để thử lại.'; statusEl.style.color='var(--amber)'; }
-        });
+      renderCBTT(CBTT_CACHE);
+      var badge = document.getElementById('cbtt-badge');
+      if(badge) badge.textContent = CBTT_CACHE.length;
+      if(statusEl){ statusEl.textContent = '⚠️ Không đọc được danh sách tự động (' + e.message + ') — đang hiển thị ' + CBTT_CACHE.length + ' mục lưu sẵn trong trang. Bấm "Mở trang gốc" để xem bản đầy đủ.'; statusEl.style.color='var(--amber)'; }
     });
 }
 
 function categorizeCBTT(title){
-  var t = title.toLowerCase();
-  if(t.includes('trái phiếu') || t.includes('chào bán') || t.includes('bản cáo bạch') || t.includes('phát hành')) return 'trai-phieu';
-  if(t.includes('cổ tức') || t.includes('cổ phiếu')) return 'co-tuc';
-  if(t.includes('nhân sự') || t.includes('bổ nhiệm') || t.includes('miễn nhiệm') || t.includes('tổng giám đốc') || t.includes('phó') || t.includes('người đứng đầu')) return 'nhan-su';
-  if(t.includes('bctc') || t.includes('báo cáo tài chính') || t.includes('kiểm toán') || t.includes('ey') || t.includes('ernst')) return 'bctc';
-  if(t.includes('liên quan') || t.includes('giao dịch')) return 'giao-dich-lq';
+  var t = (title||'').toLowerCase();
+  var has = function(){ for(var i=0;i<arguments.length;i++){ if(t.indexOf(arguments[i])!==-1) return true; } return false; };
+  if(has('nhân sự','bổ nhiệm','miễn nhiệm','bản cung cấp thông tin','người đứng đầu','phụ trách quản trị')) return 'nhan-su';
+  if(has('tình hình tài chính','báo cáo tài chính','bctc')) return 'bctc';
+  if(has('trả lãi','lãi suất','thanh toán gốc','mua lại trước hạn','mua lại trái phiếu','tính lãi')) return 'tra-lai';
+  if(has('trái phiếu','tpcđ','chào bán','bản cáo bạch')) return 'trai-phieu';
+  if(has('công ty con','công ty liên kết','góp vốn')) return 'dau-tu';
+  if(has('đăng ký doanh nghiệp','văn phòng đại diện','đăng ký hoạt động','chứng nhận đăng ký')) return 'hanh-chinh';
+  if(has('cổ tức','cổ phiếu','cổ phần phổ thông','cổ đông','niêm yết','vốn điều lệ')) return 'co-tuc';
+  if(has('tình hình tài chính','bctc','báo cáo tài chính','kiểm toán','ernst')) return 'bctc';
+  if(has('người có liên quan','giao dịch với')) return 'giao-dich-lq';
   return 'hanh-chinh';
 }
 
@@ -1882,7 +1851,7 @@ function renderCBTT(items){
   var sumEl = document.getElementById('cbtt-summary');
   if(sumEl){
     sumEl.innerHTML = '';
-    ['trai-phieu','co-tuc','nhan-su','bctc','giao-dich-lq','hanh-chinh'].forEach(function(cat){
+    ['trai-phieu','tra-lai','dau-tu','co-tuc','nhan-su','bctc','giao-dich-lq','hanh-chinh'].forEach(function(cat){
       if(!counts[cat]) return;
       var c = cbttCats[cat];
       var btn = document.createElement('button');
@@ -1916,7 +1885,7 @@ function renderCBTT(items){
 
     var leftCol = '<div style="flex-shrink:0;text-align:right;min-width:90px">'
       +'<div style="font-size:11px;font-weight:600;color:var(--text)">'+item.date+'</div>'
-      +'<div style="font-size:10px;color:var(--muted)">'+item.time+'</div>'
+      +'<div style="font-size:10px;color:var(--muted)">'+(item.time||'')+'</div>'
       +(isNew?'<div style="margin-top:3px;display:inline-block;font-size:9px;padding:1px 6px;border-radius:8px;background:rgba(31,200,122,.15);color:var(--green);font-weight:700">MỚI</div>':'')
       +'</div>';
 
@@ -1939,46 +1908,29 @@ function renderCBTTAnalysis(){
   var el = document.getElementById('cbtt-analysis');
   if(!el) return;
   el.innerHTML = ''
-    // Bond cluster alert
     +'<div style="background:rgba(224,64,64,.07);border:1px solid rgba(224,64,64,.25);border-radius:9px;padding:12px 14px;margin-bottom:10px">'
-    +'<div style="font-size:12px;font-weight:700;color:var(--red);margin-bottom:6px">🔴 CẢNH BÁO TÍN DỤNG QUAN TRỌNG — Chào bán Trái phiếu chuyển đổi mới (25/03/2026)</div>'
-    +'<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:8px">'
-    +'<div style="background:var(--bg3);border-radius:6px;padding:8px 10px"><div style="font-size:10px;color:var(--muted)">Loại trái phiếu</div><div style="font-size:12px;font-weight:600;color:var(--amber)">Chuyển đổi ra công chúng 2026</div></div>'
-    +'<div style="background:var(--bg3);border-radius:6px;padding:8px 10px"><div style="font-size:10px;color:var(--muted)">Lãi suất (từ BCTC HY1)</div><div style="font-size:12px;font-weight:600;color:var(--red)">9.5%/năm · Kỳ hạn 12/9/2026</div></div>'
-    +'<div style="background:var(--bg3);border-radius:6px;padding:8px 10px"><div style="font-size:10px;color:var(--muted)">Trái phiếu hiện hữu (TM26)</div><div style="font-size:12px;font-weight:600;color:var(--red)">~2,865 tỷ VND (DH+NH)</div></div>'
+    +'<div style="font-size:12px;font-weight:700;color:var(--red);margin-bottom:6px">🔴 Đợt trái phiếu ra công chúng mới, tối đa 1.000 tỷ (CBTT 16/11 và 01/12/2026)</div>'
+    +'<div style="font-size:11px;color:var(--text);line-height:1.7">HĐQT phê duyệt hồ sơ đăng ký chào bán trái phiếu doanh nghiệp ra công chúng tổng mệnh giá tối đa 1.000 tỷ đồng và phương án phát hành, sử dụng, trả nợ vốn (NQ HĐQT công bố 16/11/2026); phương án được sửa đổi, bổ sung ngày 01/12/2026. <b>Chưa có trong phân tích:</b> loại trái phiếu, kỳ hạn, lãi suất, tài sản bảo đảm và khoản nợ được tái cấp vốn — 2 file PDF trên trang IR là bản scan, em chưa đọc được nội dung. <b>Ý nghĩa với khoản vay:</b> tổng vay 30/09/2026 là 19,556 tỷ (B09a Q1 TM25); nếu 1.000 tỷ dùng để trả nợ cũ thì đòn bẩy gần như không đổi, nếu là vốn mới thì tổng vay tăng khoảng 5%. Cần đọc phương án sử dụng vốn trước khi kết luận. <span style="color:var(--muted)">Nguồn: CBTT Bất thường 16/11/2026 17:51–17:52, 01/12/2026 15:19–15:22.</span></div>'
     +'</div>'
-    +'<div style="font-size:11px;color:var(--text);line-height:1.7">'
-    +'<b style="color:var(--amber)">Tác động lên rủi ro tín dụng:</b> '
-    +'Đợt chào bán trái phiếu chuyển đổi mới ra công chúng (tháng 3/2026) cho thấy SBT đang tích cực huy động thêm vốn. '
-    +'Mục đích theo Bản cáo bạch là "cơ cấu nợ" — tín hiệu tích cực nếu dùng để chuyển nợ ngắn hạn sang dài hạn, '
-    +'nhưng cần theo dõi: (1) Tổng quy mô phát hành so với nợ hiện tại 18,481 tỷ, '
-    +'(2) Điều khoản pha loãng khi chuyển đổi, (3) Tài sản đảm bảo (lô TP này: không có TSĐB, không kèm chứng quyền).'
-    +'</div>'
-    +'</div>'
-
-    // Dividend in shares alert
     +'<div style="background:rgba(232,160,32,.06);border:1px solid rgba(232,160,32,.2);border-radius:9px;padding:12px 14px;margin-bottom:10px">'
-    +'<div style="font-size:12px;font-weight:600;color:var(--amber);margin-bottom:5px">🟡 CBTT Phát hành cổ phiếu trả cổ tức 2024-2025 (26/03/2026)</div>'
-    +'<div style="font-size:11px;color:var(--text);line-height:1.7">'
-    +'SBT triển khai phương án phát hành cổ phiếu để trả cổ tức thay vì tiền mặt — cho thấy công ty ưu tiên bảo toàn dòng tiền. '
-    +'Với dòng tiền HĐKD đang âm (-1,215 tỷ), đây là quyết định hợp lý về thanh khoản. '
-    +'Tuy nhiên, từ góc độ cho vay: pha loãng cổ phiếu làm giảm EPS và có thể ảnh hưởng khả năng huy động vốn tiếp theo.'
+    +'<div style="font-size:12px;font-weight:700;color:var(--amber);margin-bottom:6px">🟡 Trái phiếu chuyển đổi: lô cũ đã chuyển thành cổ phiếu, lô mới niêm yết (07/08–14/10/2026)</div>'
+    +'<div style="font-size:11px;color:var(--text);line-height:1.7">Lô SBT425026 (TPCĐ phát hành 12/9/2025, 9.5%/năm, đáo hạn 12/9/2026, không TSĐB — TM26.5.1 BCTC KT NĐ 25-26): HĐQT thông qua kế hoạch chuyển đổi 07/08, báo cáo kết quả 14/09, HNX hủy niêm yết 14/08 và 08/10. Theo BCTC Q1 TM25, 475.5 tỷ đã chuyển thành 28.2 triệu cổ phiếu và 23.8 tỷ trả bằng tiền. → Nợ vay giảm và VCSH tăng 475.5 tỷ mà không phải chi tiền — tích cực cho đòn bẩy. Lô SBT426026 (TPCĐ 997.1 tỷ phát hành 10/6/2026, 2 năm, 9.5%/năm, không TSĐB — TM26.5.2) niêm yết HNX (QĐ 14/08, giao dịch đầu tiên theo CV 20/08); đã trả lãi kỳ 1 (T8) và kỳ 2 (T11). <span style="color:var(--muted)">Nguồn: CBTT Bất thường 07/08, 14/08, 20/08, 14/09, 17/09, 08/10, 14/10/2026; CBTT Định kỳ 18/08, 16/11, 18/11/2026.</span></div>'
     +'</div>'
+    +'<div style="background:rgba(74,144,226,.05);border:1px solid rgba(74,144,226,.15);border-radius:9px;padding:12px 14px;margin-bottom:10px">'
+    +'<div style="font-size:12px;font-weight:700;color:var(--blue);margin-bottom:6px">🔵 Trả nợ trái phiếu trước hạn và trả lãi đúng lịch</div>'
+    +'<div style="font-size:11px;color:var(--text);line-height:1.7">Đã mua lại trước hạn toàn bộ SBT12301 (kết quả 29/06/2026) và SBT12302 (kết quả 24/08/2026); HĐQT thông qua mua lại trước hạn SBTB2326002 (10/08/2026). Các lô SBT12402, SBT12501, SBT12401 tiếp tục công bố ngày chốt trả lãi và lãi suất thực tế theo kỳ (lần gần nhất 25/11/2026). Không thấy thông báo chậm trả gốc, lãi trên trang IR. Lưu ý: mua lại trước hạn dùng tiền mặt hoặc vay ngân hàng thay thế — cần đối chiếu nguồn tiền trong LCTT quý tới. <span style="color:var(--muted)">Nguồn: CBTT Định kỳ 21/05, 22/05, 29/06, 24/08, 22/09, 10/11, 25/11/2026; CBTT Bất thường 02/04, 10/08, 24/08/2026.</span></div>'
     +'</div>'
-
-    // Personnel change
-    +'<div style="background:rgba(74,144,226,.05);border:1px solid rgba(74,144,226,.15);border-radius:9px;padding:12px 14px">'
-    +'<div style="font-size:12px;font-weight:600;color:var(--blue);margin-bottom:5px">🔵 Thay đổi nhân sự cấp cao (02/02/2026)</div>'
-    +'<div style="font-size:11px;color:var(--text);line-height:1.7">'
-    +'Bổ nhiệm Bà Nguyễn Bạch Kim Vy làm Phó Tổng Giám đốc (02/02/2026). '
-    +'Đây là nhân sự thứ 2 được bổ nhiệm trong niên độ (trước đó: Ông Nguyễn Đức Hùng Linh bổ nhiệm 01/08/2025). '
-    +'Nâng tổng Ban Lãnh đạo lên 7 người. Cần theo dõi sự ổn định lãnh đạo trong bối cảnh tái cơ cấu tài chính.'
+    +'<div style="background:rgba(155,127,232,.05);border:1px solid rgba(155,127,232,.2);border-radius:9px;padding:12px 14px;margin-bottom:10px">'
+    +'<div style="font-size:12px;font-weight:700;color:var(--purple);margin-bottom:6px">🟣 Thay đổi danh mục đầu tư: thoái Toàn Hải Vân, Growfin; lập 2 công ty con mới</div>'
+    +'<div style="font-size:11px;color:var(--text);line-height:1.7">10/09/2026: giảm sở hữu, Toàn Hải Vân không còn là công ty liên kết và Growfin không còn là công ty con gián tiếp. Toàn Hải Vân là khoản liên kết lớn nhất tại 30/06/2026: 2,562.4 tỷ, sở hữu 30.87% (TM19.1 BCTC KT). BCTC Q1 ghi lãi chuyển nhượng danh mục đầu tư 259.8 tỷ (TM27.2) và NCI giảm 494.5 tỷ do thanh lý công ty con (TM26.1) — <i>em suy luận hai dòng này liên quan đến 2 giao dịch trên, thuyết minh không nêu tên</i>. Thành lập CTCP Green Energy (28/08) và Công ty TNHH MTV Phát triển Nông nghiệp AgriS Gia Lai (18/09) — chưa có số vốn góp. → Lãi liên kết (300.2 tỷ NĐ 25-26) sẽ giảm khi Toàn Hải Vân ra khỏi danh mục; lãi thanh lý là một lần — đã loại khỏi ICR cốt lõi. <span style="color:var(--muted)">Nguồn: CBTT Bất thường 28/08, 10/09, 18/09/2026.</span></div>'
     +'</div>'
+    +'<div style="background:rgba(74,144,226,.05);border:1px solid rgba(74,144,226,.15);border-radius:9px;padding:12px 14px;margin-bottom:10px">'
+    +'<div style="font-size:12px;font-weight:700;color:var(--blue);margin-bottom:6px">🔵 Cổ đông và nhân sự</div>'
+    +'<div style="font-size:11px;color:var(--text);line-height:1.7">Brilliant Solutions Inc trở thành cổ đông lớn (28/09/2026, chưa rõ tỷ lệ). Ông Thái Văn Chuyện làm TV HĐQT kiêm Tổng Giám đốc; bà Đặng Huỳnh Ức My tái bổ nhiệm Chủ tịch HĐQT (31/07). Miễn nhiệm PTGĐ: bà Nguyễn Thị Lan Phương (02/06), bà Nguyễn Bạch Kim Vy (22/08), ông Nguyễn Đức Hùng Linh (01/09). Bổ nhiệm PTGĐ: bà Đoàn Vũ Uyên Duyên, bà Trần Quế Trang (15/09), ông Đinh Vũ Quốc Huy (03/11). Miễn nhiệm Chủ tịch Ủy ban Quản trị rủi ro ông Hoàng Mạnh Tiến (13/11) — chưa thấy công bố người thay thế. → Ban điều hành thay đổi nhiều trong 5 tháng; nên hỏi doanh nghiệp về người phụ trách quản trị rủi ro. <span style="color:var(--muted)">Nguồn: CBTT Bất thường 02/06, 31/07, 22/08, 01/09, 15/09, 28/09, 03/11, 13/11/2026.</span></div>'
     +'</div>';
 }
 
-// Init CBTT analysis section right away (it's static)
-renderCBTTAnalysis();
+// Phân tích được vẽ trong loadCBTT() khi mở tab
 
 /* ── CHARTS TAB DÒNG TIỀN ── */
 (function(){
@@ -2009,11 +1961,11 @@ renderCBTTAnalysis();
 
   <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px">
     <div>
-      <div style="font-size:14px;font-weight:700">Công bố thông tin — TTC AgriS (SBT) · Năm 2026</div>
+      <div style="font-size:14px;font-weight:700">Công bố thông tin — TTC AgriS (SBT) · Định kỳ + Bất thường</div>
       <div id="cbtt-status" style="font-size:10px;color:var(--amber);margin-top:2px">⟳ Nhấn tab để tải dữ liệu...</div>
     </div>
     <div style="display:flex;gap:6px;align-items:center">
-      <a href="https://ttcagris.com.vn/quan-he-nha-dau-tu/cong-bo-thong-tin?year=2026&cate=3" target="_blank"
+      <a id="cbtt-src-link" href="https://ttcagris.com.vn/quan-he-nha-dau-tu/cong-bo-thong-tin?cate=3" target="_blank"
          style="font-size:10px;padding:5px 10px;border-radius:6px;background:var(--bg3);color:var(--blue);border:1px solid var(--border);text-decoration:none">
         🔗 Mở trang gốc
       </a>
@@ -2025,71 +1977,23 @@ renderCBTTAnalysis();
 
   <!-- Phân tích tác động tín dụng -->
   <div class="card mb11">
-    <div class="ctitle">Phân tích tác động tín dụng từ các công bố mới nhất <span class="tag t-red">Tháng 3/2026</span></div>
+    <div class="ctitle">Phân tích tác động tín dụng từ các công bố mới nhất <span class="tag t-red">Cập nhật 12/12/2026</span></div>
     <div id="cbtt-analysis"></div>
   </div>
 
-  <!-- Hướng dẫn deploy web realtime -->
-  <div class="card mb11" style="border:1px solid rgba(74,144,226,.3);background:rgba(74,144,226,.04)">
-    <div class="ctitle" style="color:var(--blue)">🚀 Biến Dashboard thành trang web — Nhân viên truy cập bất cứ lúc nào</div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
-
-      <!-- Option 1: Netlify -->
-      <div style="background:var(--bg3);border-radius:9px;padding:14px">
-        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
-          <div style="width:28px;height:28px;background:#00AD9F;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0">N</div>
-          <div>
-            <div style="font-size:12px;font-weight:700;color:var(--text)">Netlify Drop</div>
-            <div style="font-size:10px;color:var(--green)">✅ Miễn phí · Không cần tài khoản · 2 phút</div>
-          </div>
-        </div>
-        <div style="font-size:11px;color:var(--muted);line-height:1.8">
-          <div style="display:flex;align-items:baseline;gap:6px;margin-bottom:3px"><span style="color:var(--amber);font-weight:700;flex-shrink:0">1.</span> Tải file <code style="background:var(--bg4);padding:1px 5px;border-radius:3px;color:var(--teal)">dashboard_ttc_agris.html</code> về máy</div>
-          <div style="display:flex;align-items:baseline;gap:6px;margin-bottom:3px"><span style="color:var(--amber);font-weight:700;flex-shrink:0">2.</span> Vào <a href="https://app.netlify.com/drop" target="_blank" style="color:var(--blue)">app.netlify.com/drop</a></div>
-          <div style="display:flex;align-items:baseline;gap:6px;margin-bottom:3px"><span style="color:var(--amber);font-weight:700;flex-shrink:0">3.</span> Kéo thả file HTML vào vùng tải lên</div>
-          <div style="display:flex;align-items:baseline;gap:6px"><span style="color:var(--amber);font-weight:700;flex-shrink:0">4.</span> Netlify tạo link ngay: <code style="background:var(--bg4);padding:1px 5px;border-radius:3px;color:var(--green)">abc123.netlify.app</code></div>
-        </div>
-        <div style="margin-top:10px;padding:7px 10px;background:rgba(0,173,159,.08);border-radius:6px;font-size:10px;color:var(--teal);line-height:1.6">
-          <b>Cập nhật nội dung:</b> Kéo thả lại file mới vào cùng trang Netlify → link cũ tự cập nhật. Nhân viên F5 là thấy ngay.
-        </div>
-        <a href="https://app.netlify.com/drop" target="_blank" style="display:block;margin-top:10px;text-align:center;padding:7px;background:rgba(0,173,159,.15);color:#00AD9F;border-radius:6px;text-decoration:none;font-size:11px;font-weight:600;border:1px solid rgba(0,173,159,.3)">
-          🔗 Mở Netlify Drop →
-        </a>
-      </div>
-
-      <!-- Option 2: GitHub Pages -->
-      <div style="background:var(--bg3);border-radius:9px;padding:14px">
-        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
-          <div style="width:28px;height:28px;background:#333;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0">G</div>
-          <div>
-            <div style="font-size:12px;font-weight:700;color:var(--text)">GitHub Pages</div>
-            <div style="font-size:10px;color:var(--green)">✅ Miễn phí · Phiên bản lịch sử · Tên miền tùy chỉnh</div>
-          </div>
-        </div>
-        <div style="font-size:11px;color:var(--muted);line-height:1.8">
-          <div style="display:flex;align-items:baseline;gap:6px;margin-bottom:3px"><span style="color:var(--amber);font-weight:700;flex-shrink:0">1.</span> Tạo tài khoản <a href="https://github.com" target="_blank" style="color:var(--blue)">github.com</a> (miễn phí)</div>
-          <div style="display:flex;align-items:baseline;gap:6px;margin-bottom:3px"><span style="color:var(--amber);font-weight:700;flex-shrink:0">2.</span> Tạo repo mới → upload file HTML, đổi tên thành <code style="background:var(--bg4);padding:1px 5px;border-radius:3px;color:var(--teal)">index.html</code></div>
-          <div style="display:flex;align-items:baseline;gap:6px;margin-bottom:3px"><span style="color:var(--amber);font-weight:700;flex-shrink:0">3.</span> Settings → Pages → Source: <code style="background:var(--bg4);padding:1px 5px;border-radius:3px">main</code></div>
-          <div style="display:flex;align-items:baseline;gap:6px"><span style="color:var(--amber);font-weight:700;flex-shrink:0">4.</span> Tự động có link: <code style="background:var(--bg4);padding:1px 5px;border-radius:3px;color:var(--green)">username.github.io/repo</code></div>
-        </div>
-        <div style="margin-top:10px;padding:7px 10px;background:rgba(155,127,232,.08);border-radius:6px;font-size:10px;color:var(--purple);line-height:1.6">
-          <b>Cập nhật nội dung:</b> Upload file mới → commit → 1-2 phút sau tự động deploy. Lưu lịch sử mọi phiên bản.
-        </div>
-        <a href="https://github.com/new" target="_blank" style="display:block;margin-top:10px;text-align:center;padding:7px;background:rgba(155,127,232,.1);color:var(--purple);border-radius:6px;text-decoration:none;font-size:11px;font-weight:600;border:1px solid rgba(155,127,232,.25)">
-          🔗 Tạo GitHub repo →
-        </a>
-      </div>
-    </div>
-
-    <!-- Lưu ý CORS -->
-    <div style="margin-top:12px;padding:10px 13px;background:rgba(232,160,32,.06);border:1px solid rgba(232,160,32,.2);border-radius:8px;font-size:11px;color:var(--text);line-height:1.7">
-      <b style="color:var(--amber)">⚡ Về tính năng tự động cập nhật CBTT:</b>
-      Khi deploy lên Netlify/GitHub Pages, tab "Công bố thông tin" sẽ <b>tự fetch dữ liệu mới nhất từ ttcagris.com.vn mỗi khi nhân viên mở trang</b>
-      (qua proxy CORS công cộng). Không cần server riêng. Tuy nhiên nếu muốn <b>hoàn toàn độc lập và không phụ thuộc proxy bên ngoài</b>,
-      bạn có thể mua hosting VN (~100k/tháng) và đặt file PHP crawl định kỳ — hoặc dùng <a href="https://pipedream.com" target="_blank" style="color:var(--blue)">Pipedream.com</a>
-      (miễn phí) để tạo cron job tự động fetch + lưu JSON.
+  <!-- Cách tab này tự cập nhật -->
+  <div class="card mb11" style="border:1px solid rgba(74,144,226,.25);background:rgba(74,144,226,.04)">
+    <div class="ctitle" style="color:var(--blue)">Cách danh sách này tự cập nhật</div>
+    <div style="font-size:11px;color:var(--text);line-height:1.7">
+      Một tác vụ GitHub Actions trên repo này mở trang Quan hệ nhà đầu tư của AgriS lúc 09:15 và 18:15 mỗi ngày,
+      đọc mục <b>Định kỳ</b> và <b>Bất thường</b> của năm hiện tại và năm trước, rồi ghi vào <code>data/sbt-cbtt.json</code>.
+      Trang này chỉ đọc file đó, nên không còn phụ thuộc proxy công cộng. Dòng trạng thái phía trên cho biết lần kiểm tra gần nhất;
+      nếu quá 3 ngày chưa kiểm tra, dòng này chuyển màu vàng. Phân loại (trái phiếu, trả lãi, nhân sự...) là tự động theo tiêu đề,
+      phần phân tích tín dụng ở trên vẫn viết tay.
     </div>
   </div>
+
+  <div class="card mb11">
     <div class="ctitle">Danh sách công bố — Lọc theo danh mục <span class="tag t-muted">Nhấn để lọc</span></div>
     <div id="cbtt-summary" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px"></div>
     <div id="cbtt-list" style="border:1px solid var(--border);border-radius:8px;overflow:hidden">
