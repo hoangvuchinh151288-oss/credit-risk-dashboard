@@ -131,15 +131,21 @@ input[type=range]{flex:1;accent-color:var(--blue);height:3px;cursor:pointer}
   </div>
   <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
     <span style="font-size:10px;padding:3px 10px;border-radius:12px;background:rgba(31,200,122,.1);color:var(--green);font-weight:600;border:1px solid rgba(31,200,122,.2)">🔒 Nội bộ · Kiểm soát rủi ro</span>
-    <span style="font-size:10px;padding:3px 10px;border-radius:12px;background:var(--bg3);color:var(--muted);border:1px solid var(--border)">BCTC Q3 NĐ 2025-2026 (31/03/2026)</span>
-    <span style="font-size:10px;padding:3px 10px;border-radius:12px;background:var(--bg3);color:var(--muted);border:1px solid var(--border)">Cập nhật: 17/07/2026</span>
+    <span style="font-size:10px;padding:3px 10px;border-radius:12px;background:var(--bg3);color:var(--muted);border:1px solid var(--border)">BCTC Q1 NĐ 2026-2027 (30/09/2026)</span>
+    <span style="font-size:10px;padding:3px 10px;border-radius:12px;background:var(--bg3);color:var(--muted);border:1px solid var(--border)">Cập nhật: 12/12/2026</span>
   </div>
 </div>
 
 <!-- ALERT: Cảnh báo tín dụng ưu tiên -->
 <div class="alert-bar">
   <div id="alert-bar-content" style="display:contents">
-    <strong>📗 BCTC HỢP NHẤT NIÊN ĐỘ 2025-2026 (30/06/2026) — công bố 30/07/2026</strong>
+    <strong>🆕 BCTC HỢP NHẤT Q1 NĐ 2026-2027 (30/09/2026, tự lập) — công bố 30/10/2026</strong>
+    <span class="alert-pill ap-amber">DT Q1 7,616 tỷ (+41.8%) · biên gộp 6.24% (từ 9.30%) · LNST 155 tỷ (−21.8%)</span>
+    <span class="alert-pill ap-red">🔴 Phải thu KH 5,667 tỷ (+126% so với 30/06) · LCTT HĐKD Q1 −385 tỷ</span>
+    <span class="alert-pill ap-red">🔴 Trả trước "các bên khác" 5,731 tỷ — vượt ngưỡng theo dõi 5,500 tỷ</span>
+    <span class="alert-pill ap-red">🔴 Miễn truy đòi 5,218 tỷ · tổng vay 19,556 tỷ (71% ngắn hạn)</span>
+    <span class="alert-pill ap-amber">ICR LTM 1.54x · ND/EBITDA LTM 5.19x · BIDV 1,881 tỷ</span>
+    <strong>📗 NĐ 2025-2026 (30/06/2026) — BCTC tự lập 30/07/2026; bản kiểm toán công bố 28/09/2026</strong>
     <span class="alert-pill ap-amber">DT cả năm 26,892 tỷ (−5.6%) · đạt 101.5% KH</span>
     <span class="alert-pill ap-green">🟢 Q4 biên gộp BẬT lên 13.54% (từ 8.35% cùng kỳ) — vụ ép cuối tốt</span>
     <span class="alert-pill ap-red">🔴 LN thuần HĐKD 723 tỷ (−28.4%) — LNTT 908 tỷ giữ được nhờ liên kết 301 tỷ (×8.9) + LN khác 185 tỷ</span>
@@ -195,11 +201,98 @@ input[type=range]{flex:1;accent-color:var(--blue);height:3px;cursor:pointer}
   <div class="tab" onclick="sw('cashflow')">💰 Dòng tiền & Mục đích vốn <span style="display:inline-block;background:rgba(224,64,64,.8);color:#fff;border-radius:10px;padding:1px 5px;font-size:9px;margin-left:3px;font-weight:700">NEW</span></div>
   <div class="tab" onclick="sw('stress')">⚡ Stress test</div>
   <div class="tab" onclick="sw('vars')">📌 3 biến số trọng yếu</div>
-  <div class="tab" onclick="sw('cbtt')" id="tab-cbtt">📢 Công bố thông tin <span id="cbtt-badge" style="display:inline-block;background:rgba(224,64,64,.8);color:#fff;border-radius:10px;padding:1px 6px;font-size:9px;margin-left:3px;font-weight:700">16</span></div>
+  <div class="tab" onclick="sw('cbtt')" id="tab-cbtt">📢 Công bố thông tin <span id="cbtt-badge" style="display:inline-block;background:rgba(224,64,64,.8);color:#fff;border-radius:10px;padding:1px 6px;font-size:9px;margin-left:3px;font-weight:700">18</span></div>
 </div>
 
 <!-- ════════════════════ TAB 1: OVERVIEW ════════════════════ -->
 <div class="panel active" id="panel-overview">
+
+  <!-- ═══ CẬP NHẬT Q1 NĐ 2026-2027 (30/09/2026) — thêm 12/12/2026 ═══ -->
+  <div class="card mb11" style="border:1px solid rgba(74,144,226,.35);background:linear-gradient(180deg,rgba(74,144,226,.05),transparent)">
+    <div class="ctitle">🆕 CẬP NHẬT BCTC HỢP NHẤT Q1 NĐ 2026-2027 (01/07–30/09/2026) <span class="tag t-amber">Tự lập, không soát xét · công bố 30/10/2026</span></div>
+    <div style="font-size:10px;color:var(--muted);line-height:1.55;margin-bottom:8px">Nguồn: BCTC hợp nhất Q1 NĐ 2026-2027 (B01a, B02a, B03a và thuyết minh TM7–TM26), cột so sánh 30/06/2026 là số đã kiểm toán (BCTC kiểm toán NĐ 2025-2026 công bố 28/09/2026). Chỉ số dòng tiền và KQKD tính theo <b>12 tháng trượt (LTM) đến 30/09/2026</b> = NĐ 25-26 + Q1 NĐ 26-27 − Q1 NĐ 25-26, không năm hóa riêng một quý. Phần NĐ 25-26 trong LTM dùng số tự lập 30/07/2026 (theo báo chí, số kiểm toán: DT 26,733 tỷ, LNTT ~911 tỷ, LNST ~846 tỷ; chênh lệch nhỏ). <b>Các mục bên dưới mục này vẫn là phân tích NĐ 2025-2026 (30/06/2026).</b></div>
+    <div class="g2">
+      <div>
+        <table class="htb" style="font-size:10px">
+          <tr><th>KQKD (tỷ đồng)</th><th>Q1 NĐ 26-27</th><th>Q1 NĐ 25-26</th><th>%</th><th>LTM 30/09/26</th></tr>
+          <tr><td>Doanh thu thuần (B02a)</td><td>7,616.2</td><td>5,371.7</td><td style="color:var(--green)">+41.8%</td><td>29,136.5</td></tr>
+          <tr><td>LN gộp (biên)</td><td>475.4 (6.24%)</td><td>499.5 (9.30%)</td><td style="color:var(--red)">−4.8%</td><td>2,655.9 (9.12%)</td></tr>
+          <tr><td>Doanh thu tài chính (TM27.2)</td><td>701.4</td><td>354.7</td><td style="color:var(--amber)">×2.0</td><td>1,806.7</td></tr>
+          <tr><td>Chi phí lãi vay</td><td>487.3</td><td>338.9</td><td style="color:var(--red)">+43.8%</td><td>1,694.4</td></tr>
+          <tr><td>Lãi công ty liên kết</td><td>83.7</td><td>63.9</td><td>+31.0%</td><td>320.8</td></tr>
+          <tr><td>LN thuần HĐKD</td><td>196.9</td><td>185.7</td><td>+6.0%</td><td>734.2</td></tr>
+          <tr><td><b>LNTT</b></td><td><b>205.3</b></td><td>203.4</td><td>+0.9%</td><td><b>909.9</b></td></tr>
+          <tr><td>LNST (cổ đông mẹ)</td><td>154.9 (155.7)</td><td>198.1 (201.1)</td><td style="color:var(--red)">−21.8%</td><td>796.8</td></tr>
+          <tr><td>Khấu hao (B03a)</td><td>176.7</td><td>129.4</td><td>—</td><td>568.3</td></tr>
+          <tr style="border-top:2px solid var(--border)"><td>LCTT HĐKD (B03a)</td><td style="color:var(--red)">−385.0</td><td>−479.4</td><td>—</td><td style="color:var(--red)">−238.6</td></tr>
+          <tr><td>Lãi vay đã trả</td><td>618.3</td><td>320.9</td><td>—</td><td>1,712.4</td></tr>
+        </table>
+        <div style="font-size:10px;color:var(--muted);margin-top:5px;line-height:1.5">Doanh thu tăng mạnh nhưng giá vốn tăng nhanh hơn (+46.6%), biên gộp giảm từ 9.30% xuống 6.24%. LNTT đi ngang nhờ doanh thu tài chính tăng 346.7 tỷ; LN gộp trừ chi phí bán hàng và quản lý chỉ còn 54.9 tỷ (Q1 NĐ 25-26: 184.5 tỷ).</div>
+      </div>
+      <div>
+        <table class="htb" style="font-size:10px">
+          <tr><th>Chỉ số tín dụng</th><th>LTM 30/09/2026</th><th>NĐ 25-26 (dashboard)</th><th>Ngưỡng</th></tr>
+          <tr><td>ICR = (LNTT + lãi vay) / lãi vay</td><td style="color:var(--amber);font-weight:700">1.54x</td><td>1.59x</td><td>≥ 2.0x</td></tr>
+          <tr><td>ICR cốt lõi (loại liên kết, LN khác)</td><td style="color:var(--red);font-weight:700">1.24x</td><td>—</td><td>≥ 1.3x</td></tr>
+          <tr><td>ICR riêng Q1 (không năm hóa)</td><td>1.42x</td><td>—</td><td>—</td></tr>
+          <tr><td>EBITDA LTM</td><td>3,172.6</td><td>2,975</td><td>—</td></tr>
+          <tr><td>Nợ vay ròng / EBITDA</td><td style="color:var(--red);font-weight:700">5.19x</td><td>5.31x</td><td>≤ 4.0x</td></tr>
+          <tr><td>Nợ ròng gồm miễn truy đòi, trừ tiền gửi HTM / EBITDA</td><td style="color:var(--amber)">4.59x</td><td>4.29x</td><td>—</td></tr>
+          <tr><td>Nợ phải trả / VCSH</td><td>2.24x</td><td>2.08x</td><td>—</td></tr>
+          <tr><td>Thanh toán hiện hành</td><td>1.31x</td><td>1.23x</td><td>—</td></tr>
+        </table>
+        <div style="font-size:10px;color:var(--muted);margin-top:5px;line-height:1.5">Nợ vay ròng 16,474.9 tỷ = tổng vay 19,556.4 − tiền 3,081.5. Bản đầy đủ cộng nợ miễn truy đòi 5,218.1 và trừ tiền gửi HTM 7,145.0. Cột NĐ 25-26 là số tự lập trên dashboard.</div>
+      </div>
+    </div>
+    <div class="g2">
+      <div>
+        <table class="htb" style="font-size:10px">
+          <tr><th>BCĐKT (tỷ đồng)</th><th>30/09/2026</th><th>30/06/2026 (KT)</th><th>Δ</th></tr>
+          <tr><td>Tổng tài sản</td><td>40,801.8</td><td>37,777.5</td><td>+3,024.3</td></tr>
+          <tr><td>Tiền (TM4) · HTM ngắn hạn (TM6)</td><td>3,081.5 · 7,145.0</td><td>1,823.2 · 6,475.9</td><td>+1,258.3 · +669.1</td></tr>
+          <tr style="background:rgba(224,64,64,.06)"><td><b>Phải thu KH (TM7)</b></td><td style="color:var(--red);font-weight:700">5,666.8</td><td>2,502.9</td><td style="color:var(--red)">+3,163.9 (+126%)</td></tr>
+          <tr><td>&nbsp;· bên liên quan / bên khác</td><td>24.1 / 5,642.7</td><td>60.4 / 2,442.5</td><td>—</td></tr>
+          <tr><td>&nbsp;· dự phòng</td><td>(44.3)</td><td>(24.6)</td><td>—</td></tr>
+          <tr style="background:rgba(224,64,64,.06)"><td><b>Trả trước người bán NH (TM8)</b></td><td style="color:var(--red);font-weight:700">8,205.6</td><td>6,459.0</td><td style="color:var(--red)">+1,746.6</td></tr>
+          <tr><td>&nbsp;· nông dân</td><td>2,412.2</td><td>2,230.1</td><td>+182.1</td></tr>
+          <tr><td>&nbsp;· <b>các bên khác</b></td><td style="color:var(--red);font-weight:700">5,730.7</td><td>4,162.6</td><td style="color:var(--red)">+1,568.1 (+37.7%)</td></tr>
+          <tr><td>&nbsp;· bên liên quan</td><td>62.7</td><td>66.3</td><td>—</td></tr>
+          <tr><td>Phải thu khác NH (TM9) · lãi dự thu</td><td>1,373.4 · 1,003.6</td><td>1,203.3 · 771.1</td><td>+170.1 · +232.5</td></tr>
+          <tr><td><b>Hàng tồn kho thuần (TM10)</b></td><td>3,047.3</td><td>4,144.3</td><td style="color:var(--green)">−1,097.0</td></tr>
+          <tr><td>&nbsp;· thành phẩm / hàng hóa / NVL</td><td>967.0 / 553.0 / 725.2</td><td>1,575.7 / 873.8 / 985.8</td><td>—</td></tr>
+          <tr><td>&nbsp;· SXKD dở dang / đi đường / gửi bán</td><td>626.7 / 172.0 / 11.4</td><td>459.6 / 130.0 / 133.9</td><td>—</td></tr>
+          <tr><td>Đầu tư công ty liên kết (TM18.1)</td><td>3,239.1</td><td>5,741.7</td><td>−2,502.6</td></tr>
+          <tr><td>Tổng vay & thuê TC (TM25)</td><td>19,556.4</td><td>17,830.4</td><td style="color:var(--red)">+1,726.0</td></tr>
+          <tr><td>&nbsp;· ngắn hạn (gồm DH đến hạn)</td><td>13,970.8 (71.4%)</td><td>11,904.1</td><td>—</td></tr>
+          <tr><td>Nợ miễn truy đòi bộ chứng từ (TM24)</td><td style="color:var(--red);font-weight:700">5,218.1</td><td>3,976.8</td><td style="color:var(--red)">+1,241.3</td></tr>
+          <tr><td>VCSH (gồm NCI)</td><td>12,603.7</td><td>12,460.4</td><td>+143.3</td></tr>
+          <tr><td><b>Lợi ích CĐ không kiểm soát (TM26.1)</b></td><td>159.4</td><td>654.7</td><td>−495.3</td></tr>
+        </table>
+      </div>
+      <div>
+        <div style="font-size:11px;font-weight:700;color:var(--blue);margin-bottom:6px">🔎 Điểm cần lưu ý từ thuyết minh</div>
+        <div style="font-size:10.5px;color:var(--text);line-height:1.6">
+          <b>1. Phải thu tăng nhanh hơn doanh thu.</b> Phải thu KH 5,666.8 tỷ ≈ 68 ngày doanh thu Q1, so với ≈ 35 ngày doanh thu Q4 tại 30/06/2026. BCTC không nêu danh sách khách hàng lớn; một phần phải thu được thế chấp cho vay ngắn hạn (TM25.1). Phải thu tăng 2,714.4 tỷ là nguyên nhân chính khiến LCTT HĐKD Q1 âm 385.0 tỷ.<br>
+          <b>2. Trả trước "các bên khác" vượt ngưỡng theo dõi.</b> 5,730.7 tỷ, vượt mức 5,500 tỷ đặt ở mục Cảnh báo. Lưu ý số 30/06/2026 kiểm toán là 4,162.6 tỷ, thấp hơn 4,867 tỷ trong BCTC tự lập đang dùng ở các mục dưới.<br>
+          <b>3. Nợ miễn truy đòi tăng tiếp</b> lên 5,218.1 tỷ (TM24), nợ tài chính thực 24,774.5 tỷ.<br>
+          <b>4. NCI giảm 494.5 tỷ do thanh lý công ty con</b> (TM26.1), LN phần NCI trong kỳ −0.8 tỷ; NCI còn 159.4 tỷ (1.3% VCSH). Đầu tư liên kết giảm 2,502.6 tỷ (TM18.1). BCTC quý không nêu tên công ty con đã thanh lý trong phần em đọc được; cần đối chiếu CBTT.<br>
+          <b>5. Hàng tồn kho giảm 1,097.0 tỷ</b> theo mùa vụ (thành phẩm −608.7 tỷ). Một phần HTK được thế chấp vay.<br>
+          <b>6. VCSH tăng nhờ chuyển đổi trái phiếu</b> SBT425026: 475.5 tỷ chuyển thành 28.2 triệu CP (TM25.4.1), 23.8 tỷ trả bằng tiền.
+        </div>
+        <div style="font-size:11px;font-weight:700;color:var(--blue);margin:10px 0 6px">🏦 Exposure BIDV 30/09/2026 (TM25.1, toàn bộ vay ngắn hạn)</div>
+        <table class="htb" style="font-size:10px">
+          <tr><th>Chi nhánh</th><th>30/09/2026</th><th>30/06/2026 (dashboard)</th></tr>
+          <tr><td>Gia Định</td><td>798.2</td><td>1,398</td></tr>
+          <tr><td>TP. Hồ Chí Minh</td><td>594.6</td><td>482</td></tr>
+          <tr><td>Khánh Hòa</td><td>286.0</td><td>353</td></tr>
+          <tr><td>Gia Lai</td><td>174.1</td><td>199</td></tr>
+          <tr><td>Ninh Thuận</td><td>28.6</td><td>34</td></tr>
+          <tr><td><b>Tổng BIDV</b></td><td><b>1,881.4</b></td><td>2,466</td></tr>
+        </table>
+        <div style="font-size:10px;color:var(--muted);margin-top:5px;line-height:1.5">BIDV chiếm 16.7% vay ngắn hạn ngân hàng (11,298.8 tỷ). Bên cho vay lớn nhất là First Commercial Bank – CN HCM: 4,196.5 tỷ ngắn hạn (đáo hạn T7/2027) và 1,211.3 tỷ dài hạn. Không có khoản vay dài hạn từ BIDV (TM25.3). Nợ vay ngoại tệ: 202.5 triệu USD ngắn hạn và 174.9 triệu USD dài hạn ngân hàng.</div>
+      </div>
+    </div>
+  </div>
 
   <!-- ═══ CREDIT SCORECARD TỔNG HỢP ═══ -->
   <div class="card mb11" style="border:1px solid rgba(224,64,64,.3);background:linear-gradient(180deg,rgba(224,64,64,.04),transparent)">
@@ -841,63 +934,71 @@ input[type=range]{flex:1;accent-color:var(--blue);height:3px;cursor:pointer}
 var SHEET_ID = '';  // ← DÁN GOOGLE SHEETS ID VÀO ĐÂY
 /* Ví dụ: '1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgVE2upms' */
 
-/* ── Fallback data (hardcoded từ BCTC HY1 NĐ 2025-2026) ── */
+/* ── Fallback data: BCĐKT 30/09/2026 + KQKD/LCTT 12 tháng trượt đến 30/09/2026 (cập nhật 12/12/2026) ── */
 var D = {
-  ky_tu:'01/07/2025', ky_den:'30/06/2026', ten_ky:'NIÊN ĐỘ 2025-2026 (CẢ NĂM)',
-  ngay_cap_nhat:'01/08/2026', nguon:'BCTC hợp nhất Q4 NĐ 25-26, công bố 30/07/2026 (chưa kiểm toán)',
-  /* KQKD CẢ NIÊN ĐỘ — SỐ THẬT TỪ BCTC */
-  doanh_thu_thuan:26892, gia_von:24212, loi_nhuan_gop:2680, bien_ln_gop:9.97,
-  doanh_thu_tc:1460, chi_phi_tc:2008, lai_vay:1546,
-  chi_phi_bh:973, chi_phi_ql:738, chi_phi_bh_qldn:1711, lai_cty_lien_ket:301,
-  ln_thuan_hdkd:723, ln_khac:185, ln_bt:908, thue_tndn:68, ln_sau_thue:840, ln_sau_thue_me:838,
-  khau_hao:521, eps:795,
-  /* Q4 riêng (01/04–30/06/2026) */
+  ky_tu:'01/10/2025', ky_den:'30/09/2026', ten_ky:'12 THÁNG TRƯỢT ĐẾN 30/09/2026 (LTM)',
+  ngay_cap_nhat:'12/12/2026', nguon:'BCTC HN Q1 NĐ 26-27 (tự lập, công bố 30/10/2026) + NĐ 25-26 tự lập 30/07/2026; cột 30/06/2026 lấy số kiểm toán',
+  /* KQKD LTM = NĐ 25-26 + Q1 NĐ 26-27 − Q1 NĐ 25-26 (B02a) — không năm hóa riêng một quý */
+  doanh_thu_thuan:29136.5, gia_von:26480.5, loi_nhuan_gop:2655.9, bien_ln_gop:9.12,
+  doanh_thu_tc:1806.7, chi_phi_tc:2234.0, lai_vay:1694.4,
+  chi_phi_bh:1046.7, chi_phi_ql:769.8, chi_phi_bh_qldn:1816.5, lai_cty_lien_ket:320.8,
+  ln_thuan_hdkd:734.2, ln_khac:175.9, ln_bt:909.9, thue_tndn:113.2, ln_sau_thue:796.8, ln_sau_thue_me:792.6,
+  khau_hao:568.3, eps:null,
+  /* Q1 NĐ 26-27 riêng (01/07–30/09/2026) | Q1 NĐ 25-26 */
+  q1_dt:7616.2, q1_gia_von:7140.7, q1_ln_gop:475.4, q1_bien:6.24, q1_bien_ck:9.30,
+  q1_lntt:205.3, q1_lnst:154.9, q1_lv:487.3, q1_dttc:701.4, q1_llk:83.7, q1_cpbh:241.5, q1_cpql:179.0,
+  q1_dt_ck:5371.7, q1_lntt_ck:203.4, q1_lnst_ck:198.1, q1_lv_ck:338.9, q1_lctt_hdkd:-385.0, q1_lctt_hdkd_ck:-479.4,
+  /* Q4 NĐ 25-26 riêng (01/04–30/06/2026) — giữ để tham chiếu */
   q4_dt:6555, q4_gia_von:5668, q4_ln_gop:888, q4_bien:13.54, q4_bien_ck:8.35,
   q4_lntt:259, q4_lnst:228, q4_lv:469, q4_dttc:459, q4_llk:63, q4_cpbh:338, q4_cpql:221,
-  /* Cùng kỳ niên độ 2024-2025 */
-  dt_cung_ky:28482, ln_gop_cung_ky:2984, chi_phi_tc_cung_ky:1819, lai_vay_cung_ky:1522,
-  ln_bt_cung_ky:950, ln_sau_thue_cung_ky:834, llk_cung_ky:34, ln_hdkd_cung_ky:1010,
-  /* Kế hoạch niên độ */
-  kh_doanh_thu:26500, kh_lnbt:951,
-  /* BCĐKT 30/06/2026 */
-  tong_tai_san:38324, tsnh:24254, tien_tuong_duong:2042, dt_tc_ngan_han:7027,
-  tien_gui_ky_han:6264, phai_thu_kh:2862, tra_truoc_nguoi_ban:6918, tra_truoc_dh:365,
-  hang_ton_kho:4031, phai_thu_khac_nh:1317, gop_von_hop_tac:1596,
-  tong_no_phai_tra:25882, no_ngan_han:19731, no_dai_han:6151, von_chu_so_huu:12441,
-  tong_no_vay_tc:17840, vay_ngan_han:11876, vay_dai_han:4988, tpcd_dai_han:976,
-  mien_truy_doi:3977, mien_truy_doi_ck:1764,
-  dau_tu_lien_ket:5743, xdcb_do_dang:904, tscd:3464,
-  /* BCĐKT 30/06/2025 để so sánh */
-  tts_ck:32679, tien_ck:3555, dttc_ck:3548, tra_truoc_ck:5568, vcsh_ck:10851,
-  no_phai_tra_ck:21828, tong_vay_ck:16913,
-  /* LCTT CẢ NIÊN ĐỘ */
-  lctt_hdkd:-333, lctt_hddt:-2989, lctt_hdtc:1824, lctt_thuan:-1498,
-  lctt_hdkd_ck:-606, vay_moi_trong_ky:34319, tra_no_goc:33382,
-  chi_mua_tscd:974, chi_cho_vay:3417, chi_gop_von:2176, thu_hoi_gop_von:2421,
-  lai_vay_da_tra:1415, thay_doi_phai_thu:-2680, thay_doi_phai_tra:2849,
-  /* Bóc tách trả trước người bán (TM8) */
-  tt_ben_lien_quan:59, tt_nong_dan:2357, tt_ben_khac:4867,
-  /* Exposure BIDV (TM24.1) */
-  bidv_gia_dinh:1398, bidv_hcm:482, bidv_khanh_hoa:353, bidv_gia_lai:199, bidv_ninh_thuan:34,
-  bidv_tong:2466, vay_nh_ngan_hang:8099,
+  /* Kỳ so sánh = NĐ 25-26 (12T đến 30/06/2026, tự lập). Chưa có LTM đến 30/09/2025 để so cùng kỳ */
+  dt_cung_ky:26892, ln_gop_cung_ky:2680, chi_phi_tc_cung_ky:2008, lai_vay_cung_ky:1546,
+  ln_bt_cung_ky:908, ln_sau_thue_cung_ky:840, llk_cung_ky:301, ln_hdkd_cung_ky:723,
+  /* Kế hoạch niên độ 26-27: chưa cập nhật (cần NQ ĐHĐCĐ) */
+  kh_doanh_thu:null, kh_lnbt:null,
+  /* BCĐKT 30/09/2026 (B01a) */
+  tong_tai_san:40801.8, tsnh:29402.2, tien_tuong_duong:3081.5, dt_tc_ngan_han:7662.6,
+  tien_gui_ky_han:7145.0, phai_thu_kh:5666.8, tra_truoc_nguoi_ban:8205.6, tra_truoc_dh:411.0,
+  hang_ton_kho:3047.3, phai_thu_khac_nh:1373.4, gop_von_hop_tac:1467.4,
+  tong_no_phai_tra:28198.1, no_ngan_han:22438.4, no_dai_han:5759.7, von_chu_so_huu:12603.7,
+  nci:159.4, nci_ck:654.7, /* TM26.1: giảm 494.5 do thanh lý công ty con, LN kỳ −0.8 */
+  tong_no_vay_tc:19556.4, vay_ngan_han:13970.8, vay_dai_han:4598.5, tpcd_dai_han:987.1,
+  mien_truy_doi:5218.1, mien_truy_doi_ck:3976.8,
+  dau_tu_lien_ket:3239.1, xdcb_do_dang:946.8, tscd:3471.9,
+  /* BCĐKT 30/06/2026 (số kiểm toán, cột so sánh trong BCTC Q1) */
+  tts_ck:37777.5, tien_ck:1823.2, dttc_ck:7238.9, tra_truoc_ck:6459.0, vcsh_ck:12460.4,
+  no_phai_tra_ck:25317.1, tong_vay_ck:17830.4,
+  /* LCTT LTM đến 30/09/2026 (B03a) */
+  lctt_hdkd:-238.6, lctt_hddt:-3230.7, lctt_hdtc:2991.5, lctt_thuan:-477.8,
+  lctt_hdkd_ck:-333, vay_moi_trong_ky:33679.0, tra_no_goc:30926.1,
+  chi_mua_tscd:999.4, chi_cho_vay:4014.2, chi_gop_von:1481.7, thu_hoi_gop_von:1996.1,
+  lai_vay_da_tra:1712.4, thay_doi_phai_thu:-4049.1, thay_doi_phai_tra:3783.5,
+  /* Bóc tách trả trước người bán NH 30/09/2026 (TM8) */
+  tt_ben_lien_quan:62.7, tt_nong_dan:2412.2, tt_ben_khac:5730.7,
+  /* Phải thu KH (TM7) và HTK (TM10) 30/09/2026 */
+  pt_kh_lien_quan:24.1, pt_kh_ben_khac:5642.7, pt_kh_du_phong:-44.3,
+  htk_thanh_pham:967.0, htk_hang_hoa:553.0, htk_nvl:725.2, htk_do_dang:626.7, htk_di_duong:172.0, htk_gui_ban:11.4, htk_du_phong:-28.7,
+  /* Exposure BIDV 30/09/2026 (TM25.1, toàn bộ ngắn hạn) */
+  bidv_gia_dinh:798.2, bidv_hcm:594.6, bidv_khanh_hoa:286.0, bidv_gia_lai:174.1, bidv_ninh_thuan:28.6,
+  bidv_tong:1881.4, vay_nh_ngan_hang:11298.8,
   so_thang_ky:12, _source:'BCTC', _loaded:true
 };
 
 /* ── Hàm tính toán các chỉ số phát sinh ── */
 function calcDerived(){
-  D.ebit       = D.ln_bt + D.lai_vay;              // 2,454
-  D.ebitda     = D.ebit + D.khau_hao;              // 2,975
-  D.ebit_ann   = D.ebit;                            // CẢ NĂM — không cần năm hóa nữa
+  D.ebit       = D.ln_bt + D.lai_vay;              // LTM 30/09/26: 2,604
+  D.ebitda     = D.ebit + D.khau_hao;              // 3,173
+  D.ebit_ann   = D.ebit;                            // LTM 12 tháng — không năm hóa
   D.ebitda_ann = D.ebitda;
   D.lai_vay_ann= D.lai_vay;
-  D.icr        = D.ebit / D.lai_vay;                // 1.59x
-  D.net_debt   = D.tong_no_vay_tc - D.tien_tuong_duong;                    // 15,798
-  D.net_debt_full = D.tong_no_vay_tc + D.mien_truy_doi - D.tien_tuong_duong - D.tien_gui_ky_han; // 12,748
-  D.no_tai_chinh_thuc = D.tong_no_vay_tc + D.mien_truy_doi;                // 21,817
-  D.nd_ebitda  = D.net_debt / D.ebitda;             // 5.31x
-  D.nd_ebitda_full = D.net_debt_full / D.ebitda;    // 4.29x
-  D.de_ratio   = D.tong_no_phai_tra / D.von_chu_so_huu;   // 2.08x
-  D.current_ratio = D.tsnh / D.no_ngan_han;         // 1.23x
+  D.icr        = D.ebit / D.lai_vay;                // 1.54x
+  D.net_debt   = D.tong_no_vay_tc - D.tien_tuong_duong;                    // 16,475
+  D.net_debt_full = D.tong_no_vay_tc + D.mien_truy_doi - D.tien_tuong_duong - D.tien_gui_ky_han; // 14,548
+  D.no_tai_chinh_thuc = D.tong_no_vay_tc + D.mien_truy_doi;                // 24,775
+  D.nd_ebitda  = D.net_debt / D.ebitda;             // 5.19x
+  D.nd_ebitda_full = D.net_debt_full / D.ebitda;    // 4.59x
+  D.de_ratio   = D.tong_no_phai_tra / D.von_chu_so_huu;   // 2.24x
+  D.current_ratio = D.tsnh / D.no_ngan_han;         // 1.31x
   D.dt_yoy_pct = ((D.doanh_thu_thuan - D.dt_cung_ky) / D.dt_cung_ky * 100).toFixed(1);
   D.no_nh_pct  = (D.vay_ngan_han / D.tong_no_vay_tc * 100).toFixed(0);
   D.lai_vay_per_day = (D.lai_vay / 365).toFixed(1);
@@ -910,7 +1011,7 @@ calcDerived();
 function loadFromSheets(){
   var statusEl = document.getElementById('sheets-status');
   if(!SHEET_ID || SHEET_ID.length < 10){
-    if(statusEl){ statusEl.textContent = '⚠️ Chưa cấu hình Google Sheets ID — đang dùng dữ liệu cache BCTC HY1 NĐ 2025-2026'; statusEl.style.color='var(--amber)'; }
+    if(statusEl){ statusEl.textContent = '⚠️ Chưa cấu hình Google Sheets ID — đang dùng dữ liệu cache: ' + D.ten_ky; statusEl.style.color='var(--amber)'; }
     return;
   }
   if(statusEl){ statusEl.textContent = '⟳ Đang tải dữ liệu từ Google Sheets...'; statusEl.style.color='var(--amber)'; }
@@ -952,8 +1053,8 @@ function rerenderAll(){
   var bannerDt = document.getElementById('banner-dt');
   var bannerLn = document.getElementById('banner-lnst');
   if(bannerKy) bannerKy.textContent = D.ky_tu + ' – ' + D.ky_den;
-  if(bannerDt) bannerDt.textContent = 'DT thuần 6T: ' + D.doanh_thu_thuan.toLocaleString('vi') + ' tỷ';
-  if(bannerLn) bannerLn.textContent = 'LNST 6T: ' + D.ln_sau_thue + ' tỷ · Ngày: ' + D.ngay_cap_nhat;
+  if(bannerDt) bannerDt.textContent = 'DT thuần ' + D.so_thang_ky + 'T: ' + D.doanh_thu_thuan.toLocaleString('vi') + ' tỷ';
+  if(bannerLn) bannerLn.textContent = 'LNST ' + D.so_thang_ky + 'T: ' + D.ln_sau_thue + ' tỷ · Ngày: ' + D.ngay_cap_nhat;
 
   /* Cập nhật alert bar */
   var alertEl = document.getElementById('alert-bar-content');
@@ -1437,6 +1538,8 @@ monitors.forEach(function(m){
 
 // Cached data scraped 27/03/2026
 var CBTT_CACHE = [
+  {date:'30/10/2026',title:'🆕 BCTC HỢP NHẤT Q1 NĐ 2026-2027 (01/07–30/09/2026, tự lập): DT 7,616 tỷ (+41.8%) · biên gộp 6.24% (cùng kỳ 9.30%) · LNTT 205 tỷ (+0.9%) · LNST 155 tỷ (−21.8%) · lãi vay 487 tỷ (+43.8%). ⚠️ Phải thu KH 5,667 tỷ (+126% so với 30/06) · trả trước các bên khác 5,731 tỷ · LCTT HĐKD −385 tỷ · miễn truy đòi 5,218 tỷ · tổng vay 19,556 tỷ. NCI giảm 495 tỷ do thanh lý công ty con.',link:'https://ttcagris.com.vn/quan-he-nha-dau-tu/cong-bo-thong-tin',cat:'bctc'},
+  {date:'28/09/2026',title:'📗 BCTC HỢP NHẤT KIỂM TOÁN NĐ 2025-2026: số 30/06/2026 điều chỉnh so với bản tự lập — tổng tài sản 37,778 tỷ (tự lập 38,324), phải thu KH 2,503 (2,862), trả trước NB NH 6,459 (6,918), tiền 1,823 (2,042). Theo báo chí: DT 26,733 tỷ, LNTT ~911 tỷ, LNST ~846 tỷ.',link:'https://ttcagris.com.vn/quan-he-nha-dau-tu/cong-bo-thong-tin',cat:'bctc'},
   {date:'30/07/2026',title:'📗 BCTC HỢP NHẤT NIÊN ĐỘ 2025-2026 (30/06/2026): DT 26,892 tỷ (−5.6%, đạt 101.5% KH) · LN gộp 2,680 tỷ (biên 9.97%) · LNTT 908 tỷ (95.5% KH) · LNST 840 tỷ (+0.7%) · EPS 795đ. ⚠️ LN thuần HĐKD chỉ 723 tỷ (−28.4%) — LNTT giữ được nhờ lãi công ty liên kết 301 tỷ (gấp 8.9 lần) + LN khác 185 tỷ. Q4 riêng biên gộp BẬT lên 13.54% (từ 8.35%), LNTT Q4 259 tỷ (+46%). BCĐKT: TTS 38,324 tỷ (+17.3%) · VCSH 12,441 tỷ · nợ vay 17,840 tỷ + phải trả miễn truy đòi bộ chứng từ 3,977 tỷ (+125%). LCTT HĐKD ÂM 333 tỷ (năm thứ 2); vay mới 34,319 / trả nợ 33,382 tỷ',link:'https://ttcagris.com.vn/quan-he-nha-dau-tu/cong-bo-thong-tin',cat:'bctc'},
   {date:'24/07/2026',title:'✅ ĐHĐCĐ BẤT THƯỜNG NĐ 2025-2026 tại Tây Ninh — THÔNG QUA 8 tờ trình: điều lệ, quy chế quản trị, ngành nghề KD, cơ cấu HĐQT và phương án chuyển đổi 21.6tr CP ưu đãi → 34.6tr CP phổ thông. Định hướng: đường vẫn là nền tảng, đẩy mạnh đa dạng hóa sang gạo, dừa, chuối, dứa + hệ sinh thái dịch vụ nông nghiệp công nghệ cao',link:'https://vietstock.vn/2026/07/agris-sbt-to-chuc-thanh-cong-dhdcd-bat-thuong-nien-do-2025-2026-kien-toan-nen-tang-quan-tri-cho-giai-doan-tang-truong-moi-737-1471215.htm',cat:'hanh-chinh'},
   {date:'30/04/2026',title:'📊 BCTC HỢP NHẤT Q3 NĐ 2025-2026: DT 9T 20,336 tỷ GIẢM 6.1% YoY · LNST 9T 611 tỷ GIẢM 10.1% · LNBT 649 tỷ (68.2% KH). Q3 riêng: DT 8,231 tỷ (+13%, cao nhất 2 năm) nhưng giá vốn +14% → biên gộp CO TỪ 10.17% XUỐNG 9.36%. LNST Q3 245 tỷ (+14%) chủ yếu nhờ LN liên doanh liên kết chuyển từ lỗ sang lãi + DT tài chính +40% (372 tỷ). Lãi vay Q3 382 tỷ — bình quân 4.2 tỷ/NGÀY. CPBH +54%, CPQL +20%. Gạo lần đầu vượt 1,000 tỷ/quý',link:'https://www.nguoiduatin.vn/ttc-agris-tang-truong-doanh-thu-nhung-hut-hoi-o-loi-nhuan-204260506105153419.htm',cat:'bctc'},
