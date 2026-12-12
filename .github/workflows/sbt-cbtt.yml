@@ -37,4 +37,10 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/sbt-cbtt.json
           git commit -m "CBTT SBT: cập nhật tự động $(TZ=Asia/Ho_Chi_Minh date '+%d/%m/%Y %H:%M')"
-          git push
+          # main có thể đã có commit mới trong lúc chạy: kéo về rồi đẩy lại, tối đa 3 lần
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            echo "Đẩy lần $i không được, thử lại sau 10 giây."
+            sleep 10
+          done
+          exit 1
