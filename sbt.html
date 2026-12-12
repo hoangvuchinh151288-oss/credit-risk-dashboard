@@ -616,10 +616,10 @@ input[type=range]{flex:1;accent-color:var(--blue);height:3px;cursor:pointer}
 
   <div class="g32 mb11">
     <div class="card">
-      <div class="ctitle">Giá đường → Biên LN gộp SBT — Mối tương quan thực tế <span class="tag t-red">Điểm hiện tại ~8.74% (9T)</span></div>
+      <div class="ctitle">Giá bán đường → Biên LN gộp SBT <span class="tag t-amber">Gốc NĐ 25-26 kiểm toán · biên đường 10.46% (TM29)</span></div>
       <div class="cw cw220"><canvas id="txChart"></canvas></div>
       <div style="font-size:10px;color:var(--muted);margin-top:6px;line-height:1.5">
-        <span style="color:var(--amber);font-weight:600">Công thức ước tính:</span> Biên LN gộp ≈ (Giá bán đường − Chi phí mía quy đổi − Chi phí SX) / Giá bán. Với cấu trúc chi phí hiện tại (~84% COGS/DT), ngưỡng hòa vốn biên LN gộp ≈ giá đường nội địa <strong style="color:var(--red)">16,000–16,500đ/kg</strong>.
+        <span style="color:var(--amber);font-weight:600">Cách tính:</span> biên gộp mảng đường = 1 − giá vốn đường 19,580.3 / (DT đường 21,868.2 × (1 + % thay đổi giá)), giá vốn đơn vị và sản lượng giữ nguyên (TM28.1, TM29). LN gộp mảng đường về 0 khi giá bán bình quân giảm <strong style="color:var(--red)">10.5%</strong>. Mỗi 1% giá bán đường tương ứng khoảng <strong>219 tỷ</strong> LN gộp, bằng 24% LNTT NĐ 25-26. BCTC không công bố sản lượng và giá bán theo kg, nên mô hình dùng % thay đổi thay cho đ/kg.
       </div>
     </div>
     <div class="card">
@@ -630,8 +630,8 @@ input[type=range]{flex:1;accent-color:var(--blue);height:3px;cursor:pointer}
           <div style="font-size:10px;color:var(--muted);line-height:1.6">ICE tăng + VND yếu + thuế CBPG duy trì → Giá nội địa tăng mạnh. Chi phí mía trả cho nông dân có độ trễ 1 vụ (6 tháng) → Biên LN tăng mạnh hơn ICE.</div>
         </div>
         <div style="background:var(--bg3);border-radius:7px;padding:9px 11px;border-left:2px solid var(--red)">
-          <div style="font-size:11px;font-weight:600;color:var(--red);margin-bottom:3px">⚠️ Khuếch đại giảm (đang xảy ra)</div>
-          <div style="font-size:10px;color:var(--muted);line-height:1.6">ICE giảm từ mức cao 26 ct/lb (T1/24) về 20–21 ct/lb (T7–T12/25) → Giá nội địa giảm → Doanh thu SBT giảm 16%. Chi phí mía đã ký hợp đồng ở mức cao → "Price squeeze" → Biên LN gộp thu hẹp từ 11.6% → 8.44% (HY1); 9T phục hồi nhẹ lên ~8.74% nhờ Q3.</div>
+          <div style="font-size:11px;font-weight:600;color:var(--red);margin-bottom:3px">⚠️ Diễn biến biên gộp theo BCTC</div>
+          <div style="font-size:10px;color:var(--muted);line-height:1.6">NĐ 25-26 (kiểm toán): DT đường giảm 16.6% (26,231.4 → 21,868.2 tỷ, TM28.1), biên gộp mảng đường 10.08% → 10.46% (TM29). Biên gộp hợp nhất giảm 10.48% → 10.00% do nông sản (biên 8.6%) tăng tỷ trọng. Q1 NĐ 26-27 (tự lập): biên gộp hợp nhất 6.24%, DT +41.8% nhưng giá vốn +46.6% (B02a). BCTC quý không tách giá vốn theo sản phẩm nên chưa xác định được phần giảm biên đến từ mảng đường hay mảng khác.</div>
         </div>
         <div style="background:var(--bg3);border-radius:7px;padding:9px 11px;border-left:2px solid var(--amber)">
           <div style="font-size:11px;font-weight:600;color:var(--amber);margin-bottom:3px">📐 Công thức quy đổi ICE → giá VND/kg</div>
@@ -640,8 +640,8 @@ input[type=range]{flex:1;accent-color:var(--blue);height:3px;cursor:pointer}
             = ICE(ct/lb) × USD/VND × 0.02205<br>
             × (1 + thuế ATIGA 5%) × 1.08 phân phối<br>
             ≈ ICE × 25,450 × 0.02481<br>
-            → ICE 21.4 ct/lb ≈ ~13,500đ/kg (nhập khẩu)<br>
-            Giá nội địa SBT bán: ~17,000–18,000đ/kg
+            → ICE 21.4 ct/lb ≈ ~13,500đ/kg (ví dụ, số cũ)<br>
+            Giá ICE, tỷ giá: chưa cập nhật trong lần này
           </div>
         </div>
       </div>
@@ -649,22 +649,29 @@ input[type=range]{flex:1;accent-color:var(--blue);height:3px;cursor:pointer}
   </div>
 
   <div class="card mb11">
-    <div class="ctitle">Ma trận nhạy cảm: ICE (ct/lb) × Chi phí mía (%DT) → Biên LN gộp SBT</div>
+    <div class="ctitle">Ma trận nhạy cảm: giá bán đường × giá vốn đơn vị → ICR cả năm (gốc NĐ 25-26 kiểm toán)</div>
     <div style="overflow-x:auto"><table class="htb" id="sensMatrix"></table></div>
     <div style="font-size:10px;color:var(--muted);margin-top:5px">
-      <span style="color:var(--red)">🔴 &lt;8%</span>: EBITDA không đủ bù lãi vay, rủi ro vi phạm covenant &nbsp;
-      <span style="color:var(--amber)">🟡 8–11%</span>: Cảnh báo &nbsp;
-      <span style="color:var(--green)">🟢 &gt;11%</span>: An toàn · <strong style="color:var(--coral)">★ Vị trí hiện tại: ICE ~21ct/lb, giá vốn ~91.3% DT → Biên ~8.74% (9T)</strong>
+      <span style="color:var(--red)">🔴 &lt;1.0x</span>: EBIT không đủ trả lãi &nbsp;
+      <span style="color:var(--amber)">🟡 1.0–2.0x</span>: dưới ngưỡng 2.0x &nbsp;
+      <span style="color:var(--green)">🟢 ≥2.0x</span>: đạt ngưỡng · Dòng nhỏ = ICR cốt lõi (loại lãi liên kết 300.2, LN khác 210.3, lãi thanh lý đầu tư ròng 325.1). <strong style="color:var(--coral)">ICR xuống 1.0x khi giá bán giảm 4.2%; ICR cốt lõi xuống 1.0x khi giá giảm 0.35%; ICR đạt 2.0x khi giá tăng 2.9%.</strong>
     </div>
   </div>
 
   <!-- ═══ BÓC TÁCH CƠ CẤU DOANH THU: SẢN XUẤT vs THƯƠNG MẠI ═══ -->
   <div class="card mb11" style="border-top:3px solid var(--amber)">
-    <div class="ctitle">⚖️ Bóc tách cơ cấu doanh thu: Sản xuất vs Thương mại — Điều chỉnh cách đọc stress test <span class="tag t-amber">Nguyên tắc thẩm định</span></div>
+    <div class="ctitle">⚖️ Cơ cấu doanh thu và LN gộp theo sản phẩm — NĐ 25-26 kiểm toán <span class="tag t-amber">TM28.1, TM29</span></div>
     <div class="g32">
       <div style="font-size:11px;line-height:1.65">
-        Ước tính <b style="color:var(--amber)">~40% doanh thu đường của SBT là hoạt động THƯƠNG MẠI</b> (mua đi bán lại, gồm đường nhập khối ATIGA/ngoài khối) với biên gộp rất thấp ~2-4%, phần còn lại ~60% là <b style="color:var(--green)">SẢN XUẤT từ mía</b> biên ~11-14%. Ngoài đường còn mảng gạo/nông sản khác đang tăng đóng góp.<br><br>
-        <b style="color:var(--red)">⚠️ Hệ quả cho người cho vay:</b> Ma trận nhạy cảm ICE × chi phí mía ở trên chỉ áp dụng đúng cho phần DT <b>sản xuất</b>. Phần thương mại nhạy cảm theo <b>spread mua-bán</b> chứ không theo chi phí mía — khi giá đường giảm, mảng thương mại co doanh thu nhưng ít lỗ biên; ngược lại nó không được hưởng lợi nhiều khi giá tăng. Biên gộp hợp nhất 8.74% vì vậy là <b>bình quân pha loãng</b> — biên mảng SX cốt lõi thực tế cao hơn, nhưng quy mô lợi nhuận tuyệt đối lại phụ thuộc mảng SX (~60% DT).
+        <table class="htb"><tr><th>Sản phẩm</th><th>DT (tỷ)</th><th>% DT</th><th>LN gộp</th><th>Biên</th></tr>
+        <tr><td>Đường</td><td>21,868.2</td><td>81.8%</td><td>2,287.9</td><td>10.46%</td></tr>
+        <tr><td>Nông sản</td><td>2,817.1</td><td>10.5%</td><td>242.9</td><td>8.6%</td></tr>
+        <tr><td>Phân bón</td><td>548.1</td><td>2.1%</td><td>33.5</td><td>6.1%</td></tr>
+        <tr><td>Mật rỉ</td><td>517.9</td><td>1.9%</td><td>31.3</td><td>6.0%</td></tr>
+        <tr><td>Điện</td><td>184.7</td><td>0.7%</td><td>34.3</td><td>18.6%</td></tr>
+        <tr><td>Cho thuê, khác</td><td>796.8</td><td>3.0%</td><td>44.0</td><td>5.5%</td></tr>
+        <tr style="font-weight:700"><td>Tổng</td><td>26,732.8</td><td>100%</td><td>2,673.9</td><td>10.00%</td></tr></table>
+        <div style="font-size:10px;color:var(--muted);margin-top:6px;line-height:1.55">Giá vốn dòng "cho thuê, khác" gồm dự phòng HTK 0.4. Nông sản tăng 7 lần (404.5 → 2,817.1 tỷ). BCTC kiểm toán tách theo sản phẩm nhưng <b>không tách đường tự sản xuất từ mía và đường thương mại</b>. Tỷ lệ ~40% thương mại dùng trước đây không có nguồn trong BCTC nên em bỏ; cần xin số liệu tách mảng từ doanh nghiệp. Stress test giả định toàn bộ mảng đường cùng chịu một mức thay đổi giá và giá vốn.</div>
       </div>
       <div style="background:var(--bg3);border:1px solid var(--border);border-radius:7px;padding:10px 12px;font-size:10.5px;line-height:1.6">
         <b>Câu hỏi bắt buộc khi thẩm định/tái cấp:</b><br>
@@ -678,15 +685,17 @@ input[type=range]{flex:1;accent-color:var(--blue);height:3px;cursor:pointer}
 
   <!-- ═══ GIAO DỊCH BÊN LIÊN QUAN & CHẤT LƯỢNG TÀI SẢN ═══ -->
   <div class="card mb11" style="border-top:3px solid var(--red)">
-    <div class="ctitle">🔗 Giao dịch bên liên quan & Chất lượng tài sản — Rủi ro số 1 cần bóc tách <span class="tag t-red">18% tổng tài sản</span></div>
+    <div class="ctitle">🔗 Giao dịch bên liên quan & Chất lượng tài sản — 30/06/2026 kiểm toán <span class="tag t-red">Trả trước NB 17.1% tổng tài sản</span></div>
     <div class="g32">
       <div>
-        <div class="drow"><span class="dk">Trả trước cho người bán NH</span><span class="dv cr">6,574 tỷ (18.3% TTS)</span></div>
-        <div class="drow"><span class="dk">Phải thu ngắn hạn KH</span><span class="dv ca">2,862 tỷ</span></div>
-        <div class="drow"><span class="dk">Tổng 2 khoản trên</span><span class="dv cr">9,436 tỷ = 77% VCSH</span></div>
-        <div class="drow"><span class="dk">VCSH</span><span class="dv cm">12,210 tỷ</span></div>
+        <div class="drow"><span class="dk">Trả trước cho người bán NH (TM9)</span><span class="dv cr">6,459.0 tỷ (17.1% TTS 37,798.6)</span></div>
+        <div class="drow"><span class="dk">— trong đó "các bên khác"</span><span class="dv cr">4,162.6 tỷ (Hàm Luông 1,105.0)</span></div>
+        <div class="drow"><span class="dk">Phải thu ngắn hạn KH (TM8)</span><span class="dv ca">2,502.9 tỷ</span></div>
+        <div class="drow"><span class="dk">Tổng 2 khoản trên</span><span class="dv cr">8,961.9 tỷ = 71.9% VCSH</span></div>
+        <div class="drow"><span class="dk">VCSH (gồm NCI 654.7)</span><span class="dv cm">12,460.4 tỷ</span></div>
+        <div class="drow"><span class="dk">Số dư với bên liên quan (TM35)</span><span class="dv cg">~141 tỷ phải thu và ứng trước</span></div>
         <div class="drow"><span class="dk">NQ HĐQT 01/01/2026</span><span class="dv ca">Thông qua chủ trương GD với bên liên quan cả năm 2026</span></div>
-        <div style="font-size:10px;color:var(--muted);margin-top:6px;line-height:1.5">SBT nằm trong hệ sinh thái TTC (nông nghiệp – năng lượng – BĐS – du lịch). Trả trước người bán quy mô lớn có thể gồm ứng trước vùng nguyên liệu mía (bình thường theo mùa vụ) LẪN dòng vốn sang các pháp nhân liên quan — <b style="color:var(--red)">BCTC hợp nhất không đủ để phân biệt → phải yêu cầu chi tiết</b>.</div>
+        <div style="font-size:10px;color:var(--muted);margin-top:6px;line-height:1.5">SBT nằm trong hệ sinh thái TTC (nông nghiệp – năng lượng – BĐS – du lịch). Trả trước người bán quy mô lớn có thể gồm ứng trước vùng nguyên liệu mía (bình thường theo mùa vụ) LẪN dòng vốn sang các pháp nhân khác. Theo TM35 bản kiểm toán, số dư với bên liên quan nhỏ; phần cần bóc tách là 4,162.6 tỷ trả trước "các bên khác" và số dư hai chiều với Hàm Luông, AgriS Tây Ninh (TM9, TM22) — <b style="color:var(--red)">BCTC không nêu bản chất các khoản này → phải yêu cầu chi tiết</b>. Tại 30/09/2026 "các bên khác" lên 5,730.7 tỷ.</div>
       </div>
       <div style="background:rgba(224,64,64,.05);border:1px solid rgba(224,64,64,.18);border-radius:7px;padding:10px 12px;font-size:10.5px;line-height:1.6">
         <b style="color:var(--red)">Checklist giám sát hàng quý:</b><br>
@@ -937,28 +946,29 @@ input[type=range]{flex:1;accent-color:var(--blue);height:3px;cursor:pointer}
 </div>
 
 <div class="panel" id="panel-stress">
-  <div style="font-size:12px;font-weight:600;margin-bottom:9px">Điều chỉnh các biến → xem tác động tức thì đến khả năng trả lãi (ICR) và Net Debt/EBITDA</div>
+  <div style="font-size:12px;font-weight:600;margin-bottom:4px">Điều chỉnh các biến → xem tác động đến ICR, ICR cốt lõi, Nợ ròng/EBITDA và DSCR</div>
+  <div style="font-size:10.5px;color:var(--muted);margin-bottom:9px;line-height:1.55">Gốc: BCTC hợp nhất kiểm toán NĐ 2025-26 (EY, ký 28/09/2026), số cả năm, không năm hóa. Giữ nguyên ngoài các biến kéo: DT & LN gộp ngoài đường (4,864.6 / 386.0 tỷ, TM28.1, TM29), CPBH + QLDN 1,685.6 (TM31), DTTC trừ thanh lý 1,142.5 (TM28.2), CPTC khác 502.5 gồm phí miễn truy đòi 212.4 (TM30), lãi liên kết 300.2 (TM19.1), LN khác 210.3 (TM33), lãi thanh lý ĐT ròng 325.1, KH 514.7, nợ ròng 15,848.3, thuế nộp 112.1, lãi trả 1,449.0, gốc DH đến hạn 12T 3,798.9 (TM26).</div>
 
   <div class="g23 mb11">
     <div class="card">
       <div class="ctitle">Bảng điều khiển <span class="tag t-amber">Kéo để điều chỉnh</span></div>
       <div id="sliders"></div>
       <div style="margin-top:11px;padding:11px;background:var(--bg3);border-radius:8px">
-        <div style="font-size:11px;color:var(--muted);margin-bottom:7px">Kết quả (9T annualized × 4/3)</div>
+        <div style="font-size:11px;color:var(--muted);margin-bottom:7px">Kết quả cả năm (gốc NĐ 25-26 kiểm toán)</div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px" id="stressResult"></div>
       </div>
       <div id="stressSignal"></div>
     </div>
     <div class="card">
-      <div class="ctitle">ICR theo giá đường nội địa <span class="tag t-blue">Cập nhật tức thì</span></div>
+      <div class="ctitle">ICR theo % thay đổi giá bán đường <span class="tag t-blue">Các biến khác theo bảng điều khiển</span></div>
       <div class="cw cw240"><canvas id="stressChart"></canvas></div>
     </div>
   </div>
 
   <div class="card">
-    <div class="ctitle">Bảng kịch bản — Số liệu gốc từ BCTC + các kịch bản tương lai</div>
+    <div class="ctitle">Bảng kịch bản — gốc BCTC kiểm toán NĐ 25-26</div>
     <div style="overflow-x:auto"><table class="htb" id="scenTable"></table></div>
-    <div style="font-size:10px;color:var(--muted);margin-top:5px">* Kỳ hiện tại (6T ending 31/12/2025) đã cho thấy xu hướng đáng lo ngại. Kịch bản "Thuế CBPG không gia hạn" (T6/2026) là rủi ro đơn lẻ lớn nhất.</div>
+    <div style="font-size:10px;color:var(--muted);margin-top:5px;line-height:1.55">* Lãi suất: chi phí lãi vay 1,552.7 / dư nợ bình quân 17,382.2 (16,913.0 đầu kỳ, 17,851.4 cuối kỳ, TM26) = 8.93%; lãi vay tăng thêm cộng vào cả lãi trả trong DSCR. USD/VND: lỗ đánh giá lại ≈ nợ USD 7,200 tỷ × % tăng, trừ vào EBIT và ICR, cộng vào nợ ròng, không trừ vào EBITDA và DSCR vì là khoản phi tiền mặt; chưa tính lãi vay USD tăng theo tỷ giá. Mô hình chưa phản ánh việc giá mua mía có thể điều chỉnh theo giá đường; BCTC không thuyết minh cơ chế này. Thuế CBPG đường Thái đã gia hạn đến 15/6/2031 (QĐ 1309/QĐ-BCT) nên kịch bản "CBPG không gia hạn" trước đây được bỏ. Ngưỡng hòa vốn (các biến khác giữ nguyên): ICR 1.0x khi giá đường −4.2%, giá vốn đơn vị +4.7% hoặc lãi suất +5.25 điểm %; ICR cốt lõi 1.0x khi giá −0.35% hoặc USD/VND +1%.</div>
   </div>
 </div>
 
@@ -1388,16 +1398,52 @@ crats.forEach(function(r){
 });
 
 /* ── TAB 2: CHAIN ── */
+/* Mô hình nhạy cảm cả năm, gốc BCTC hợp nhất kiểm toán NĐ 2025-26 (EY 28/09/2026), tỷ đồng */
+var SB={
+  dtD:21868.2,  /* DT đường TM28.1 */
+  gvD:19580.3,  /* GV đường TM29 */
+  dtK:4864.6,   /* DT ngoài đường = 26,732.8 − 21,868.2 (TM28.1) */
+  gpK:386.0,    /* LN gộp ngoài đường = 2,673.9 − 2,287.9 (TM29) */
+  sga:1685.6,   /* CPBH 946.9 + QLDN 738.7 (TM31) */
+  dttc:1142.5,  /* DTTC 1,482.4 − lãi thanh lý ĐT 339.9 (TM28.2) */
+  cptc:502.5,   /* CPTC 2,070.0 − lãi vay 1,552.7 − lỗ thanh lý ĐT 14.8 (TM30) */
+  lk:300.2,     /* lãi liên kết TM19.1 */
+  lnk:210.3,    /* LN khác TM33 */
+  tl:325.1,     /* lãi thanh lý ĐT ròng 339.9 − 14.8 */
+  lv:1552.7,    /* lãi vay TM30 */
+  dnBQ:17382.2, /* dư nợ vay BQ (16,913.0 + 17,851.4)/2, TM26 → LS BQ 8.93% */
+  kh:514.7,     /* KH & phân bổ B03 */
+  nd:15848.3,   /* vay 17,851.4 (TM26) − tiền 2,003.1 (TM5) */
+  thue:112.1,   /* thuế TNDN đã nộp B03 */
+  laiTra:1449.0,/* lãi vay đã trả B03 */
+  gocDH:3798.9, /* gốc DH đến hạn 12T: NH 2,235.1 + khác 10.4 + TP 984.1 + TPCĐ 498.6 + thuê TC 70.7 (TM26) */
+  usd:7200      /* nợ vay USD ≈ 280.6 triệu USD (TM26), quy đổi xấp xỉ */
+};
+function sbtStress(o){
+  var p=(o.price||0)/100,q=(o.vol||0)/100,c=(o.ucost||0)/100,dr=(o.rate||0)/100,fx=(o.fx||0)/100;
+  var dtD=SB.dtD*(1+p)*(1+q), gvD=SB.gvD*(1+q)*(1+c);
+  var gp=dtD-gvD+SB.gpK, dt=dtD+SB.dtK;
+  var fxl=SB.usd*fx;
+  var ebitCore=gp-SB.sga+SB.dttc-SB.cptc;          /* loại LK, LN khác, thanh lý ĐT */
+  var ebit=ebitCore+SB.lk+SB.lnk+SB.tl-fxl;
+  var ebitCoreFx=ebitCore-fxl;
+  var lv=SB.lv+SB.dnBQ*dr;
+  var ebitda=ebit+fxl+SB.kh;                       /* EBITDA loại phần lỗ đánh giá lại tỷ giá tăng thêm (phi tiền mặt) */
+  var nd=SB.nd+SB.usd*fx;
+  return {dt:dt,gm:gp/dt*100,gmD:dtD>0?(dtD-gvD)/dtD*100:0,ebit:ebit,ebitCore:ebitCoreFx,lv:lv,lntt:ebit-lv,lnttCore:ebitCoreFx-lv,
+    icr:ebit/lv,icrCore:ebitCoreFx/lv,ebitda:ebitda,nde:nd/ebitda,
+    dscr:(ebitda-SB.thue)/(SB.laiTra+(lv-SB.lv)+SB.gocDH)};
+}
+function fmtT(v){return Math.round(v).toLocaleString('en-US');}
 var chainBoxes=[
-  {t:'🌍 ICE #11',v:'~21 ct/lb',col:'var(--blue)'},
-  {t:'💱 USD/VND',v:'~25,450đ',col:'var(--teal)'},
+  {t:'🌍 ICE #11',v:'~21 ct/lb (số cũ, chưa cập nhật)',col:'var(--blue)'},
+  {t:'💱 USD/VND',v:'~25,450đ (số cũ, chưa cập nhật)',col:'var(--teal)'},
   {t:'🇹🇭 +Thuế CBPG',v:'42.99%+CTC 4.65% (đến 15/6/2031)',col:'var(--green)'},
-  {t:'🇻🇳 Giá nội địa',v:'~17,500đ/kg',col:'var(--green)'},
-  {t:'🏭 Doanh thu 9T',v:'20,336 tỷ (−6.1%)',col:'var(--coral)'},
-  {t:'📦 Giá vốn',v:'18,543 tỷ (91.2%)',col:'var(--amber)'},
-  {t:'📊 Biên LN gộp',v:'8.82% ⚠️',col:'var(--red)'},
-  {t:'🏦 Lãi vay',v:'1,077 tỷ/9T (4.2tỷ/ngày)',col:'var(--red)'},
-  {t:'📐 ICR',v:'1.60x (dưới chuẩn)',col:'var(--coral)'},
+  {t:'🏭 DT đường NĐ 25-26',v:'21,868 tỷ (−16.6%, TM28.1)',col:'var(--coral)'},
+  {t:'📦 Giá vốn đường',v:'19,580 tỷ (89.5% DT đường, TM29)',col:'var(--amber)'},
+  {t:'📊 Biên gộp đường',v:'10.46% (NĐ 24-25: 10.08%)',col:'var(--amber)'},
+  {t:'🏦 Lãi vay',v:'1,553 tỷ (~4.3 tỷ/ngày, TM30)',col:'var(--red)'},
+  {t:'📐 ICR',v:'1.59x · cốt lõi 1.05x',col:'var(--red)'},
 ];
 var cb=document.getElementById('chain-boxes');
 chainBoxes.forEach(function(b,i){
@@ -1408,33 +1454,35 @@ chainBoxes.forEach(function(b,i){
   cb.appendChild(d);
 });
 
-/* Transmission chart */
-var pricesVN=[14000,15000,16000,17000,17500,18000,18500,19000,20000,21000,22000];
-var marginsVN=pricesVN.map(function(p){return Math.max(0,((p-p*0.9126)/p*100)).toFixed(1);});
-mkChart('txChart','line',pricesVN.map(function(p){return(p/1000).toFixed(1)+'k'}),[
-  {label:'Biên LN gộp (%)',data:marginsVN,borderColor:'#e8a020',backgroundColor:'rgba(232,160,32,.08)',fill:true,borderWidth:2,pointRadius:3,tension:.3},
-  {label:'Điểm hiện tại',data:pricesVN.map(function(p){return p===17500?8.74:null}),pointRadius:8,pointBackgroundColor:'#e04040',borderColor:'transparent',backgroundColor:'transparent',spanGaps:false}
-],{scales:{y:{ticks:{callback:function(v){return v+'%'},color:'#444',font:{size:10}},grid:{color:'rgba(255,255,255,.03)'},title:{display:true,text:'Biên LN gộp (%)',font:{size:10},color:'#444'},min:0},x:{ticks:{color:'#444',font:{size:10}},title:{display:true,text:'Giá đường nội địa (đ/kg)',font:{size:10},color:'#444'},grid:{color:'rgba(255,255,255,.03)'}}}});
+/* Transmission chart: % thay đổi giá bán đường → biên gộp (giá vốn đơn vị giữ nguyên) */
+var txSteps=[-20,-15,-10,-5,0,5,10,15];
+var txD=txSteps.map(function(x){return sbtStress({price:x}).gmD.toFixed(2);});
+var txH=txSteps.map(function(x){return sbtStress({price:x}).gm.toFixed(2);});
+mkChart('txChart','line',txSteps.map(function(x){return (x>0?'+':'')+x+'%'}),[
+  {label:'Biên gộp mảng đường (%)',data:txD,borderColor:'#e8a020',backgroundColor:'rgba(232,160,32,.08)',fill:true,borderWidth:2,pointRadius:3,tension:.2},
+  {label:'Biên gộp hợp nhất (%)',data:txH,borderColor:'#4a90e2',backgroundColor:'transparent',borderWidth:2,pointRadius:2,tension:.2},
+  {label:'NĐ 25-26 (kiểm toán)',data:txSteps.map(function(x){return x===0?10.46:null}),pointRadius:8,pointBackgroundColor:'#e04040',borderColor:'transparent',backgroundColor:'transparent',spanGaps:false}
+],{plugins:{legend:{display:true,labels:{color:'#52566e',font:{size:9},boxWidth:8}}},scales:{y:{ticks:{callback:function(v){return v+'%'},color:'#444',font:{size:10}},grid:{color:'rgba(255,255,255,.03)'},title:{display:true,text:'Biên LN gộp (%)',font:{size:10},color:'#444'}},x:{ticks:{color:'#444',font:{size:10}},title:{display:true,text:'Giá bán đường bình quân so với NĐ 25-26',font:{size:10},color:'#444'},grid:{color:'rgba(255,255,255,.03)'}}}});
 
-/* Sensitivity matrix */
-var mPrices=[16000,17000,17500,18000,18500,19000,20000,22000];
-var miaCosts=[80,84,86,88,90,92];
+/* Sensitivity matrix: giá bán đường × giá vốn đơn vị → ICR (báo cáo / cốt lõi) */
+var mPx=[-20,-15,-10,-5,0,5,10];
+var mCost=[-10,-5,0,3,5,10];
 var sm=document.getElementById('sensMatrix');
-var hdr='<tr><th>Giá đường / Mía(%DT)</th>';
-miaCosts.forEach(function(c){hdr+='<th>'+c+'%</th>';});sm.innerHTML=hdr+'</tr>';
-mPrices.forEach(function(p){
-  var row='<tr><td style="font-weight:600'+(p===17500?';color:var(--coral)':'')+'">'+p.toLocaleString('vi')+(p===17500?' ★':'')+' đ</td>';
-  miaCosts.forEach(function(c){
-    var gm=Math.max(0,(1-c/100)*100-2).toFixed(1);
-    var num=parseFloat(gm);
-    var cl=num<8?'var(--red)':num<11?'var(--amber)':'var(--green)';
-    var bg=num<8?'rgba(224,64,64,.08)':num<11?'rgba(232,160,32,.06)':'rgba(31,200,122,.06)';
-    var isCurr=(p===17500&&c===84);
-    row+='<td style="color:'+cl+';background:'+bg+';font-weight:'+(isCurr?'700':'600')+(isCurr?';outline:1px solid var(--coral)':'')+'">'+(isCurr?'★ ':'')+num.toFixed(1)+'%</td>';
+var hdr='<tr><th>Giá bán đường ↓ / Giá vốn đơn vị →</th>';
+mCost.forEach(function(c){hdr+='<th>'+(c>0?'+':'')+c+'%</th>';});sm.innerHTML=hdr+'</tr>';
+mPx.forEach(function(p){
+  var row='<tr><td style="font-weight:600'+(p===0?';color:var(--coral)':'')+'">'+(p>0?'+':'')+p+'%'+(p===0?' ★':'')+'</td>';
+  mCost.forEach(function(c){
+    var r=sbtStress({price:p,ucost:c});
+    var v=r.icr;
+    var cl=v<1?'var(--red)':v<2?'var(--amber)':'var(--green)';
+    var bg=v<1?'rgba(224,64,64,.08)':v<2?'rgba(232,160,32,.06)':'rgba(31,200,122,.06)';
+    var isCurr=(p===0&&c===0);
+    row+='<td style="color:'+cl+';background:'+bg+';font-weight:'+(isCurr?'700':'600')+(isCurr?';outline:1px solid var(--coral)':'')+'">'+(isCurr?'★ ':'')+(v<0?'âm':v.toFixed(2)+'x')+'<div style="font-size:9px;color:var(--muted);font-weight:400">cốt lõi '+(r.icrCore<0?'âm':r.icrCore.toFixed(2)+'x')+'</div></td>';
   });
   sm.innerHTML+=row+'</tr>';
 });
-sm.innerHTML+='<tr><td colspan="7" style="padding:5px 9px;font-size:9px;color:var(--muted)">★ = Vị trí thực tế (9T NĐ 25-26). Giá vốn ~91.3% doanh thu → biên LN gộp ~8.74%</td></tr>';
+sm.innerHTML+='<tr><td colspan="7" style="padding:5px 9px;font-size:9px;color:var(--muted)">★ = NĐ 25-26 kiểm toán: ICR 1.59x (EBIT 2,463.8 / lãi vay 1,552.7, TM30), cốt lõi 1.05x. Sản lượng, chi phí bán hàng & QLDN, lãi suất giữ như NĐ 25-26.</td></tr>';
 
 /* ── TAB 3: DEBT ── */
 mkChart('debtStructChart','doughnut',['Vay NH ngân hàng & khác','Vay DH đến hạn ≤12T','TP + TPCĐ đến hạn','Thuê TC đến hạn','Vay DH ngân hàng','TP + TPCĐ dài hạn','Thuê TC + bên khác DH'],[
@@ -1499,12 +1547,14 @@ lt.innerHTML+='<tr><td>Vay bên khác (TM26.2)</td><td>110.7</td><td>T9/26–T12
 lt.innerHTML+='<tr style="background:rgba(224,64,64,.1);border-top:2px solid var(--border)"><td style="font-weight:700;color:var(--red)">🔴 Phải trả GD miễn truy đòi bộ chứng từ (TM25)</td><td style="font-weight:700;color:var(--red)">3,976.8</td><td colspan="3" style="font-size:10px"><b>KHÔNG nằm trong mục "Vay và nợ thuê tài chính"</b> nhưng là nghĩa vụ tài chính thật. Tăng 2.25 lần từ 1,763.8 tỷ; phí 212.4 tỷ (TM30). 30/09/2026: 5,218.1 tỷ. Cần làm rõ điều kiện truy đòi ngược</td></tr>';
 lt.innerHTML+='<tr style="background:rgba(224,64,64,.06)"><td style="font-weight:700">TỔNG NỢ TÀI CHÍNH THỰC</td><td style="font-weight:700;color:var(--red)">21,828.2</td><td colspan="3" style="font-size:10px">17,851.4 (vay + TP + TPCĐ + thuê TC) + 3,976.8 (miễn truy đòi) = <b>82% doanh thu năm · 1.75× VCSH</b></td></tr>';
 
-/* ── TAB 4: STRESS TEST ── */
+/* ── TAB 4: STRESS TEST ── (gốc BCTC hợp nhất kiểm toán NĐ 25-26, xem SB) */
+function pctF(v){return (v>0?'+':'')+v+'%';}
 var sParams=[
-  {id:'price',l:'Giá đường nội địa (đ/kg)',min:14000,max:22000,step:500,v:17500,fmt:function(v){return(v/1000).toFixed(1)+'k đ'}},
-  {id:'miacost',l:'Chi phí mía (%DT)',min:78,max:95,step:1,v:84,fmt:function(v){return v+'%'}},
-  {id:'vol',l:'Sản lượng tiêu thụ (nghìn tấn/6T)',min:400,max:700,step:20,v:540,fmt:function(v){return v+'k tấn'}},
-  {id:'intrate',l:'Lãi suất bình quân vay (%)',min:6,max:13,step:.5,v:7.5,fmt:function(v){return v+'%'}},
+  {id:'price',l:'Giá bán đường bình quân (% so với NĐ 25-26)',min:-25,max:15,step:1,v:0,fmt:pctF},
+  {id:'vol',l:'Sản lượng đường tiêu thụ (% thay đổi)',min:-25,max:15,step:1,v:0,fmt:pctF},
+  {id:'ucost',l:'Giá vốn đường mỗi đơn vị (% thay đổi)',min:-10,max:15,step:1,v:0,fmt:pctF},
+  {id:'rate',l:'Lãi suất bình quân (điểm %, gốc 8.93%)',min:-1,max:4,step:.25,v:0,fmt:function(v){return (v>0?'+':'')+v+' đ%'}},
+  {id:'fx',l:'USD/VND tăng (%) — nợ USD ≈ 280.6 tr USD',min:0,max:10,step:1,v:0,fmt:function(v){return '+'+v+'%'}},
 ];
 var sDiv=document.getElementById('sliders');
 sParams.forEach(function(p){
@@ -1516,34 +1566,27 @@ sParams.forEach(function(p){
 });
 
 var sChartInst=null;
+function icrCol(v){return v>=2?'var(--green)':v>=1.2?'var(--amber)':'var(--red)';}
 function updS(){
+  var o={};
   sParams.forEach(function(p){
     var v=parseFloat(document.getElementById('sl_'+p.id).value);
     document.getElementById('sv_'+p.id).textContent=p.fmt(v);
+    o[p.id]=v;
   });
-  var price=parseFloat(document.getElementById('sl_price').value);
-  var mia=parseFloat(document.getElementById('sl_miacost').value)/100;
-  var vol=parseFloat(document.getElementById('sl_vol').value)*1000;
-  var rate=parseFloat(document.getElementById('sl_intrate').value)/100;
-
-  var rev=price*vol;
-  var cogs=rev*mia;
-  var gpAnn=(rev-cogs)*2;
-  var ebitAnn=gpAnn-(673*2); // BQSD & QLDN annualized
-  var lvAnn=18481*rate;
-  var ebitdaAnn=ebitAnn+516;
-  var icr=ebitAnn/lvAnn;
-  var ndEbitda=15430/ebitdaAnn;
-  var gm=((1-mia)*100).toFixed(1);
-
+  var r=sbtStress(o);
   var sr=document.getElementById('stressResult');sr.innerHTML='';
   var ms=[
-    {k:'DT (ann.)',v:(rev*2/1e12).toFixed(0)+'tỷ',c:(rev*2)>24e12?'var(--green)':'var(--amber)'},
-    {k:'Biên LN gộp',v:parseFloat(gm).toFixed(1)+'%',c:gm>11?'var(--green)':gm>8?'var(--amber)':'var(--red)'},
-    {k:'EBIT (ann.)',v:(ebitAnn/1e12).toFixed(0)+'tỷ',c:ebitAnn>2e12?'var(--green)':ebitAnn>1e12?'var(--amber)':'var(--red)'},
-    {k:'Lãi vay (ann.)',v:(lvAnn/1e12).toFixed(0)+'tỷ',c:'var(--text)'},
-    {k:'ICR',v:icr.toFixed(2)+'x',c:icr>=2?'var(--green)':icr>=1.2?'var(--amber)':'var(--red)'},
-    {k:'ND/EBITDA',v:ndEbitda.toFixed(1)+'x',c:ndEbitda<=4?'var(--green)':ndEbitda<=5.5?'var(--amber)':'var(--red)'},
+    {k:'Doanh thu thuần',v:fmtT(r.dt)+' tỷ',c:'var(--text)'},
+    {k:'Biên gộp hợp nhất',v:r.gm.toFixed(2)+'%',c:r.gm>=10?'var(--green)':r.gm>=8?'var(--amber)':'var(--red)'},
+    {k:'EBIT (LNTT + lãi vay)',v:fmtT(r.ebit)+' tỷ',c:'var(--text)'},
+    {k:'Lãi vay',v:fmtT(r.lv)+' tỷ',c:'var(--text)'},
+    {k:'LNTT',v:fmtT(r.lntt)+' tỷ',c:r.lntt>0?'var(--text)':'var(--red)'},
+    {k:'LNTT cốt lõi',v:fmtT(r.lnttCore)+' tỷ',c:r.lnttCore>0?'var(--text)':'var(--red)'},
+    {k:'ICR',v:r.icr.toFixed(2)+'x',c:icrCol(r.icr)},
+    {k:'ICR cốt lõi',v:r.icrCore.toFixed(2)+'x',c:icrCol(r.icrCore)},
+    {k:'Nợ vay ròng / EBITDA',v:r.ebitda>0?r.nde.toFixed(2)+'x':'EBITDA âm',c:r.ebitda>0&&r.nde<=4?'var(--green)':r.ebitda>0&&r.nde<=5.5?'var(--amber)':'var(--red)'},
+    {k:'DSCR',v:r.dscr.toFixed(2)+'x',c:r.dscr>=1.2?'var(--green)':r.dscr>=1?'var(--amber)':'var(--red)'},
   ];
   ms.forEach(function(m){
     var d=document.createElement('div');d.style.cssText='background:var(--bg3);border-radius:5px;padding:6px 8px';
@@ -1552,51 +1595,46 @@ function updS(){
   });
 
   var sig=document.getElementById('stressSignal');
-  if(icr>=2){sig.style.background='rgba(31,200,122,.1)';sig.style.color='var(--green)';sig.style.border='1px solid rgba(31,200,122,.2)';sig.textContent='✅ AN TOÀN — ICR '+icr.toFixed(2)+'x ≥ 2.0x';}
-  else if(icr>=1.2){sig.style.background='rgba(232,160,32,.08)';sig.style.color='var(--amber)';sig.style.border='1px solid rgba(232,160,32,.2)';sig.textContent='⚠️ CẢNH BÁO — ICR '+icr.toFixed(2)+'x dưới ngưỡng 2.0x';}
-  else{sig.style.background='rgba(224,64,64,.08)';sig.style.color='var(--red)';sig.style.border='1px solid rgba(224,64,64,.2)';sig.textContent='🚨 NGUY HIỂM — ICR '+icr.toFixed(2)+'x. Rủi ro vi phạm covenant / mất khả năng trả lãi.';}
+  var t='ICR '+r.icr.toFixed(2)+'x · cốt lõi '+r.icrCore.toFixed(2)+'x · DSCR '+r.dscr.toFixed(2)+'x';
+  if(r.icr>=2&&r.icrCore>=1.3){sig.style.background='rgba(31,200,122,.1)';sig.style.color='var(--green)';sig.style.border='1px solid rgba(31,200,122,.2)';sig.textContent='✅ ĐẠT NGƯỠNG — '+t;}
+  else if(r.icr>=1.2&&r.icrCore>=1){sig.style.background='rgba(232,160,32,.08)';sig.style.color='var(--amber)';sig.style.border='1px solid rgba(232,160,32,.2)';sig.textContent='⚠️ DƯỚI NGƯỠNG (ICR ≥2.0x, cốt lõi ≥1.3x) — '+t;}
+  else{sig.style.background='rgba(224,64,64,.08)';sig.style.color='var(--red)';sig.style.border='1px solid rgba(224,64,64,.2)';sig.textContent='🚨 EBIT cốt lõi không đủ trả lãi hoặc ICR < 1.2x — '+t;}
 
-  var sPrices=[14000,15000,16000,17000,17500,18000,18500,19000,20000,21000,22000];
-  var sICR=sPrices.map(function(p){
-    var r2=p*vol;var c2=r2*mia;var e2=(r2-c2)*2-(673*2);return Math.max(0,e2/lvAnn).toFixed(2);
-  });
+  var sSteps=[-25,-20,-15,-10,-5,0,5,10,15];
+  var sICR=sSteps.map(function(x){var o2=Object.assign({},o,{price:x});return Math.max(0,sbtStress(o2).icr).toFixed(2);});
+  var sCore=sSteps.map(function(x){var o2=Object.assign({},o,{price:x});return Math.max(0,sbtStress(o2).icrCore).toFixed(2);});
   var sc2=sICR.map(function(v){return v<1?'rgba(224,64,64,.8)':v<1.5?'rgba(232,160,32,.8)':v<2?'rgba(240,140,32,.8)':'rgba(31,200,122,.8)';});
   if(sChartInst)sChartInst.destroy();
-  sChartInst=new Chart(document.getElementById('stressChart'),{type:'bar',data:{labels:sPrices.map(function(p){return(p/1000).toFixed(1)+'k'}),datasets:[{label:'ICR',data:sICR,backgroundColor:sc2,borderRadius:3}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{ticks:{callback:function(v){return v+'x'},color:'#444',font:{size:10}},title:{display:true,text:'ICR (lần)',font:{size:10},color:'#444'},grid:{color:'rgba(255,255,255,.03)'},min:0},x:{ticks:{color:'#444',font:{size:10}},title:{display:true,text:'Giá đường nội địa (đ/kg)',font:{size:10},color:'#444'},grid:{color:'rgba(255,255,255,.03)'}}}}});
+  sChartInst=new Chart(document.getElementById('stressChart'),{type:'bar',data:{labels:sSteps.map(pctF),datasets:[{label:'ICR',data:sICR,backgroundColor:sc2,borderRadius:3},{label:'ICR cốt lõi',data:sCore,backgroundColor:'rgba(155,127,232,.55)',borderRadius:3}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:true,labels:{color:'#52566e',font:{size:9},boxWidth:8}}},scales:{y:{ticks:{callback:function(v){return v+'x'},color:'#444',font:{size:10}},title:{display:true,text:'ICR (lần)',font:{size:10},color:'#444'},grid:{color:'rgba(255,255,255,.03)'},min:0},x:{ticks:{color:'#444',font:{size:10}},title:{display:true,text:'Giá bán đường bình quân so với NĐ 25-26',font:{size:10},color:'#444'},grid:{color:'rgba(255,255,255,.03)'}}}}});
 }
 updS();
 
 /* Scenario table */
 var scens=[
-  {n:'★ Thực tế HY1 NĐ 25-26',price:17500,mia:84,vol:540,rate:7.5,col:'var(--coral)',note:'Số liệu BCTC thực'},
-  {n:'Cơ sở (HY2 dự kiến)',price:18500,mia:83,vol:560,rate:7.5,col:'var(--blue)',note:'Vụ thu hoạch tốt'},
-  {n:'CBPG gia hạn đầy đủ',price:19500,mia:82,vol:580,rate:7.0,col:'var(--green)',note:'Bảo hộ duy trì'},
-  {n:'CBPG không gia hạn (T6/26)',price:16000,mia:85,vol:500,rate:8.0,col:'var(--red)',note:'Đường Thái Lan tràn vào'},
-  {n:'ICE giảm + CBPG hết',price:15000,mia:86,vol:480,rate:8.5,col:'var(--red)',note:'Kịch bản xấu nhất'},
+  {n:'★ Thực tế NĐ 25-26 (kiểm toán)',o:{},col:'var(--coral)',note:'B02, TM28–TM30'},
+  {n:'Biên gộp Q1 NĐ 26-27 kéo dài cả năm',o:{ucost:5.14},col:'var(--amber)',note:'GV đơn vị +5.14% → biên gộp HN 6.24% như Q1 (B02a, tự lập)'},
+  {n:'Giá đường −10%, sản lượng −5%',o:{price:-10,vol:-5},col:'var(--red)',note:'Giá vốn đơn vị giữ nguyên'},
+  {n:'Lãi suất +2 điểm %',o:{rate:2},col:'var(--amber)',note:'Dư nợ BQ 17,382 tỷ'},
+  {n:'USD/VND +5%',o:{fx:5},col:'var(--amber)',note:'Đánh giá lại ≈ 360 tỷ'},
+  {n:'Kết hợp: giá −5%, SL −5%, LS +1 đ%, USD +3%',o:{price:-5,vol:-5,rate:1,fx:3},col:'var(--red)',note:'Các cú sốc vừa phải xảy ra cùng lúc'},
 ];
 var stbl=document.getElementById('scenTable');
-stbl.innerHTML='<tr><th>Kịch bản</th><th>Giá đường</th><th>Mía (%DT)</th><th>Sản lượng 6T</th><th>DT ann.</th><th>Biên LN gộp</th><th>ICR</th><th>ND/EBITDA</th><th>Đánh giá</th></tr>';
+stbl.innerHTML='<tr><th>Kịch bản</th><th>Giá đường</th><th>Sản lượng</th><th>GV đơn vị</th><th>Lãi suất</th><th>USD/VND</th><th>DT</th><th>Biên gộp</th><th>LNTT</th><th>ICR</th><th>ICR cốt lõi</th><th>ND/EBITDA</th><th>DSCR</th><th>Ghi chú</th></tr>';
 scens.forEach(function(s){
-  var rev=s.price*s.vol*1000;
-  var gm=(1-s.mia/100)*100;
-  var gpAnn=(rev-rev*s.mia/100)*2;
-  var ebitAnn=gpAnn-(673*2);
-  var lvAnn=18481e9*s.rate/100;
-  var ebitdaAnn=ebitAnn+516e9;
-  var icr=(ebitAnn/lvAnn).toFixed(2);
-  var nd=(15430e9/ebitdaAnn).toFixed(1);
-  var cl=icr>=2?'var(--green)':icr>=1.2?'var(--amber)':'var(--red)';
-  var sig=icr>=2?'✅ An toàn':icr>=1.2?'⚠️ Cảnh báo':'🚨 Nguy hiểm';
+  var o=s.o,r=sbtStress(o);
+  var f=function(v){return v?pctF(v):'0';};
   stbl.innerHTML+='<tr>'
     +'<td style="color:'+s.col+';font-weight:600">'+s.n+'</td>'
-    +'<td>'+(s.price/1000).toFixed(1)+'k đ</td>'
-    +'<td>'+s.mia+'%</td>'
-    +'<td>'+s.vol+'k tấn</td>'
-    +'<td>'+(rev*2/1e12).toFixed(0)+'tỷ</td>'
-    +'<td style="color:'+(gm>11?'var(--green)':gm>8?'var(--amber)':'var(--red)')+'">'+gm.toFixed(1)+'%</td>'
-    +'<td style="color:'+cl+';font-weight:700">'+icr+'x</td>'
-    +'<td style="color:'+(parseFloat(nd)<=4?'var(--green)':parseFloat(nd)<=6?'var(--amber)':'var(--red)')+'">'+nd+'x</td>'
-    +'<td style="color:'+cl+'">'+sig+'</td></tr>';
+    +'<td>'+f(o.price)+'</td><td>'+f(o.vol)+'</td><td>'+f(o.ucost)+'</td>'
+    +'<td>'+(o.rate?'+'+o.rate+' đ%':'0')+'</td><td>'+f(o.fx)+'</td>'
+    +'<td>'+fmtT(r.dt)+'</td>'
+    +'<td style="color:'+(r.gm>=10?'var(--green)':r.gm>=8?'var(--amber)':'var(--red)')+'">'+r.gm.toFixed(2)+'%</td>'
+    +'<td style="color:'+(r.lntt>0?'var(--text)':'var(--red)')+'">'+fmtT(r.lntt)+'</td>'
+    +'<td style="color:'+icrCol(r.icr)+';font-weight:700">'+r.icr.toFixed(2)+'x</td>'
+    +'<td style="color:'+icrCol(r.icrCore)+';font-weight:700">'+r.icrCore.toFixed(2)+'x</td>'
+    +'<td style="color:'+(r.ebitda>0&&r.nde<=4?'var(--green)':r.ebitda>0&&r.nde<=6?'var(--amber)':'var(--red)')+'">'+(r.ebitda>0?r.nde.toFixed(2)+'x':'EBITDA âm')+'</td>'
+    +'<td style="color:'+(r.dscr>=1.2?'var(--green)':'var(--red)')+'">'+r.dscr.toFixed(2)+'x</td>'
+    +'<td style="font-size:10px;color:var(--muted)">'+s.note+'</td></tr>';
 });
 
 /* ── TAB 5: VARS CHARTS ── */
