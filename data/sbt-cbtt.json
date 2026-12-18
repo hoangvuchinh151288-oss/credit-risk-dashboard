@@ -6,11 +6,25 @@
   "https://ttcagris.com.vn/quan-he-nha-dau-tu/cong-bo-thong-tin?year=2025&cate=2",
   "https://ttcagris.com.vn/quan-he-nha-dau-tu/cong-bo-thong-tin?year=2025&cate=3"
  ],
- "checked_at": "2026-12-18T00:12+07:00",
- "updated_at": "2026-12-12T16:37+07:00",
- "new_in_last_run": 0,
- "count": 282,
+ "checked_at": "2026-12-18T15:07+07:00",
+ "updated_at": "2026-12-18T15:07+07:00",
+ "new_in_last_run": 2,
+ "count": 284,
  "items": [
+  {
+   "date": "18/12/2026",
+   "time": "10:48 SA",
+   "title": "CBTT về đợt mua lại trái phiếu SBT12401 trước hạn",
+   "link": "https://ttcagris.com.vn/media/20261218%20-%20SBT%20-%20CBTT%20v%E1%BB%81%20%C4%91%E1%BB%A3t%20mua%20l%E1%BA%A1i%20tr%C3%A1i%20phi%E1%BA%BFu%20SBT12401%20tr%C6%B0%E1%BB%9Bc%20h%E1%BA%A1n.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "18/12/2026",
+   "time": "09:58 SA",
+   "title": "CBTT Nghị quyết HDQT thông qua phương án mua lại trái phiếu SBT12401 trước hạn",
+   "link": "https://ttcagris.com.vn/media/20261218%20-%20SBT%20-%20CBTT%20NQHDQT%20mua%20lai%20truoc%20han%20trai%20phieu%20SBT12401.pdf",
+   "cat_src": "Bất thường"
+  },
   {
    "date": "01/12/2026",
    "time": "03:22 CH",
