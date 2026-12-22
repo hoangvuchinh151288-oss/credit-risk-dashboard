@@ -1,21 +1,87 @@
 {
- "source": "geccom.vn — Quan hệ nhà đầu tư (CBTT Bất thường, Đối tượng khác, Thông báo; BCTC; ĐHĐCĐ; BCTN)",
+ "source": "geccom.vn — Quan hệ nhà đầu tư (CBTT, BCTC, ĐHĐCĐ)",
  "source_urls": [
-  "https://geccom.vn/quan-he-nha-dau-tu",
-  "https://geccom.vn/cong-bo-thong-tin/bat-thuong"
+  "https://geccom.vn/cong-bo-thong-tin/bat-thuong",
+  "https://geccom.vn/cong-bo-thong-tin/doi-tuong-khac",
+  "https://geccom.vn/cong-bo-thong-tin/thong-bao",
+  "https://geccom.vn/tai-lieu-bao-cao/bao-cao-tai-chinh-quy",
+  "https://geccom.vn/dai-hoi-dong-co-dong/dhdcd-thuong-nien",
+  "https://geccom.vn/quan-he-nha-dau-tu"
  ],
- "checked_at": "2026-12-22T09:40+07:00",
- "updated_at": "2026-12-22T09:40+07:00",
- "new_in_last_run": 0,
- "seeded_manually": true,
- "count": 37,
+ "checked_at": "2026-12-22T10:06+07:00",
+ "updated_at": "2026-12-22T10:06+07:00",
+ "new_in_last_run": 143,
+ "count": 180,
  "items": [
+  {
+   "date": "21/12/2026",
+   "time": "",
+   "title": "CBTT về lãi suất thực tế áp dụng cho Trái phiếu GEG_BOND_2018_1 - Kỳ 17",
+   "link": "https://web-cdn.geccom.vn/geccom/101059c4ccaffc82a485a3a3292317cc9.pdf",
+   "cat_src": "Thông báo"
+  },
+  {
+   "date": "21/12/2026",
+   "time": "",
+   "title": "CBTT về lãi suất thực tế áp dụng cho Trái phiếu GEG12402 - Kỳ 5",
+   "link": "https://web-cdn.geccom.vn/geccom/238b1028fa9f70928b110e13e37fb255a5.pdf",
+   "cat_src": "Thông báo"
+  },
+  {
+   "date": "21/12/2026",
+   "time": "",
+   "title": "CBTT về lãi suất thực tế áp dung cho Trái phiếu GEG12401 - Kỳ 10",
+   "link": "https://web-cdn.geccom.vn/geccom/d83594eb8825a70a6e670273a9c1cc9d.pdf",
+   "cat_src": "Thông báo"
+  },
   {
    "date": "18/12/2026",
    "time": "",
    "title": "Báo cáo số 418 ngày 17/12/2026",
    "link": "https://web-cdn.geccom.vn/geccom/8c6a88d5952cb9a128a18ff4fcf298c9.pdf",
    "cat_src": "Bất thường"
+  },
+  {
+   "date": "07/12/2026",
+   "time": "",
+   "title": "VSDC Thông báo về ngày đăng kí cuối cùng thực hiện quyền chi trả lãi kỳ 10 của trái phiếu GEG12401",
+   "link": "https://web-cdn.geccom.vn/geccom/4b52f91055955cb4a48ea103c613fd512f.pdf",
+   "cat_src": "Thông báo"
+  },
+  {
+   "date": "30/11/2026",
+   "time": "",
+   "title": "Thông báo về ngày đăng kí cuối cùng thực hiện quyền chi trả lãi kỳ 05 của trái phiếu GEG12402",
+   "link": "https://web-cdn.geccom.vn/geccom/be5e9a183151cb6c19effbb9a74305e9.pdf",
+   "cat_src": "Thông báo"
+  },
+  {
+   "date": "25/11/2026",
+   "time": "",
+   "title": "Thông báo về ngày đăng kí cuối cùng thực hiện quyền chi trả lãi kỳ 10 của trái phiếu GEG12401",
+   "link": "https://web-cdn.geccom.vn/geccom/254bc8fa855e7ae2114109b761b92ced1.pdf",
+   "cat_src": "Thông báo"
+  },
+  {
+   "date": "23/11/2026",
+   "time": "",
+   "title": "CBTT về lãi suất thực tế áp dung cho Trái phiếu GEG12403 - Kỳ 09",
+   "link": "https://web-cdn.geccom.vn/geccom/5d5d067168f5117bd8e96ca52dc9a73b.pdf",
+   "cat_src": "Thông báo"
+  },
+  {
+   "date": "09/11/2026",
+   "time": "",
+   "title": "VSDC thông báo về ngày đăng kí cuối cùng thực hiện quyền nhận cổ tức bang tiền cho Cổ đông sở hữu Cổ phần ưu đãi cổ tức",
+   "link": "https://web-cdn.geccom.vn/geccom/cd28391d1bbcba105cc58023764bc714.pdf",
+   "cat_src": "Thông báo"
+  },
+  {
+   "date": "05/11/2026",
+   "time": "",
+   "title": "VSDC thông báo về ngày đăng kí cuối cùng thực hiện quyền chi trả lãi kỳ 09 của trái phiếu GEG12403",
+   "link": "https://web-cdn.geccom.vn/geccom/b0ba996b64d4baa1156a420a02acd167.pdf",
+   "cat_src": "Thông báo"
   },
   {
    "date": "04/11/2026",
@@ -30,6 +96,13 @@
    "title": "QĐ 148 của v/v thực hiện mua lại cổ phần ưu đãi năm 2026",
    "link": "https://web-cdn.geccom.vn/geccom/2e1697fb314f66192ef98ed51ac721d0.pdf",
    "cat_src": "Bất thường"
+  },
+  {
+   "date": "03/11/2026",
+   "time": "",
+   "title": "Thông báo về ngày đăng kí cuối cùng thực hiện quyền nhận cổ tức bằng tiền cho Cổ đông sở hữu Cổ phần ưu đãi cổ tức",
+   "link": "https://web-cdn.geccom.vn/geccom/f893ab291496ea2642ca2c81019a026107.pdf",
+   "cat_src": "Thông báo"
   },
   {
    "date": "30/10/2026",
@@ -53,6 +126,13 @@
    "cat_src": "Báo cáo tài chính quý"
   },
   {
+   "date": "28/10/2026",
+   "time": "",
+   "title": "Thông báo về ngày đăng kí cuối cùng thực hiện quyền chi trả lãi kỳ 09 của trái phiếu GEG12403",
+   "link": "https://web-cdn.geccom.vn/geccom/609d14e919c47fb3cb89234d26defc80.pdf",
+   "cat_src": "Thông báo"
+  },
+  {
    "date": "23/10/2026",
    "time": "",
    "title": "CV 10375 v/v mua lại cổ phiếu ưu đãi cổ tức chuyển đổi của GEG",
@@ -67,11 +147,116 @@
    "cat_src": "Bất thường"
   },
   {
+   "date": "01/10/2026",
+   "time": "",
+   "title": "Báo cáo kết quả giao dịch cổ phiếu của Cổ đông lớn - CTCP Thành Thành Công Biên Hòa",
+   "link": "https://web-cdn.geccom.vn/geccom/ad7f367121ddca10e2c667b2c686a6ea.pdf",
+   "cat_src": "Đối tượng khác"
+  },
+  {
+   "date": "25/09/2026",
+   "time": "",
+   "title": "HNX Thông báo về việc khôi phục giao dịch đối với trái phiếu GEG12403",
+   "link": "https://web-cdn.geccom.vn/geccom/5965968830af41fc9777f48131f5ffc0.pdf",
+   "cat_src": "Thông báo"
+  },
+  {
+   "date": "21/09/2026",
+   "time": "",
+   "title": "HNX thông báo điều chỉnh giảm số lượng trái phiếu đăng ký giao dịch đối với trái phiếu GEG12403",
+   "link": "https://web-cdn.geccom.vn/geccom/ac21779b598fc5bb10859172eb91e6f04.pdf",
+   "cat_src": "Thông báo"
+  },
+  {
+   "date": "18/09/2026",
+   "time": "",
+   "title": "CBTT về lãi suất thực tế áp dụng cho Trái phiếu GEG12401 - Kỳ 09",
+   "link": "https://web-cdn.geccom.vn/geccom/5e617afc01c231d5f5be2fe0be7dd9110.pdf",
+   "cat_src": "Thông báo"
+  },
+  {
+   "date": "15/09/2026",
+   "time": "",
+   "title": "Báo cáo kết quả giao dịch cổ phiếu của Cổ đông lớn - CTCP Thành Thành Công Biên Hòa",
+   "link": "https://web-cdn.geccom.vn/geccom/ea75fb1cac10c377652ed96a03410bae8f.pdf",
+   "cat_src": "Đối tượng khác"
+  },
+  {
+   "date": "14/09/2026",
+   "time": "",
+   "title": "Báo cáo kết quả giao dịch cổ phiếu của Cổ đông lớn - CTCP Thành Thành Công Biên Hòa",
+   "link": "https://web-cdn.geccom.vn/geccom/1e9e2faac91b2a69427f78373a5d49b5.pdf",
+   "cat_src": "Đối tượng khác"
+  },
+  {
+   "date": "14/09/2026",
+   "time": "",
+   "title": "Báo cáo kết quả giao dịch cổ phiếu của Tổ chức liên quan đến Người nội bộ - CTCP Đầu tư Thành Thành Công",
+   "link": "https://web-cdn.geccom.vn/geccom/2ed238ca2d125b8cd77e2397b8af84bc.pdf",
+   "cat_src": "Đối tượng khác"
+  },
+  {
    "date": "10/09/2026",
    "time": "",
    "title": "Trích yếu NQ số 17A v/v Phê duyệt chủ trương triển khai đầu tư DA ĐMT Tân Phước 1",
    "link": "https://web-cdn.geccom.vn/geccom/f76576bc5d8eb3c5e7941289bba42e77.pdf",
    "cat_src": "Bất thường"
+  },
+  {
+   "date": "03/09/2026",
+   "time": "",
+   "title": "Thông báo giao dịch cổ phiếu của Người có liên quan của Người nội bộ - CTCP Đầu tư Thành Thành Công",
+   "link": "https://web-cdn.geccom.vn/geccom/cd607e4d5614ec85a07508d3bab3d2f0.pdf",
+   "cat_src": "Đối tượng khác"
+  },
+  {
+   "date": "28/08/2026",
+   "time": "",
+   "title": "CBTT về kết quả mua lại Trái phiếu GEG12403 theo thỏa thuận đã kí kết",
+   "link": "https://web-cdn.geccom.vn/geccom/59a211d133ea1654f9ee31dcfd9fa742.pdf",
+   "cat_src": "Thông báo"
+  },
+  {
+   "date": "26/08/2026",
+   "time": "",
+   "title": "CBTT về tình hình tài chính bán niên 2026",
+   "link": "https://web-cdn.geccom.vn/geccom/6a3687ccc8a37b68f039e2910ba625dae.pdf",
+   "cat_src": "Thông báo"
+  },
+  {
+   "date": "26/08/2026",
+   "time": "",
+   "title": "CBTT về tình hình thực hiện các cam kết với người sở hữu trái phiếu bán niên 2026",
+   "link": "https://web-cdn.geccom.vn/geccom/10678cbb8d7bd4810de7c05de16a24c9dc.pdf",
+   "cat_src": "Thông báo"
+  },
+  {
+   "date": "26/08/2026",
+   "time": "",
+   "title": "CBTT về tình hình thanh toán gốc lãi bán niên 2026",
+   "link": "https://web-cdn.geccom.vn/geccom/2851555f2411b5ae021060e1c9505245.pdf",
+   "cat_src": "Thông báo"
+  },
+  {
+   "date": "24/08/2026",
+   "time": "",
+   "title": "Thông báo về ngày đăng kí cuối cùng thực hiện quyền chi trả lãi kỳ 09 của trái phiếu GEG12401",
+   "link": "https://web-cdn.geccom.vn/geccom/f34e034b6ebd68bc41772e9b25575499.pdf",
+   "cat_src": "Thông báo"
+  },
+  {
+   "date": "19/08/2026",
+   "time": "",
+   "title": "CBTT về lãi suất thực tế áp dụng cho Trái phiếu GEG12403 - Kỳ 08",
+   "link": "https://web-cdn.geccom.vn/geccom/3d14c533b68821ee654dd36496348800.pdf",
+   "cat_src": "Thông báo"
+  },
+  {
+   "date": "30/07/2026",
+   "time": "",
+   "title": "VSDC thông báo về ngày đăng kí cuối cùng thực hiện quyền trả lãi kỳ 08 và thực hiện quyền mua lại trái phiếu định kỳ_mã GEG12403",
+   "link": "https://web-cdn.geccom.vn/geccom/02db1048c56c9296c5a346925d99f90f1.pdf",
+   "cat_src": "Thông báo"
   },
   {
    "date": "29/07/2026",
@@ -86,6 +271,27 @@
    "title": "BCTC riêng lẻ Q2 2026",
    "link": "https://web-cdn.geccom.vn/geccom/6e10db7c356727be249510e77a8475acc.pdf",
    "cat_src": "Báo cáo tài chính quý"
+  },
+  {
+   "date": "23/07/2026",
+   "time": "",
+   "title": "CBTT về đợt mua lại trái phiếu trước hạn định kỳ theo cam kết với Trái chủ_mã GEG12403",
+   "link": "https://web-cdn.geccom.vn/geccom/8eda9a2a928fc5983c767e4989674502.pdf",
+   "cat_src": "Thông báo"
+  },
+  {
+   "date": "23/07/2026",
+   "time": "",
+   "title": "Thông báo về ngày đăng kí cuối cùng thực hiện quyền trả lãi kỳ 08 và thực hiện quyền mua lại trái phiếu định kỳ_mã GEG12403",
+   "link": "https://web-cdn.geccom.vn/geccom/dfc988e9ad1247522fb676ab109a46a77.pdf",
+   "cat_src": "Thông báo"
+  },
+  {
+   "date": "22/07/2026",
+   "time": "",
+   "title": "HNX thông báo khôi phục giao dịch mã GEG12401 do phục vụ việc mua lại theo cam kết với Trái chủ",
+   "link": "https://web-cdn.geccom.vn/geccom/e668fe72e971d96e3efefb86b3789327.pdf",
+   "cat_src": "Thông báo"
   },
   {
    "date": "15/07/2026",
@@ -109,6 +315,13 @@
    "cat_src": "Bất thường"
   },
   {
+   "date": "30/06/2026",
+   "time": "",
+   "title": "CBTT về kết quả mua lại Trái phiếu GEG_BOND_2018_1 theo thỏa thuận đã kí kết",
+   "link": "https://web-cdn.geccom.vn/geccom/7fa1041a0fcb79cfb61d1002382839e81a.pdf",
+   "cat_src": "Thông báo"
+  },
+  {
    "date": "29/06/2026",
    "time": "",
    "title": "Ký kết hợp đồng kiểm toán 2026",
@@ -116,11 +329,39 @@
    "cat_src": "Bất thường"
   },
   {
+   "date": "29/06/2026",
+   "time": "",
+   "title": "Thông báo Nhận Sổ chứng nhận Sở hữu cổ phần cho Cổ đông chưa lưu ký",
+   "link": "https://web-cdn.geccom.vn/geccom/6b1d1031ad4795a8ee5c9ce4bbd2fdf66.pdf",
+   "cat_src": "Thông báo"
+  },
+  {
+   "date": "29/06/2026",
+   "time": "",
+   "title": "CBTT về kết quả mua lại Trái phiếu GEG12401 theo thỏa thuận đã kí kết",
+   "link": "https://web-cdn.geccom.vn/geccom/c52c33f8a32eb3adb5fd888a24a98f67.pdf",
+   "cat_src": "Thông báo"
+  },
+  {
+   "date": "24/06/2026",
+   "time": "",
+   "title": "CBTT về lãi suất thực tế áp dụng cho Trái phiếu GEG12402 - Kỳ 04",
+   "link": "https://web-cdn.geccom.vn/geccom/d1092cc1cefbcba2ad298480c039ca27a.pdf",
+   "cat_src": "Thông báo"
+  },
+  {
    "date": "23/06/2026",
    "time": "",
    "title": "CV 5624 Chấp thuận báo cáo kết quả phát hành cổ phiếu để trả cổ tức của GEG",
    "link": "https://web-cdn.geccom.vn/geccom/410f10a03d2be29c25b75600459f919ca.pdf",
    "cat_src": "Bất thường"
+  },
+  {
+   "date": "23/06/2026",
+   "time": "",
+   "title": "CBTT về lãi suất thực tế áp dụng cho Trái phiếu GEG12401 - Kỳ 08",
+   "link": "https://web-cdn.geccom.vn/geccom/1d6ba38c6387a6dfd3a521831379dac3.pdf",
+   "cat_src": "Thông báo"
   },
   {
    "date": "19/06/2026",
@@ -151,6 +392,20 @@
    "cat_src": "Bất thường"
   },
   {
+   "date": "12/06/2026",
+   "time": "",
+   "title": "CBTT về kết quả mua lại trái phiếu theo thỏa thuận đã ký - Mã trái phiếu GEG12402",
+   "link": "https://web-cdn.geccom.vn/geccom/469fd109b9b10eff1092bb1310b10591bed1d.pdf",
+   "cat_src": "Thông báo"
+  },
+  {
+   "date": "05/06/2026",
+   "time": "",
+   "title": "HNX thông báo tạm ngưng giao dịch mã GEG12401 do phục vụ việc mua lại theo cam kết với Trái Chủ",
+   "link": "https://web-cdn.geccom.vn/geccom/5321ffae44302163c3bb5210efa743443.pdf",
+   "cat_src": "Thông báo"
+  },
+  {
    "date": "28/05/2026",
    "time": "",
    "title": "Công văn số 4459 của UBCKNN",
@@ -165,11 +420,32 @@
    "cat_src": "Bất thường"
   },
   {
+   "date": "25/05/2026",
+   "time": "",
+   "title": "VSDC thông báo ngày DKCC để trả lãi Kỳ 08 và mua lại trái phiếu theo cam kết_mã GEG12401",
+   "link": "https://web-cdn.geccom.vn/geccom/8119c59db21ba21653813ec8f721d2b8.pdf",
+   "cat_src": "Thông báo"
+  },
+  {
    "date": "22/05/2026",
    "time": "",
    "title": "Quyết định số 300/QĐ-XPHC của cơ quan thuế",
    "link": "https://web-cdn.geccom.vn/geccom/95db6a8f2db77710ac36378b9a3c210ee3.pdf",
    "cat_src": "Bất thường"
+  },
+  {
+   "date": "20/05/2026",
+   "time": "",
+   "title": "CBTT về đợt mua lại trái phiếu trước hạn định kỳ theo cam kết với Trái chủ_mã GEG12401",
+   "link": "https://web-cdn.geccom.vn/geccom/10ee47a957d687b35fa5a39c5deb797de.pdf",
+   "cat_src": "Thông báo"
+  },
+  {
+   "date": "20/05/2026",
+   "time": "",
+   "title": "Thông báo về ngày đăng kí cuối cùng thực hiện quyền trả lãi kỳ 08 và thực hiện quyền mua lại trái phiếu định kỳ_mã GEG12401",
+   "link": "https://web-cdn.geccom.vn/geccom/df7d49d11c32baad08a3df5cd9587989.pdf",
+   "cat_src": "Thông báo"
   },
   {
    "date": "14/05/2026",
@@ -179,11 +455,46 @@
    "cat_src": "Bất thường"
   },
   {
+   "date": "13/05/2026",
+   "time": "",
+   "title": "Thông báo về ngày đăng kí cuối cùng thực hiện quyền chi trả lãi kỳ 04 của trái phiếu GEG12402",
+   "link": "https://web-cdn.geccom.vn/geccom/51682c23892b5f5100fbe28f435deb491.pdf",
+   "cat_src": "Thông báo"
+  },
+  {
+   "date": "12/05/2026",
+   "time": "",
+   "title": "CBTT về ngày đăng ký cuối cùng để thực hiện quyền bán lại trái phiếu doanh nghiệp theo Nghị quyết số 17/2024/NQ-HĐQT ngày 12/06/2024",
+   "link": "https://web-cdn.geccom.vn/geccom/add2c59c710619e9ddcc4db2e5218cdcc.pdf",
+   "cat_src": "Thông báo"
+  },
+  {
+   "date": "12/05/2026",
+   "time": "",
+   "title": "CBTT về đợt mua lại trái phiếu theo Nghị quyết số 17/2024/NQ-HĐQT ngày 12/06/2024",
+   "link": "https://web-cdn.geccom.vn/geccom/24987ba10b031ffa26e61d47e94cefd57.pdf",
+   "cat_src": "Thông báo"
+  },
+  {
    "date": "06/05/2026",
    "time": "",
    "title": "Quyết định số 72 và 73 của Chủ tịch HĐQT ngày 6/5/2026",
    "link": "https://web-cdn.geccom.vn/geccom/ec10fbb495c4fe9ebb7d9101d109c7d4486.pdf",
    "cat_src": "Bất thường"
+  },
+  {
+   "date": "29/04/2026",
+   "time": "",
+   "title": "BCTC riêng lẻ Q1 2026",
+   "link": "https://web-cdn.geccom.vn/geccom/ffccc2ffdce1caff9b52fb53cde64e49.pdf",
+   "cat_src": "Báo cáo tài chính quý"
+  },
+  {
+   "date": "29/04/2026",
+   "time": "",
+   "title": "BCTC hợp nhất Q1 2026",
+   "link": "https://web-cdn.geccom.vn/geccom/da10649655dfcd372810cd85bedcae78c.pdf",
+   "cat_src": "Báo cáo tài chính quý"
   },
   {
    "date": "24/04/2026",
@@ -207,6 +518,76 @@
    "cat_src": "ĐHĐCĐ thường niên"
   },
   {
+   "date": "24/04/2026",
+   "time": "",
+   "title": "Nghị quyết số 10/2026/NQ-ĐHĐCĐ",
+   "link": "https://web-cdn.geccom.vn/geccom/d4e5496aa7104231c8bbf68262bd5be8c.pdf",
+   "cat_src": "ĐHĐCĐ thường niên"
+  },
+  {
+   "date": "24/04/2026",
+   "time": "",
+   "title": "Nghị quyết số 09/2026/NQ-ĐHĐCĐ",
+   "link": "https://web-cdn.geccom.vn/geccom/4ca5f16164ad8accfc2287bdad29bbf6.pdf",
+   "cat_src": "ĐHĐCĐ thường niên"
+  },
+  {
+   "date": "24/04/2026",
+   "time": "",
+   "title": "Nghị quyết số 08/2026/NQ-ĐHĐCĐ",
+   "link": "https://web-cdn.geccom.vn/geccom/a40510b10ed2854140ced549cb6a42b3b7.pdf",
+   "cat_src": "ĐHĐCĐ thường niên"
+  },
+  {
+   "date": "24/04/2026",
+   "time": "",
+   "title": "Nghị quyết số 07/2026/NQ-ĐHĐCĐ",
+   "link": "https://web-cdn.geccom.vn/geccom/b9ef9d305110e32d6bc9d1e38e97d119d.pdf",
+   "cat_src": "ĐHĐCĐ thường niên"
+  },
+  {
+   "date": "24/04/2026",
+   "time": "",
+   "title": "Nghị quyết số 06/2026/NQ-ĐHĐCĐ",
+   "link": "https://web-cdn.geccom.vn/geccom/a8ca105d1b2263da66dcbe3ff666d4026.pdf",
+   "cat_src": "ĐHĐCĐ thường niên"
+  },
+  {
+   "date": "24/04/2026",
+   "time": "",
+   "title": "Nghị quyết số 05/2026/NQ-ĐHĐCĐ",
+   "link": "https://web-cdn.geccom.vn/geccom/89ff2c26812c3ed3f89e60ec2f429f5e.pdf",
+   "cat_src": "ĐHĐCĐ thường niên"
+  },
+  {
+   "date": "24/04/2026",
+   "time": "",
+   "title": "Nghị quyết số 04/2026/NQ-ĐHĐCĐ",
+   "link": "https://web-cdn.geccom.vn/geccom/f22a7b132255ec036751081a7888c2fe9.pdf",
+   "cat_src": "ĐHĐCĐ thường niên"
+  },
+  {
+   "date": "24/04/2026",
+   "time": "",
+   "title": "Nghị quyết số 03/2026/NQ-ĐHĐCĐ",
+   "link": "https://web-cdn.geccom.vn/geccom/da8596101d25c5910c993b3f15340ffdd5.pdf",
+   "cat_src": "ĐHĐCĐ thường niên"
+  },
+  {
+   "date": "24/04/2026",
+   "time": "",
+   "title": "Nghị quyết số 02/2026/NQ-ĐHĐCĐ",
+   "link": "https://web-cdn.geccom.vn/geccom/d14fc522b15e84f7594e58b33bf9fcb3.pdf",
+   "cat_src": "ĐHĐCĐ thường niên"
+  },
+  {
+   "date": "24/04/2026",
+   "time": "",
+   "title": "Nghị quyết số 01/2026/NQ-ĐHĐCĐ",
+   "link": "https://web-cdn.geccom.vn/geccom/48960fb81110aad3539c5e7e5be13edc9.pdf",
+   "cat_src": "ĐHĐCĐ thường niên"
+  },
+  {
    "date": "23/04/2026",
    "time": "",
    "title": "NQ số 10 v/v tái bổ nhiệm Kế toán trưởng kiêm trưởng phòng kế toán",
@@ -221,11 +602,60 @@
    "cat_src": "Bất thường"
   },
   {
+   "date": "22/04/2026",
+   "time": "",
+   "title": "VSDC thông báo về ngày đăng kí cuối cùng thực hiện quyền chi trả lãi kỳ 07 của trái phiếu GEG12403",
+   "link": "https://web-cdn.geccom.vn/geccom/f1148704bda5b493da764ed88bb1f651.pdf",
+   "cat_src": "Thông báo"
+  },
+  {
+   "date": "20/04/2026",
+   "time": "",
+   "title": "Tài liệu họp ĐHĐCĐ thường niên năm tài chính 2025 - cập nhật",
+   "link": "https://web-cdn.geccom.vn/geccom/07325e6c2102d98dd5897c3e72ebc4b72.pdf",
+   "cat_src": "ĐHĐCĐ thường niên"
+  },
+  {
    "date": "19/04/2026",
    "time": "",
    "title": "Báo cáo thường niên 2025",
    "link": "https://web-cdn.geccom.vn/geccom/9eb9de64b5baa9651c310fc53342e2814.pdf",
    "cat_src": "Báo cáo thường niên"
+  },
+  {
+   "date": "16/04/2026",
+   "time": "",
+   "title": "Thông báo về ngày đăng kí cuối cùng thực hiện quyền chi trả lãi kỳ 07 của trái phiếu GEG12403",
+   "link": "https://web-cdn.geccom.vn/geccom/dc5103d3a5e810b10441310732daaa51073ea.pdf",
+   "cat_src": "Thông báo"
+  },
+  {
+   "date": "03/04/2026",
+   "time": "",
+   "title": "Bộ thư mời họp ĐHĐCĐ năm tài chính 2025",
+   "link": "https://web-cdn.geccom.vn/geccom/cbdc67ed68bbaa4248def1033aa710144.pdf",
+   "cat_src": "ĐHĐCĐ thường niên"
+  },
+  {
+   "date": "03/04/2026",
+   "time": "",
+   "title": "Tài liệu họp ĐHĐCĐ thường niên năm tài chính 2025",
+   "link": "https://web-cdn.geccom.vn/geccom/7a087bec4f2146ab8619546888276e7e.pdf",
+   "cat_src": "ĐHĐCĐ thường niên"
+  },
+  {
+   "date": "01/04/2026",
+   "time": "",
+   "title": "Báo cáo thay đổi sở hữu của cổ đông lớn - CTCP Hàng Tiêu Dùng Biên Hòa",
+   "link": "https://web-cdn.geccom.vn/geccom/8fa9b3766691091db5533af22ad51003be.pdf",
+   "cat_src": "Đối tượng khác"
+  },
+  {
+   "date": "01/04/2026",
+   "time": "",
+   "title": "Báo cáo thay đổi sở hữu của cổ đông lớn - CTCP Thành Thành Công Biên Hòa",
+   "link": "https://web-cdn.geccom.vn/geccom/46c155fcec5dac8962c178666b19c4d3.pdf",
+   "cat_src": "Đối tượng khác"
   },
   {
    "date": "30/03/2026",
@@ -242,6 +672,34 @@
    "cat_src": "Báo cáo tài chính năm kiểm toán"
   },
   {
+   "date": "30/03/2026",
+   "time": "",
+   "title": "CBTT về tình hình tài chính năm 2025",
+   "link": "https://web-cdn.geccom.vn/geccom/b82b95f1a8d056183fac101ee0a1ee0a.pdf",
+   "cat_src": "Thông báo"
+  },
+  {
+   "date": "30/03/2026",
+   "time": "",
+   "title": "CBTT về tình hình sử dụng số tiền thu được từ việc chào bán trái phiếu năm 2025",
+   "link": "https://web-cdn.geccom.vn/geccom/fe6ea7da5d10abb8074e6329e95db7ff6.pdf",
+   "cat_src": "Thông báo"
+  },
+  {
+   "date": "30/03/2026",
+   "time": "",
+   "title": "CBTT về tình hình thực hiện các cam kết với người sở hữu trái phiếu năm 2025",
+   "link": "https://web-cdn.geccom.vn/geccom/a7948fe6583ce6a7248b5864362c583e.pdf",
+   "cat_src": "Thông báo"
+  },
+  {
+   "date": "30/03/2026",
+   "time": "",
+   "title": "CBTT về tình hình thanh toán gốc lãi năm 2025",
+   "link": "https://web-cdn.geccom.vn/geccom/2b5693a10e24dd7d10c9261082fff9cd742.pdf",
+   "cat_src": "Thông báo"
+  },
+  {
    "date": "18/03/2026",
    "time": "",
    "title": "NQ HĐQT số 08 ngày 18/3/2026",
@@ -256,6 +714,13 @@
    "cat_src": "Thuyết trình nhà đầu tư"
   },
   {
+   "date": "02/03/2026",
+   "time": "",
+   "title": "VSDC Thông báo về ngày ĐKCC chi trả lãi kỳ 07 của trái phiếu GEG12401",
+   "link": "https://web-cdn.geccom.vn/geccom/4ca54102108285f5a4f4bfbcf51010ce8479.pdf",
+   "cat_src": "Thông báo"
+  },
+  {
    "date": "27/02/2026",
    "time": "",
    "title": "Trích yếu Nghị quyết số 03A/2026/NQ-HĐQT v/v triệu tập cuộc họp ĐHĐCĐ Thường niên năm tài chính 2025",
@@ -263,11 +728,550 @@
    "cat_src": "Bất thường"
   },
   {
+   "date": "24/02/2026",
+   "time": "",
+   "title": "Thông báo về ngày đăng kí cuối cùng thực hiện quyền chi trả lãi kỳ 07 của trái phiếu GEG12401",
+   "link": "https://web-cdn.geccom.vn/geccom/718afeaca831f3ada56d8c7a99d475f0.pdf",
+   "cat_src": "Thông báo"
+  },
+  {
+   "date": "30/01/2026",
+   "time": "",
+   "title": "VSDC Thông báo về ngày ĐKCC chi trả lãi kỳ 06 của trái phiếu GEG12403",
+   "link": "https://web-cdn.geccom.vn/geccom/1b6214fecfececedb3e13dc8bf53ebe1.pdf",
+   "cat_src": "Thông báo"
+  },
+  {
+   "date": "28/01/2026",
+   "time": "",
+   "title": "Báo cáo tài chính hợp nhất Q4 2025",
+   "link": "https://web-cdn.geccom.vn/geccom/66a2071091610f88e7911038d759bf102b77.pdf",
+   "cat_src": "Báo cáo tài chính quý"
+  },
+  {
+   "date": "28/01/2026",
+   "time": "",
+   "title": "Báo cáo tài chính riêng lẻ Q4 2025",
+   "link": "https://web-cdn.geccom.vn/geccom/531c3385318105c7d82a8b1e104b5cbac9.pdf",
+   "cat_src": "Báo cáo tài chính quý"
+  },
+  {
+   "date": "26/01/2026",
+   "time": "",
+   "title": "Thông báo về ngày đăng kí cuối cùng chi trả lãi kỳ 06 của trái phiếu GEG12403",
+   "link": "https://web-cdn.geccom.vn/geccom/9598010d61058e1db21073a3bba4e10c5f1d.pdf",
+   "cat_src": "Thông báo"
+  },
+  {
    "date": "08/01/2026",
    "time": "",
    "title": "CBTT về thay đổi giấy chứng nhận đăng ký kinh doanh",
    "link": "https://web-cdn.geccom.vn/geccom/f8832eeb308b71b1267743b1cb53b710d.pdf",
    "cat_src": "Bất thường"
+  },
+  {
+   "date": "31/12/2025",
+   "time": "",
+   "title": "Thuyết trình Tóm tắt",
+   "link": "https://web-cdn.geccom.vn/geccom/79101066c48410f01010f6cb7023ba219b63d.pdf",
+   "cat_src": "Trang IR"
+  },
+  {
+   "date": "16/12/2025",
+   "time": "",
+   "title": "Báo cáo kết quả mua lại cổ phiếu ưu đãi",
+   "link": "https://web-cdn.geccom.vn/geccom/c12510c3c087dbbee10bf4fc4193d5e7d7.pdf",
+   "cat_src": "Thông báo"
+  },
+  {
+   "date": "24/11/2025",
+   "time": "",
+   "title": "Thông báo về ngày đăng kí cuối cùng chi trả lãi kỳ 03 của trái phiếu GEG12402",
+   "link": "https://web-cdn.geccom.vn/geccom/eb0401ac6982e94690cebb82f344ef32.pdf",
+   "cat_src": "Thông báo"
+  },
+  {
+   "date": "24/11/2025",
+   "time": "",
+   "title": "Thông báo về ngày đăng kí cuối cùng chi trả lãi kỳ 06 của trái phiếu GEG12401",
+   "link": "https://web-cdn.geccom.vn/geccom/41a96df56f3ce8dee68535b36ae7046a.pdf",
+   "cat_src": "Thông báo"
+  },
+  {
+   "date": "14/11/2025",
+   "time": "",
+   "title": "Thông báo về ngày DKCC để thực hiện quyền nhận cổ tức bằng tiền cho cổ đông sở hữu Cổ phiếu ưu đãi cổ tức chuyển đổi",
+   "link": "https://web-cdn.geccom.vn/geccom/139ce1ca7229410a264279805d988ae9c.pdf",
+   "cat_src": "Thông báo"
+  },
+  {
+   "date": "13/11/2025",
+   "time": "",
+   "title": "Nghị quyết số 26/2025/NQ-ĐHĐCĐ v/v chi trả cổ tức 2025 bằng tiền mặt cho Cổ đông sở hữu Cổ phần ưu đãi cổ tức chuyển đổi",
+   "link": "https://web-cdn.geccom.vn/geccom/387e9b78348ed810e7e41c709b73b1d3e.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "03/11/2025",
+   "time": "",
+   "title": "VSDC Thông báo về ngày ĐKCC chi trả lãi kỳ 05 của trái phiếu GEG12403",
+   "link": "https://web-cdn.geccom.vn/geccom/aa75a587e996a22d93346c9884f7b652.pdf",
+   "cat_src": "Thông báo"
+  },
+  {
+   "date": "30/10/2025",
+   "time": "",
+   "title": "Báo cáo tài chính hợp nhất Q3 2025",
+   "link": "https://web-cdn.geccom.vn/geccom/d5e1a2e5b7d52f94d10c154a776d3ef82.pdf",
+   "cat_src": "Báo cáo tài chính quý"
+  },
+  {
+   "date": "30/10/2025",
+   "time": "",
+   "title": "Báo cáo tài chính riêng lẻ Q3 2025",
+   "link": "https://web-cdn.geccom.vn/geccom/df54f10764846d4f4791c4dc63de3bc57.pdf",
+   "cat_src": "Báo cáo tài chính quý"
+  },
+  {
+   "date": "24/10/2025",
+   "time": "",
+   "title": "Thông báo về ngày đăng kí cuối cùng chi trả lãi kỳ 05 của trái phiếu GEG12403",
+   "link": "https://web-cdn.geccom.vn/geccom/3a1eb102ee62e78b8dcb4258f906e764a.pdf",
+   "cat_src": "Thông báo"
+  },
+  {
+   "date": "30/09/2025",
+   "time": "",
+   "title": "HNX thông báo khôi phục giao dịch trái phiếu GEG12403 do hoàn tất việc triển khai mua lại trái phiếu theo thỏa thuận đã ký",
+   "link": "https://web-cdn.geccom.vn/geccom/714cb38695c16a4f5fcecdd5c4e1a1053.pdf",
+   "cat_src": "Thông báo"
+  },
+  {
+   "date": "05/09/2025",
+   "time": "",
+   "title": "Công văn số 4863 của UBCKNN và Thông báo số 46 ngày 5/9/2025",
+   "link": "https://web-cdn.geccom.vn/geccom/ac810d48a5f1011c64d7cb10a3bb7a6d7ff.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "03/09/2025",
+   "time": "",
+   "title": "VSDC Thông báo về ngày ĐKCC chi trả lãi kỳ 05 của trái phiếu GEG12401",
+   "link": "https://web-cdn.geccom.vn/geccom/748d0803d9fc1f10a8c247f108ffdb5f1f.pdf",
+   "cat_src": "Thông báo"
+  },
+  {
+   "date": "03/09/2025",
+   "time": "",
+   "title": "HNX thông báo tạm ngừng giao dịch trái phiếu GEG12403 do GEC triển khai mua lại trái phiếu theo thỏa thuận đã ký",
+   "link": "https://web-cdn.geccom.vn/geccom/f98cecafa36879105d7affa454c3a3083.pdf",
+   "cat_src": "Thông báo"
+  },
+  {
+   "date": "29/08/2025",
+   "time": "",
+   "title": "CBTT về kết quả mua lại trái phiếu theo thỏa thuận đã ký - Mã trái phiếu GEG12403",
+   "link": "https://web-cdn.geccom.vn/geccom/cc5c7e3a610cc79eed86649a8556cec3c.pdf",
+   "cat_src": "Thông báo"
+  },
+  {
+   "date": "27/08/2025",
+   "time": "",
+   "title": "CBTT về tình hình sử dụng số tiền thu được từ việc chào bán trái phiếu",
+   "link": "https://web-cdn.geccom.vn/geccom/08310117a95f072dcb5bb780d833dbbc2.pdf",
+   "cat_src": "Thông báo"
+  },
+  {
+   "date": "27/08/2025",
+   "time": "",
+   "title": "CBTT về tình hình tài chính",
+   "link": "https://web-cdn.geccom.vn/geccom/abe894cee808af4988e1df25cf028a37.pdf",
+   "cat_src": "Thông báo"
+  },
+  {
+   "date": "27/08/2025",
+   "time": "",
+   "title": "CBTT về tình hình thực hiện các cam kết với người sở hữu trái phiếu",
+   "link": "https://web-cdn.geccom.vn/geccom/fd711d76fae193d5bdb9a6c9ed6b9284.pdf",
+   "cat_src": "Thông báo"
+  },
+  {
+   "date": "27/08/2025",
+   "time": "",
+   "title": "CBTT về tình hình thanh toán gốc lãi",
+   "link": "https://web-cdn.geccom.vn/geccom/bb76145053661b075edd940eb34a376c.pdf",
+   "cat_src": "Thông báo"
+  },
+  {
+   "date": "25/08/2025",
+   "time": "",
+   "title": "Thông báo về ngày đăng kí cuối cùng chi trả lãi kỳ 05 của trái phiếu GEG12401",
+   "link": "https://web-cdn.geccom.vn/geccom/501afbe52013d53a5f784d4dedb1065eb.pdf",
+   "cat_src": "Thông báo"
+  },
+  {
+   "date": "25/08/2025",
+   "time": "",
+   "title": "HNX thông báo khôi phục giao dịch trái phiếu GEG12401",
+   "link": "https://web-cdn.geccom.vn/geccom/a2c9ac6d3fe910ecd2e9cbaea978317ac.pdf",
+   "cat_src": "Thông báo"
+  },
+  {
+   "date": "15/08/2025",
+   "time": "",
+   "title": "Thay đổi đăng ký Doanh nghiệp và các chi nhánh",
+   "link": "https://web-cdn.geccom.vn/geccom/fe2b8e1010b2109c13378487913edd2ff25.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "01/08/2025",
+   "time": "",
+   "title": "HNX thông báo tạm ngừng giao dịch trái phiếu GEG12401 do GEC triển khai mua lại trái phiếu theo thỏa thuận đã ký",
+   "link": "https://web-cdn.geccom.vn/geccom/d999776a46102b1995fd78d157de2b9de.pdf",
+   "cat_src": "Thông báo"
+  },
+  {
+   "date": "28/07/2025",
+   "time": "",
+   "title": "Báo cáo tài chính riêng lẻ Q2 2025",
+   "link": "https://web-cdn.geccom.vn/geccom/421efa1059e2b6a10b25471d8bc7aa8f67.pdf",
+   "cat_src": "Báo cáo tài chính quý"
+  },
+  {
+   "date": "28/07/2025",
+   "time": "",
+   "title": "Báo cáo tài chính hợp nhất Q2 2025",
+   "link": "https://web-cdn.geccom.vn/geccom/a135a0d5836cf3375f86b9491448da32.pdf",
+   "cat_src": "Báo cáo tài chính quý"
+  },
+  {
+   "date": "24/07/2025",
+   "time": "",
+   "title": "NQ HĐQT số 20 ngày 24/7/2025",
+   "link": "https://web-cdn.geccom.vn/geccom/d610ef8244c349fcff6e2c6f252b75eb6.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "24/07/2025",
+   "time": "",
+   "title": "CBTT về đợt mua lại trái phiếu theo lịch hàng năm đã ký với trái chủ GEC12403",
+   "link": "https://web-cdn.geccom.vn/geccom/72910df8e96ca93697e08949d31b6d773.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "24/07/2025",
+   "time": "",
+   "title": "CBTT về ngày đăng ký cuối cùng để thực hiện quyền trả lãi (kỳ 4) và quyền mua lại trái phiếu theo lịch hàng năm đã ký với trái chủ GEG12403",
+   "link": "https://web-cdn.geccom.vn/geccom/1e1b43899aad22f10253a976f75dcaeba.pdf",
+   "cat_src": "Thông báo"
+  },
+  {
+   "date": "17/07/2025",
+   "time": "",
+   "title": "Ký kết hợp đồng kiểm toán năm tài chính 2025",
+   "link": "https://web-cdn.geccom.vn/geccom/8ba3f5668507efe539b10d6f338f302ac.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "02/07/2025",
+   "time": "",
+   "title": "CBTT về kết quả mua lại trái phiếu trước hạn_GEG_BOND_2018_1",
+   "link": "https://web-cdn.geccom.vn/geccom/f5c649687183d1004ea810c4ebd61000d810.pdf",
+   "cat_src": "Thông báo"
+  },
+  {
+   "date": "27/06/2025",
+   "time": "",
+   "title": "CBTT về kết quả mua lại một phần trái phiếu trước hạn_GEG12401",
+   "link": "https://web-cdn.geccom.vn/geccom/7158b769b98ce33536a246b100bad0e0d.pdf",
+   "cat_src": "Thông báo"
+  },
+  {
+   "date": "19/06/2025",
+   "time": "",
+   "title": "NQ & TYNQ số 14 15 19 16A 17A ngày 19.6.2025",
+   "link": "https://web-cdn.geccom.vn/geccom/6c2147d5b86992632f3c5826988ccbb2.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "07/06/2025",
+   "time": "",
+   "title": "Nghị quyết HĐQT về việc phân công nhiệm vụ thành viên HĐQT tham gia các Ủy ban trực thuộc HĐQT",
+   "link": "https://web-cdn.geccom.vn/geccom/8867e5fb48f70e3ba124d272ae78b322.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "03/06/2025",
+   "time": "",
+   "title": "VSDC thông báo về ngày DKCC và mua lại một phần trái phiếu trước hạn_GEG12401",
+   "link": "https://web-cdn.geccom.vn/geccom/f239e10dfedb9c116ea4759c1012eacc610.pdf",
+   "cat_src": "Thông báo"
+  },
+  {
+   "date": "28/05/2025",
+   "time": "",
+   "title": "CBTT về đợt mua lại một phần trái phiếu trước hạn_GEG12401",
+   "link": "https://web-cdn.geccom.vn/geccom/d0773a10123ec8f43ea8641686f83bcbc.pdf",
+   "cat_src": "Thông báo"
+  },
+  {
+   "date": "27/05/2025",
+   "time": "",
+   "title": "Thông báo ngày ĐKCC chi trả lãi Kỳ 4 của GEG12401 và mua lại một phần trái phiếu trước hạn",
+   "link": "https://web-cdn.geccom.vn/geccom/cb5712d5d78681038710d9dd7617aa6ef7.pdf",
+   "cat_src": "Thông báo"
+  },
+  {
+   "date": "06/05/2025",
+   "time": "",
+   "title": "Thay đổi nhân sự sau ĐHĐCĐ",
+   "link": "https://web-cdn.geccom.vn/geccom/5d10763e8b228a45541568ef2d7918caf.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "30/04/2025",
+   "time": "",
+   "title": "Cập nhật biên bản họp ĐHĐCĐ thường niên năm tài chính 2024",
+   "link": "https://web-cdn.geccom.vn/geccom/aa2100169de357510fde17c7624ec0405c.pdf",
+   "cat_src": "ĐHĐCĐ thường niên"
+  },
+  {
+   "date": "29/04/2025",
+   "time": "",
+   "title": "Nghị quyết số 11/2025/NQ-ĐHĐCĐ v/v bầu chủ tịch HĐQT CTCP Điện Gia Lai",
+   "link": "https://web-cdn.geccom.vn/geccom/9296335627c10607be01ecca9eed410059.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "29/04/2025",
+   "time": "",
+   "title": "Báo cáo tài chính riêng lẻ Q1 2025",
+   "link": "https://web-cdn.geccom.vn/geccom/740f5a5f548a55e3301cd734f3c1bd28.pdf",
+   "cat_src": "Báo cáo tài chính quý"
+  },
+  {
+   "date": "29/04/2025",
+   "time": "",
+   "title": "Báo cáo tài chính hợp nhất Q1 2025",
+   "link": "https://web-cdn.geccom.vn/geccom/76687aab55f1ccf36f0b215bff5a51cb.pdf",
+   "cat_src": "Báo cáo tài chính quý"
+  },
+  {
+   "date": "29/04/2025",
+   "time": "",
+   "title": "Nghị quyết số 10/2025/NQ-ĐHĐCĐ v/v Miễn nhiệm, tái bổ nhiệm, bầu bổ sung TV HĐQT",
+   "link": "https://web-cdn.geccom.vn/geccom/2ae460f525d5d15baa40eee989bf6f71.pdf",
+   "cat_src": "ĐHĐCĐ thường niên"
+  },
+  {
+   "date": "29/04/2025",
+   "time": "",
+   "title": "Nghị quyết số 09/2025/NQ-ĐHĐCĐ v/v Thông qua thù lao HĐQT và dự kiến kinh phí hoạt động",
+   "link": "https://web-cdn.geccom.vn/geccom/e28414713ca6d441d355d2543b013955.pdf",
+   "cat_src": "ĐHĐCĐ thường niên"
+  },
+  {
+   "date": "29/04/2025",
+   "time": "",
+   "title": "Nghị quyết số 08/2025/NQ-ĐHĐCĐ v/v Thông qua khung nội dung giao dịch với các bên liên quan",
+   "link": "https://web-cdn.geccom.vn/geccom/ec741034d88db1026a26d197a8722a0ebc.pdf",
+   "cat_src": "ĐHĐCĐ thường niên"
+  },
+  {
+   "date": "29/04/2025",
+   "time": "",
+   "title": "Nghị quyết số 07/2025/NQ-ĐHĐCĐ v/v Thông qua việc hủy nd NQ ĐHĐCĐ 08/2023/NQ-ĐHĐCĐ và thay thế bằng phương án mua lại cổ phần ưu đãi mới",
+   "link": "https://web-cdn.geccom.vn/geccom/c26d8b5614472ab14d1076e985beddb13.pdf",
+   "cat_src": "ĐHĐCĐ thường niên"
+  },
+  {
+   "date": "29/04/2025",
+   "time": "",
+   "title": "Nghị quyết số 06/2025/NQ-ĐHĐCĐ v/v Thông qua kế hoạch sản xuất kinh doanh và dự kiến phân phối lợi nhuận 2025",
+   "link": "https://web-cdn.geccom.vn/geccom/5f2abcf794d6def0dbeebdb83bdb8d03.pdf",
+   "cat_src": "ĐHĐCĐ thường niên"
+  },
+  {
+   "date": "29/04/2025",
+   "time": "",
+   "title": "Nghị quyết số 05/2025/NQ-ĐHĐCĐ v/v Thông qua mức cổ tức chi trả năm 2025 cho Cổ đông sở hữu cổ phần ưu đãi cổ tức",
+   "link": "https://web-cdn.geccom.vn/geccom/101108855fcfbd1ee1bcc2316d39afcbc6.pdf",
+   "cat_src": "ĐHĐCĐ thường niên"
+  },
+  {
+   "date": "29/04/2025",
+   "time": "",
+   "title": "Nghị quyết số 04/2025/NQ-ĐHĐCĐ v/v Thông qua phương án phân phối các Quý và chi cổ tức 2024",
+   "link": "https://web-cdn.geccom.vn/geccom/ea410c767ce343310925dc310609495971f.pdf",
+   "cat_src": "ĐHĐCĐ thường niên"
+  },
+  {
+   "date": "29/04/2025",
+   "time": "",
+   "title": "Nghị quyết số 03/2025/NQ-ĐHĐCĐ v/v Lựa chọn Đơn vị Kiểm toán cho năm tài chính 2025",
+   "link": "https://web-cdn.geccom.vn/geccom/a3a4e0104b9480a441554c4c7292c17fe.pdf",
+   "cat_src": "ĐHĐCĐ thường niên"
+  },
+  {
+   "date": "29/04/2025",
+   "time": "",
+   "title": "Nghị quyết số 02/2025/NQ-ĐHĐCĐ v/v Thông qua các BCTC năm 2025 đã được kiểm toán",
+   "link": "https://web-cdn.geccom.vn/geccom/4167ecf3e4fdce5c1b16a8d07b829856.pdf",
+   "cat_src": "ĐHĐCĐ thường niên"
+  },
+  {
+   "date": "29/04/2025",
+   "time": "",
+   "title": "Nghị quyết số 01/2025/NQ-ĐHĐCĐ v/v Thông qua báo cáo",
+   "link": "https://web-cdn.geccom.vn/geccom/10015e8ee15b34980d2b39b393c6bf0e6.pdf",
+   "cat_src": "ĐHĐCĐ thường niên"
+  },
+  {
+   "date": "25/04/2025",
+   "time": "",
+   "title": "CBTT v/v Phê duyệt cập nhật, bổ sung Tài liệu Đại hội đồng Cổ đông thường niên Năm Tài chính 2024",
+   "link": "https://web-cdn.geccom.vn/geccom/d321b8cf931aa688105e510010a1058741c8.pdf",
+   "cat_src": "ĐHĐCĐ thường niên"
+  },
+  {
+   "date": "24/04/2025",
+   "time": "",
+   "title": "Cập nhật Tài liệu họp ĐHĐCĐ thường niên năm tài chính 2024",
+   "link": "https://web-cdn.geccom.vn/geccom/612347993e372321008a3751011007f3022.pdf",
+   "cat_src": "ĐHĐCĐ thường niên"
+  },
+  {
+   "date": "24/04/2025",
+   "time": "",
+   "title": "CBTT về việc Phê duyệt cập nhật, bổ sung Tài liệu Đại hội đồng Cổ đông thường niên Năm Tài chính 2024",
+   "link": "https://web-cdn.geccom.vn/geccom/e931f9f9c20cd47a9a1086aafe8c35837.pdf",
+   "cat_src": "ĐHĐCĐ thường niên"
+  },
+  {
+   "date": "22/04/2025",
+   "time": "",
+   "title": "VSDC Thông báo về ngày ĐKCC chi trả lãi Kỳ 03 của trái phiếu GEG12403",
+   "link": "https://web-cdn.geccom.vn/geccom/5efb5a21c494553c680933993710b81e6.pdf",
+   "cat_src": "Thông báo"
+  },
+  {
+   "date": "17/04/2025",
+   "time": "",
+   "title": "Thông báo về ngày ĐKCC chi trả lãi Kỳ 03 của trái phiếu GEG12403",
+   "link": "https://web-cdn.geccom.vn/geccom/d653af9dc3d106162fb869f424326ddc6.pdf",
+   "cat_src": "Thông báo"
+  },
+  {
+   "date": "08/04/2025",
+   "time": "",
+   "title": "Tài liệu họp ĐHĐCĐ thường niên năm tài chính 2024",
+   "link": "https://web-cdn.geccom.vn/geccom/37a86cc1d5929c238785cd196a276fd2.pdf",
+   "cat_src": "ĐHĐCĐ thường niên"
+  },
+  {
+   "date": "08/04/2025",
+   "time": "",
+   "title": "Bộ thư mời họp ĐHĐCĐ năm tài chính 2024",
+   "link": "https://web-cdn.geccom.vn/geccom/1dccaa675fb63bda758f7237c97a366c.pdf",
+   "cat_src": "ĐHĐCĐ thường niên"
+  },
+  {
+   "date": "01/04/2025",
+   "time": "",
+   "title": "Trích yếu Nghị quyết HĐQT số 8A/2025/NQ-HĐQT ngày 31/3/2025",
+   "link": "https://web-cdn.geccom.vn/geccom/11090c10e87103af110ba10d7447959d87d48.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "31/03/2025",
+   "time": "",
+   "title": "CV số 102: CBTT về tình hình thực hiện các cam kết với Người sở hữu trái phiếu",
+   "link": "https://web-cdn.geccom.vn/geccom/ff75d968793b15710edb32bc59048662d.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "31/03/2025",
+   "time": "",
+   "title": "CV số 100: CBTT về tình hình sử dụng số tiền thu được từ việc chào bán trái phiếu",
+   "link": "https://web-cdn.geccom.vn/geccom/739e5a9f5ac104e6af78947a1ece31be9.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "31/03/2025",
+   "time": "",
+   "title": "CV số 103: CBTT về tình hình tài chính",
+   "link": "https://web-cdn.geccom.vn/geccom/de4db85bdeac4af5b1afba3a4511082d2.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "31/03/2025",
+   "time": "",
+   "title": "CV số 101: CBTT định kỳ về tình hình thanh toán gốc, lãi trái phiếu",
+   "link": "https://web-cdn.geccom.vn/geccom/29be4e52d2710d56107e510897f1ef05c8.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "18/03/2025",
+   "time": "",
+   "title": "Thông báo về ngày đăng ký cuối cùng ĐHĐCĐ thường niên năm 2025",
+   "link": "https://web-cdn.geccom.vn/geccom/8645ff6add67b104d47daf62b148b1c52.pdf",
+   "cat_src": "ĐHĐCĐ thường niên"
+  },
+  {
+   "date": "12/03/2025",
+   "time": "",
+   "title": "Nghị quyết số 04/2025/NQ-HĐQT v/v triệu tập cuộc họp ĐHĐCĐ Thường niên năm tài chính 2024",
+   "link": "https://web-cdn.geccom.vn/geccom/4646c51c2392a69804999fac55cac210e.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "12/03/2025",
+   "time": "",
+   "title": "Thông báo số 13 về ngày đăng ký cuối cùng để thực hiện quyền tham dự họp ĐHĐCĐ thường niên năm 2025",
+   "link": "https://web-cdn.geccom.vn/geccom/ed0b81f1710ddb97c55b5c3fa8f458cdf.pdf",
+   "cat_src": "Thông báo"
+  },
+  {
+   "date": "26/02/2025",
+   "time": "",
+   "title": "Nghị quyết số 03/2025/NQ-HĐQT v/v Tái bổ nhiệm Trưởng phòng KTNB - Ông Lê Thái Bình",
+   "link": "https://web-cdn.geccom.vn/geccom/410b8dab568e5b9b1bab454854bcd5824.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "20/02/2025",
+   "time": "",
+   "title": "Thông báo ngày ĐKCC chi trả lãi Kỳ 3 của GEG12401",
+   "link": "https://web-cdn.geccom.vn/geccom/df92812ef94913724a68630310a595c87.pdf",
+   "cat_src": "Thông báo"
+  },
+  {
+   "date": "19/02/2025",
+   "time": "",
+   "title": "Giấy chứng nhận đăng ký hoạt động Chi nhánh TTC Thừa Thiên Huế thay đổi lần thứ 4",
+   "link": "https://web-cdn.geccom.vn/geccom/4910f84db054910f1b10fda116fdffb2f87.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "10/02/2025",
+   "time": "",
+   "title": "Nghị quyết số 01/2025/NQ-HĐQT v/v Cập nhật, bổ sung thông tin Giấy chứng nhận đăng ký doanh nghiệp Chi nhánh TTC Thừa Thiên Huế",
+   "link": "https://web-cdn.geccom.vn/geccom/6d11972f3c8776925a6e95371a535567.pdf",
+   "cat_src": "Bất thường"
+  },
+  {
+   "date": "22/01/2025",
+   "time": "",
+   "title": "Thông báo ngày ĐKCC chi trả lãi Kỳ 02 của trái phiếu GEG12403",
+   "link": "https://web-cdn.geccom.vn/geccom/a5b410edf9f01e503becf0daabe0bdaaf.pdf",
+   "cat_src": "Thông báo"
+  },
+  {
+   "date": "17/01/2025",
+   "time": "",
+   "title": "Báo cáo định kỳ tình hình thanh toán gốc lãi trái phiếu doanh nghiệp kỳ 31/12/2024",
+   "link": "https://web-cdn.geccom.vn/geccom/61e7bd82c49acb62190e834d0cddaf74.pdf",
+   "cat_src": "Thông báo"
   }
  ]
 }
