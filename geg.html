@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dashboard theo dõi Điện Gia Lai (GEG) · Kiểm soát rủi ro tín dụng</title>
+<meta name="claude:search" content="Dashboard rủi ro tín dụng cho CTCP Điện Gia Lai (GEG), giao diện tối với các tab tổng quan tài chính, nợ vay theo ngân hàng và dự án, phải thu EVN, cổ đông và NCI, stress test có thanh trượt và danh sách công bố thông tin. Dùng để theo dõi khả năng trả nợ của doanh nghiệp điện tái tạo.">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#09090f;--bg2:#0f1018;--bg3:#151722;--bg4:#1c1f2e;
+  --border:rgba(255,255,255,0.06);--border2:rgba(255,255,255,0.12);
+  --text:#d8daf0;--muted:#52566e;--faint:#1e2133;
+  --blue:#4a90e2;--green:#1fc87a;--amber:#e8a020;
+  --red:#e04040;--purple:#9b7fe8;--teal:#18c8e8;--coral:#f06840;
+}
+body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;padding:14px 18px;font-size:13px}
+
+/* ALERT BAR */
+.alert-bar{background:rgba(224,64,64,.08);border:1px solid rgba(224,64,64,.3);border-radius:10px;padding:10px 16px;margin-bottom:14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.alert-bar strong{color:var(--red);font-size:12px}
+.alert-pill{font-size:10px;padding:2px 8px;border-radius:12px;font-weight:600;white-space:nowrap}
+.ap-red{background:rgba(224,64,64,.15);color:#f07070}
+.ap-amber{background:rgba(232,160,32,.12);color:#f5c842}
+.ap-green{background:rgba(31,200,122,.1);color:#5dd9a8}
+
+/* BANNER */
+.banner{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;background:var(--bg2);border:1px solid var(--border);border-radius:11px;padding:12px 18px;margin-bottom:12px}
+.logo{font-size:22px;font-weight:800;color:var(--amber);letter-spacing:-1px}
+.bmeta{font-size:10px;color:var(--muted)}
+.bdata{text-align:right}
+.bdata-val{font-size:13px;font-weight:600}
+
+/* TABS */
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--border);margin-bottom:12px}
+.tab{padding:7px 14px;font-size:11px;font-weight:500;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;transition:all .15s;user-select:none}
+.tab.active{color:var(--text);border-bottom-color:var(--blue)}
+.tab:hover:not(.active){color:var(--text)}
+.panel{display:none}.panel.active{display:block}
+
+/* LAYOUT */
+.kpir{display:grid;gap:8px;margin-bottom:11px}
+.k4{grid-template-columns:repeat(4,1fr)}.k5{grid-template-columns:repeat(5,1fr)}.k3{grid-template-columns:repeat(3,1fr)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:11px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:11px;margin-bottom:11px}
+.g32{display:grid;grid-template-columns:3fr 2fr;gap:11px;margin-bottom:11px}
+.g23{display:grid;grid-template-columns:2fr 3fr;gap:11px;margin-bottom:11px}
+.mb11{margin-bottom:11px}
+
+/* KPI */
+.kpi{background:var(--bg2);border:1px solid var(--border);border-radius:9px;padding:11px 13px}
+.kpi.red{border-left:3px solid var(--red)}.kpi.amber{border-left:3px solid var(--amber)}.kpi.green{border-left:3px solid var(--green)}.kpi.warn{border-left:3px solid var(--coral)}
+.kl{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;margin-bottom:3px}
+.kv{font-size:20px;font-weight:700;line-height:1.1;margin-bottom:2px}
+.ks{font-size:10px}
+.cr{color:var(--red)}.ca{color:var(--amber)}.cg{color:var(--green)}.cm{color:var(--muted)}.cb{color:var(--blue)}.ct{color:var(--teal)}.co{color:var(--coral)}
+
+/* CARD */
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:11px;padding:14px 16px}
+.ctitle{font-size:12px;font-weight:600;margin-bottom:10px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.tag{font-size:10px;padding:2px 7px;border-radius:4px;font-weight:500;white-space:nowrap}
+.t-red{background:rgba(224,64,64,.12);color:#f07070}
+.t-amber{background:rgba(232,160,32,.12);color:#f5c842}
+.t-green{background:rgba(31,200,122,.1);color:#5dd9a8}
+.t-blue{background:rgba(74,144,226,.12);color:#80b4f0}
+.t-muted{background:rgba(255,255,255,.05);color:var(--muted)}
+.t-coral{background:rgba(240,104,64,.12);color:#f08060}
+
+/* CHART */
+.cw{position:relative}
+.cw180{height:180px}.cw200{height:200px}.cw220{height:220px}.cw240{height:240px}
+
+/* DATA ROW */
+.drow{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--border);font-size:12px}
+.drow:last-child{border-bottom:none}
+.dk{color:var(--muted)}.dv{font-weight:600}
+
+/* WATERFALL */
+.wfr{display:flex;align-items:center;gap:6px;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.03);font-size:11px}
+.wfl{flex:1}.wfb{flex:2;display:flex;align-items:center;gap:3px}
+.wfbar{height:13px;border-radius:2px;min-width:2px}
+.wfv{min-width:80px;text-align:right;font-weight:600;font-size:11px}
+
+/* IMP BAR */
+.impr{display:flex;align-items:center;gap:8px;margin-bottom:9px}
+.impn{font-size:11px;flex:1}
+.impbg{flex:2;height:5px;background:rgba(255,255,255,.06);border-radius:3px}
+.impfill{height:100%;border-radius:3px}
+.impp{font-size:11px;font-weight:600;min-width:32px;text-align:right}
+
+/* RISK ROW */
+.riskr{display:flex;align-items:flex-start;gap:8px;padding:7px 0;border-bottom:1px solid var(--border)}
+.riskr:last-child{border-bottom:none}
+.risico{width:22px;text-align:center;font-size:14px;flex-shrink:0;margin-top:1px}
+.risin{flex:1}
+.risn{font-size:12px;font-weight:500;margin-bottom:1px}
+.risd{font-size:10px;color:var(--muted);line-height:1.5}
+.risb{font-size:10px;font-weight:700;padding:2px 7px;border-radius:3px;flex-shrink:0;white-space:nowrap}
+.rb-h{background:rgba(224,64,64,.12);color:var(--red)}
+.rb-m{background:rgba(232,160,32,.1);color:var(--amber)}
+.rb-l{background:rgba(31,200,122,.08);color:var(--green)}
+
+/* SLIDER */
+.slr{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.sll{font-size:11px;min-width:175px;color:var(--text)}
+.slv{font-size:11px;font-weight:600;min-width:55px;text-align:right;color:var(--amber)}
+input[type=range]{flex:1;accent-color:var(--blue);height:3px;cursor:pointer}
+
+/* TABLE */
+.htb{width:100%;border-collapse:collapse;font-size:11px}
+.htb th{padding:5px 9px;background:var(--bg3);color:var(--muted);font-weight:500;text-align:center;border-bottom:1px solid var(--border)}
+.htb th:first-child{text-align:left}
+.htb td{padding:5px 9px;border-bottom:1px solid rgba(255,255,255,.02);text-align:center}
+.htb td:first-child{text-align:left;color:var(--muted)}
+.htb tr:hover td{background:rgba(255,255,255,.015)}
+
+/* SIGNAL */
+#stressSignal{margin-top:9px;padding:7px 11px;border-radius:6px;font-size:11px;font-weight:600;text-align:center}
+
+@media(max-width:800px){.k4,.k5,.k3,.g2,.g3,.g32,.g23{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<!-- DASHBOARD HEADER -->
+<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;flex-wrap:wrap;gap:8px">
+  <div>
+    <div style="font-size:9px;font-weight:600;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase;margin-bottom:3px">Công cụ kiểm soát rủi ro tín dụng</div>
+    <h1 style="font-size:22px;font-weight:800;color:var(--text);letter-spacing:-.5px;line-height:1">Dashboard theo dõi <span style="color:var(--teal)">ĐIỆN GIA LAI</span></h1>
+    <div style="font-size:11px;color:var(--muted);margin-top:3px">GEG · CTCP Điện Gia Lai · Điện gió – điện mặt trời – thủy điện · Sản lượng × giá bán EVN → EBITDA → khả năng trả nợ dự án</div>
+  </div>
+  <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+    <span style="font-size:10px;padding:3px 10px;border-radius:12px;background:rgba(31,200,122,.1);color:var(--green);font-weight:600;border:1px solid rgba(31,200,122,.2)">🔒 Nội bộ · Kiểm soát rủi ro</span>
+    <span style="font-size:10px;padding:3px 10px;border-radius:12px;background:var(--bg3);color:var(--muted);border:1px solid var(--border)">BCTC HN Q3/2026 (30/09/2026, tự lập) + KT 2025 (EY)</span>
+    <span style="font-size:10px;padding:3px 10px;border-radius:12px;background:var(--bg3);color:var(--muted);border:1px solid var(--border)">Cập nhật: 22/12/2026</span>
+  </div>
+</div>
+
+<!-- ALERT -->
+<div class="alert-bar">
+  <strong>📘 BCTC HỢP NHẤT Q3/2026 (30/09/2026, tự lập, ký 27/10/2026) — công bố 30/10/2026</strong>
+  <span class="alert-pill ap-amber">DT 9T 2,069 tỷ (−14.1%) · DT bán điện 9T 2,012 tỷ (−14.9%) · LNTT 9T 419 tỷ (−52.8%)</span>
+  <span class="alert-pill ap-amber">ICR LTM 1.77x (FY2025: 2.47x) · Nợ ròng/EBITDA LTM 4.07x · DSCR 12T tới 1.45x</span>
+  <span class="alert-pill ap-red">🔴 Tổng vay 8,597 tỷ — 88.4% tại VCB CN Gia Lai · 98% GTCL TSCĐ HH đã thế chấp (12,399/12,627 tỷ, TM12)</span>
+  <span class="alert-pill ap-amber">Đến hạn 12T: 806 tỷ, gồm TP GEGH2427002 200 tỷ đáo hạn 28/06/2027 (TM23a)</span>
+  <span class="alert-pill ap-amber">XDCB 1,338 tỷ (×2.0 so với 01/01) — VPL GĐ2 1,153 tỷ (TM15) · capex 9T 1,258 tỷ</span>
+  <span class="alert-pill ap-green">Phải thu EVN 633 tỷ (31/12/2025: 813 tỷ) · DSO ≈ 80 ngày</span>
+  <span class="alert-pill ap-amber">Sau kỳ: 14/12/2026 chi 161.8 tỷ mua lại 14.77 triệu CP ưu đãi của DEG (BC 418/2026/CV-GEC)</span>
+</div>
+
+<!-- BANNER -->
+<div class="banner">
+  <div>
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:4px">
+      <div class="logo" style="color:var(--teal)">GEC · GEG</div>
+      <div style="font-size:10px;padding:2px 8px;border-radius:4px;background:rgba(24,200,232,.12);color:var(--teal);font-weight:600">HOSE · Mã: GEG</div>
+    </div>
+    <div class="bmeta">CTCP Điện Gia Lai · MST 5900181213 · 26 công ty con, 1 liên kết (TM1 Q3/2026) · Kiểm toán 2025: EY Việt Nam, chấp nhận toàn phần (BCKT 11540951/E-69231762-HN, 20/03/2026)</div>
+    <div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap">
+      <span class="tag t-red">Tổng vay: 8,597 tỷ (30/09/2026)</span>
+      <span class="tag t-amber">Lãi vay 9T/2026: 544.6 tỷ (~2.0 tỷ/ngày)</span>
+      <span class="tag t-muted">Vay/VCSH: 1.25x · Tổng TS: 15,850 tỷ</span>
+      <span class="tag t-muted">VCSH: 6,851 tỷ (NCI 1,581 · CP ưu đãi DEG 565 trước khi mua lại)</span>
+    </div>
+  </div>
+  <div></div>
+  <div class="bdata">
+    <div style="font-size:10px;color:var(--muted)">Kỳ báo cáo: 9 tháng 2026 (01/01 – 30/09/2026, tự lập)</div>
+    <div class="bdata-val" style="color:var(--teal);margin:2px 0">DT thuần 9T: 2,069 tỷ</div>
+    <div style="font-size:11px;color:var(--amber)">▼ −14.1% vs 2,408 tỷ 9T/2025 (cùng kỳ có DT truy thu giá chính thức)</div>
+    <div style="font-size:11px;color:var(--amber);margin-top:2px">LNST 9T: 372 tỷ (−56.2%) · Q3 riêng: 100.4 tỷ (+25.4%)</div>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="tabs">
+  <div class="tab active" onclick="sw('overview')">📊 Tổng quan tài chính</div>
+  <div class="tab" onclick="sw('debt')">💳 Phân tích nợ vay</div>
+  <div class="tab" onclick="sw('cashflow')">💰 Phải thu EVN & dòng tiền</div>
+  <div class="tab" onclick="sw('nci')">🏢 Cổ đông, NCI & cấu trúc</div>
+  <div class="tab" onclick="sw('stress')">⚡ Stress test</div>
+  <div class="tab" onclick="sw('vars')">📌 Chỉ tiêu theo dõi</div>
+  <div class="tab" onclick="sw('cbtt')" id="tab-cbtt">📢 Công bố thông tin <span id="cbtt-badge" style="display:inline-block;background:rgba(24,200,232,.8);color:#09090f;border-radius:10px;padding:1px 6px;font-size:9px;margin-left:3px;font-weight:700">…</span></div>
+</div>
+
+<!-- ═══════════ TAB 1 · TỔNG QUAN ═══════════ -->
+<div class="panel active" id="panel-overview">
+  <div class="kpir k5">
+    <div class="kpi amber"><div class="kl">ICR LTM (EBIT/lãi vay)</div><div class="kv ca">1.77x</div><div class="ks cm">FY2025 2.47x · 9T/2026 1.77x · Q3/2026 1.58x</div></div>
+    <div class="kpi amber"><div class="kl">Nợ ròng / EBITDA LTM</div><div class="kv ca">4.07x</div><div class="ks cm">8,089 / 1,988 tỷ · 31/12/2025: 3.24x</div></div>
+    <div class="kpi amber"><div class="kl">DSCR 12 tháng tới</div><div class="kv ca">1.45x</div><div class="ks cm">CFADS LTM 1,899 / (gốc đến hạn 645 + lãi 663)</div></div>
+    <div class="kpi green"><div class="kl">Vay / VCSH</div><div class="kv cg">1.25x</div><div class="ks cm">8,597 / 6,851 tỷ · 31/12/2025: 1.28x</div></div>
+    <div class="kpi amber"><div class="kl">Biên LN gộp</div><div class="kv ca">51.5%</div><div class="ks cm">9T/2026 · 9T/2025: 59.0% · FY2025: 57.2%</div></div>
+  </div>
+
+  <div class="g32">
+    <div class="card">
+      <div class="ctitle">Doanh thu, EBITDA, LNTT theo kỳ <span class="tag t-muted">tỷ đồng · BCKQKD HN mã 10, 50; D&A = LCTT mã 02</span></div>
+      <div class="cw cw220"><canvas id="ovc1"></canvas></div>
+      <div style="font-size:10px;color:var(--muted);margin-top:6px;line-height:1.5">FY2024, FY2025: BCTC KT 2025 (EY). 9T/2025, 9T/2026: BCTC HN Q3/2026 tự lập. LTM 30/09/2026 = FY2025 + 9T/2026 − 9T/2025. EBITDA = LNTT + chi phí lãi vay + khấu hao.</div>
+    </div>
+    <div class="card">
+      <div class="ctitle">Chất lượng lợi nhuận <span class="tag t-amber">Khoản không lặp lại</span></div>
+      <div class="drow"><span class="dk">LNST FY2025 / FY2024</span><span class="dv">946.8 / 92.1 tỷ</span></div>
+      <div class="drow"><span class="dk">Nguyên nhân (CV 96/2026/CV-GEC)</span><span class="dv" style="text-align:right;max-width:58%">TPĐ1 và trụ A7 VPL có giá chính thức 2025; ghi nhận DT bổ sung giai đoạn 2023-2024</span></div>
+      <div class="drow"><span class="dk">Lãi chuyển nhượng CP Trường Phú</span><span class="dv">112.1 tỷ (TM27 Q3, cột 9T/2025)</span></div>
+      <div class="drow"><span class="dk">DT HĐTC 9T/2026 vs 9T/2025</span><span class="dv">16.3 vs 134.6 tỷ</span></div>
+      <div class="drow"><span class="dk">DT bán điện 9T/2026 vs 9T/2025</span><span class="dv">2,012 vs 2,364 tỷ (TM25)</span></div>
+      <div class="drow"><span class="dk">Giá vốn bán điện 9T/2026 vs 9T/2025</span><span class="dv">951.0 vs 950.9 tỷ (TM26)</span></div>
+      <div style="font-size:10px;color:var(--muted);margin-top:8px;line-height:1.5">Giá vốn bán điện gần như không đổi khi DT giảm 352 tỷ: cấu trúc chi phí chủ yếu là khấu hao (615 tỷ/9T, LCTT mã 02). Số tiền DT truy thu 2023-2024 ghi nhận trong năm 2025 chưa được tách trong các trang thuyết minh đã đọc — <b style="color:var(--amber)">chưa đủ dữ liệu để chuẩn hóa EBITDA FY2025</b>. LTM 30/09/2026 không chứa khoản truy thu nếu khoản này nằm trong 9T/2025.</div>
+    </div>
+  </div>
+
+  <div class="g2">
+    <div class="card">
+      <div class="ctitle">Bảng cân đối tóm tắt <span class="tag t-muted">tỷ đồng · B01 HN</span></div>
+      <table class="htb">
+        <tr><th>Khoản mục (mã số, TM)</th><th>31/12/2024</th><th>31/12/2025</th><th>30/09/2026</th></tr>
+        <tr><td>Tiền & tương đương (110, TM5)</td><td>163.7</td><td>86.4*</td><td>96.1</td></tr>
+        <tr><td>ĐT nắm giữ đến ngày đáo hạn NH (123, TM6)</td><td>239.4</td><td>335.2*</td><td>448.8</td></tr>
+        <tr><td>Phải thu KH NH (131, TM7)</td><td>414.9</td><td>823.7</td><td>695.3</td></tr>
+        <tr><td>Trả trước người bán (132, TM8)</td><td>20.5</td><td>239.1</td><td>50.1</td></tr>
+        <tr><td>Phải thu NH khác (135/136, TM9a)</td><td>146.3</td><td>217.6</td><td>241.1</td></tr>
+        <tr><td>Hàng tồn kho (140, TM10)</td><td>118.8</td><td>46.1</td><td>69.5</td></tr>
+        <tr><td>TSCĐ hữu hình – GTCL (221, TM12)</td><td>13,208.5</td><td>12,431.9</td><td>12,627.4</td></tr>
+        <tr><td>XDCB dở dang (242/252, TM15)</td><td>268.4</td><td>666.2</td><td>1,338.2</td></tr>
+        <tr><td><b>Tổng tài sản</b></td><td>15,173.6</td><td>15,110.9</td><td><b>15,850.4</b></td></tr>
+        <tr><td>Vay & thuê TC NH (320/321, TM23a)</td><td>596.9</td><td>615.9</td><td>806.4</td></tr>
+        <tr><td>Vay & thuê TC DH (338/339, TM23b)</td><td>8,596.1</td><td>7,727.0</td><td>7,790.7</td></tr>
+        <tr><td>Phải trả người bán NH (311, TM19)</td><td>32.3</td><td>14.8</td><td>123.4</td></tr>
+        <tr><td>VCSH (400, TM24)</td><td>5,764.5</td><td>6,497.7</td><td>6,851.3</td></tr>
+        <tr><td>&nbsp;&nbsp;trong đó NCI (429)</td><td>1,339.4</td><td>1,533.1</td><td>1,581.1</td></tr>
+      </table>
+      <div style="font-size:10px;color:var(--muted);margin-top:6px">* Số KT 2025 theo TT200. BCTC Q3/2026 trình bày lại 01/01/2026 theo TT 99/2025 + TT 43/2026: tiền 74.9 tỷ (11.4 tỷ tiền gửi bảo lãnh chuyển sang mã 165), ĐT ĐHĐH 377.5 tỷ (gộp 22.4 tỷ cho vay + 36.9 tỷ khoản BLQ đã dự phòng 100%) — TM2, TM6, TM11.</div>
+    </div>
+    <div class="card">
+      <div class="ctitle">Chỉ tiêu tín dụng theo kỳ <span class="tag t-muted">tính từ số BCTC</span></div>
+      <table class="htb">
+        <tr><th>Chỉ tiêu</th><th>FY2025 (KT)</th><th>9T/2026</th><th>LTM 30/09/26</th></tr>
+        <tr><td>Doanh thu thuần (tỷ)</td><td>2,998.9</td><td>2,069.4</td><td>2,659.8</td></tr>
+        <tr><td>EBITDA (tỷ)</td><td>2,443.4</td><td>1,579.2</td><td>1,987.8</td></tr>
+        <tr><td>EBITDA cốt lõi* (tỷ)</td><td>2,295.8</td><td>1,559.5</td><td>1,961.0</td></tr>
+        <tr><td>Chi phí lãi vay (tỷ)</td><td>665.0</td><td>544.6</td><td>662.5</td></tr>
+        <tr><td>ICR = EBIT / lãi vay</td><td>2.47x</td><td>1.77x</td><td>1.77x</td></tr>
+        <tr><td>ICR cốt lõi*</td><td>2.25x</td><td>1.73x</td><td>1.73x</td></tr>
+        <tr><td>EBITDA / lãi vay</td><td>3.67x</td><td>2.90x</td><td>3.00x</td></tr>
+        <tr><td>Nợ ròng / EBITDA</td><td>3.24x</td><td>—</td><td>4.07x</td></tr>
+        <tr><td>LCTT HĐKD (tỷ, mã 20)</td><td>932.7</td><td>1,156.6</td><td>1,232.5</td></tr>
+        <tr><td>Thanh toán hiện hành (100/310)</td><td>2.01x</td><td>—</td><td>1.41x</td></tr>
+        <tr><td>Thuế TNDN hiệu dụng</td><td>3.3%</td><td>11.3%</td><td>—</td></tr>
+      </table>
+      <div style="font-size:10px;color:var(--muted);margin-top:6px;line-height:1.5">* Cốt lõi = loại DT hoạt động tài chính (lãi tiền gửi, lãi chuyển nhượng đầu tư), lãi liên doanh liên kết và LN khác. Nợ ròng = vay & thuê TC − tiền − tiền gửi có kỳ hạn NH (thuần dự phòng). Thuế hiệu dụng tăng do 3 NM gió Tân Phú Đông 2, VPL, Ia Bang 1 hết miễn thuế, chuyển sang giảm 50% từ 2026 (TM4.20 Q3/2026).</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ TAB 2 · NỢ VAY ═══════════ -->
+<div class="panel" id="panel-debt">
+  <div class="kpir k4">
+    <div class="kpi red"><div class="kl">Tổng vay & thuê TC</div><div class="kv cr">8,597 tỷ</div><div class="ks cm">NH 806.4 · DH 7,790.7 (TM23)</div></div>
+    <div class="kpi red"><div class="kl">Tập trung VCB CN Gia Lai</div><div class="kv cr">88.4%</div><div class="ks cm">7,596 tỷ · tài trợ 8 dự án</div></div>
+    <div class="kpi amber"><div class="kl">Trái phiếu (mệnh giá)</div><div class="kv ca">530 tỷ</div><div class="ks cm">4 mã · đến hạn 12T: 275 tỷ</div></div>
+    <div class="kpi amber"><div class="kl">Dư nợ tại BIDV CN Gia Định</div><div class="kv ca">224.9 tỷ</div><div class="ks cm">2.6% tổng vay · NH 23.0 + DH đến hạn 73.6 + DH 128.3</div></div>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <div class="ctitle">Cơ cấu vay theo bên cho vay (30/09/2026) <span class="tag t-muted">tỷ đồng · TM23a, TM23b</span></div>
+      <div class="cw cw220"><canvas id="dbc1"></canvas></div>
+      <table class="htb" style="margin-top:8px">
+        <tr><th>Bên cho vay</th><th>Ngắn hạn</th><th>DH đến hạn</th><th>Dài hạn</th><th>Tổng</th><th>%</th></tr>
+        <tr><td>VCB CN Gia Lai</td><td>128.1</td><td>260.5</td><td>7,207.4</td><td>7,596.0</td><td>88.4</td></tr>
+        <tr><td>VCB TP.HCM</td><td>—</td><td>26.7</td><td>186.9</td><td>213.6</td><td>2.5</td></tr>
+        <tr><td>BIDV CN Gia Định</td><td>23.0</td><td>73.6</td><td>128.3</td><td>224.9</td><td>2.6</td></tr>
+        <tr><td>OCB CN Tân Bình</td><td>10.8</td><td>—</td><td>—</td><td>10.8</td><td>0.1</td></tr>
+        <tr><td>Trái phiếu (ròng CPPH)</td><td>—</td><td>274.2</td><td>252.8</td><td>527.0</td><td>6.1</td></tr>
+        <tr><td>Thuê TC (VCB Leasing, VILC)</td><td>—</td><td>9.5</td><td>15.3</td><td>24.8</td><td>0.3</td></tr>
+        <tr><td><b>Tổng</b></td><td>161.8</td><td>644.6</td><td>7,790.7</td><td><b>8,597.1</b></td><td>100</td></tr>
+      </table>
+      <div style="font-size:10px;color:var(--muted);margin-top:6px">Woori VN (70.4 tỷ) và E.Sun (32.5 tỷ) đã trả hết trong 9T/2026; OCB là khoản mới. Vay nhận 9T/2026: 1,234 tỷ; trả gốc 988 tỷ (LCTT mã 33, 34).</div>
+    </div>
+    <div class="card">
+      <div class="ctitle">Vay VCB CN Gia Lai theo dự án <span class="tag t-muted">tỷ đồng · DH + đến hạn, TM23</span></div>
+      <div class="cw cw220"><canvas id="dbc2"></canvas></div>
+      <table class="htb" style="margin-top:8px">
+        <tr><th>Dự án</th><th>30/09/2026</th><th>01/01/2026</th><th>Lãi suất sau kỳ cố định</th></tr>
+        <tr><td>ĐG Tân Phú Đông 1 (100 MW)</td><td>2,510.0</td><td>2,790.0</td><td>LS TK 12T VCB + 3.1%</td></tr>
+        <tr><td>ĐG Tân Phú Đông 2 (50 MW)</td><td>1,326.0</td><td>1,453.0</td><td>LS cơ sở + 3.0%</td></tr>
+        <tr><td>ĐG Ia Bang 1</td><td>958.0</td><td>989.0</td><td>LS cơ sở + 3.0%</td></tr>
+        <tr><td>ĐG VPL Bến Tre GĐ1</td><td>900.3</td><td>927.3</td><td>LS TK 12T + 3.1%</td></tr>
+        <tr><td>ĐG VPL Bến Tre GĐ2 (mới)</td><td>745.7</td><td>0.0</td><td>Thả nổi: TK 12T + 3.1%, 192 tháng</td></tr>
+        <tr><td>ĐMT Đức Huệ 2</td><td>409.8</td><td>182.4</td><td>6.4% 12T đầu; cơ sở + 2.7%</td></tr>
+        <tr><td>ĐMT Krông Pa</td><td>361.5</td><td>419.6</td><td>LS cơ sở + 2.6%</td></tr>
+        <tr><td>ĐMT Hàm Phú 2</td><td>256.5</td><td>292.0</td><td>LS cơ sở + 2.6%</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <div class="ctitle">Trái phiếu đang lưu hành <span class="tag t-muted">TM23 (4)-(6) Q3/2026 · TM22.3 KT 2025</span></div>
+      <table class="htb">
+        <tr><th>Mã</th><th>MG còn lại</th><th>Đáo hạn</th><th>Lãi suất</th><th>TSĐB</th></tr>
+        <tr><td>GEG_BOND_2018_1</td><td>90 tỷ</td><td>Mua lại 45 tỷ/năm đến 06/2028</td><td>Tham chiếu + 2.6%</td><td>ĐMT Krông Pa, TĐ Ayun Thượng 1A, ĐăkPiHao 1</td></tr>
+        <tr><td>GEGH2429001</td><td>80 tỷ</td><td>26/06/2029</td><td>Năm 2-4: TC + 3.9% (≥10%)</td><td rowspan="2">61 triệu CP Đức Huệ – Long An + 20.8 triệu CP GHC</td></tr>
+        <tr><td>GEGH2429003</td><td>160 tỷ</td><td>26/08/2029</td><td>Từ năm 5: TC + 5.4% (≥11.5%)</td></tr>
+        <tr><td style="color:var(--amber)">GEGH2427002</td><td style="color:var(--amber)">200 tỷ</td><td style="color:var(--amber)">28/06/2027 (bullet)</td><td>TC + 3.5% (≥9%)</td><td>15 triệu CP Vija + DA TĐ H'chan</td></tr>
+      </table>
+      <div style="font-size:10px;color:var(--muted);margin-top:6px;line-height:1.5">GEGH2429001/003 phát hành 2024 để cơ cấu lại một phần GEGB2124003/GEGB2124002. Kế hoạch nguồn trả 200 tỷ GEGH2427002 tháng 06/2027: <b style="color:var(--amber)">chưa có thông tin trong BCTC</b>.</div>
+    </div>
+    <div class="card">
+      <div class="ctitle">Tài sản bảo đảm và cấu trúc khoản vay <span class="tag t-red">Bảo đảm chéo</span></div>
+      <div class="riskr"><div class="risico">🏭</div><div class="risin"><div class="risn">98% GTCL TSCĐ hữu hình đã thế chấp</div><div class="risd">12,399 / 12,627 tỷ tại 30/09/2026 (31/12/2025: 12,289 tỷ) — TM12 Q3/2026. Dư địa TS chưa cầm cố cho khoản vay mới rất hạn chế.</div></div><div class="risb rb-h">Cao</div></div>
+      <div class="riskr"><div class="risico">🔗</div><div class="risin"><div class="risn">Một nhà máy bảo đảm cho nhiều khoản vay</div><div class="risd">ĐMT Krông Pa, TĐ Ayun Thượng 1A, ĐMT Hàm Phú 2, ĐG Ia Bang đồng thời bảo đảm cho khoản vay TPĐ1, TPĐ2, VPL GĐ1 và trái phiếu (TM23 (1)). Một sự kiện tại một dự án có thể ảnh hưởng nhiều khoản vay.</div></div><div class="risb rb-h">Cao</div></div>
+      <div class="riskr"><div class="risico">🏢</div><div class="risin"><div class="risn">Bảo lãnh trong nhóm</div><div class="risd">Khoản vay TPĐ2 có bảo lãnh của GEC, CTCP TĐ Gia Lai, CTCP Điện TTC Đức Huệ – Long An; Krông Pa có bảo lãnh của CTCP Đầu tư Thành Thành Công (TM22.2 KT 2025).</div></div><div class="risb rb-m">TB</div></div>
+      <div class="riskr"><div class="risico">📈</div><div class="risin"><div class="risn">Lãi suất thả nổi</div><div class="risd">Các khoản vay dự án VCB, BIDV chuyển sang LS tiết kiệm 12T/LS cơ sở + 2.3%–3.5% sau 12–24 tháng đầu. Trái phiếu GEGH có sàn 9%–11.5%. Toàn bộ dư nợ ngân hàng chịu biến động lãi suất.</div></div><div class="risb rb-m">TB</div></div>
+      <div class="ctitle" style="margin-top:10px">Chi tiết dư nợ BIDV CN Gia Định</div>
+      <table class="htb">
+        <tr><th>Khoản vay</th><th>31/12/2025</th><th>Điều khoản</th></tr>
+        <tr><td>Ngắn hạn (VLĐ)</td><td>51.4</td><td>7.6–8.4%; TSĐB tài sản số 257, 258 Điền Lộc, Phong Điền</td></tr>
+        <tr><td>ĐMT Phong Điền (HĐTD 535/2023)</td><td>146.5</td><td>Đến 12/04/2029; LS cơ sở + 2.3%</td></tr>
+        <tr><td>ĐMT áp mái (Trúc Sơn, &lt;1MWp, Hậu Giang 3…)</td><td>77.7</td><td>Đến 2029; 9.0–9.2% năm đầu, sau cơ sở + 3%</td></tr>
+        <tr><td>TĐ Ea Tih (HĐ 01/12143037/2026, 05/02/2026)</td><td>—</td><td>180 tháng; 9.5% 12T; sau TK 24T + 3.5%; TSĐB toàn bộ TS và CP của dự án</td></tr>
+        <tr><td><b>Tổng 30/09/2026</b></td><td colspan="2"><b>224.9 tỷ</b> (BCTC Q3 không tách số giải ngân Ea Tih; XDCB Ea Tih 50.7 tỷ — TM15)</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ TAB 3 · PHẢI THU EVN & DÒNG TIỀN ═══════════ -->
+<div class="panel" id="panel-cashflow">
+  <div class="kpir k4">
+    <div class="kpi green"><div class="kl">Phải thu nhóm EVN</div><div class="kv cg">633.4 tỷ</div><div class="ks cm">EVNEPTC 574.2 · EVNCPC 55.6 · EVNSPC 3.6 (TM7)</div></div>
+    <div class="kpi amber"><div class="kl">DSO phải thu EVN</div><div class="kv ca">≈ 80 ngày</div><div class="ks cm">Trên DT bán điện 9T/2026 có VAT 8%</div></div>
+    <div class="kpi green"><div class="kl">LCTT HĐKD 9T/2026</div><div class="kv cg">1,156.6 tỷ</div><div class="ks cm">+35.0% · phải thu giảm 245.8 tỷ</div></div>
+    <div class="kpi red"><div class="kl">Chi đầu tư TSCĐ 9T/2026</div><div class="kv cr">1,258.0 tỷ</div><div class="ks cm">9T/2025: 120.1 tỷ (LCTT mã 21)</div></div>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <div class="ctitle">Phải thu khách hàng theo đối tượng <span class="tag t-muted">tỷ đồng · TM6 KT 2025, TM7 Q3/2026</span></div>
+      <div class="cw cw220"><canvas id="cfc1"></canvas></div>
+      <div style="font-size:10px;color:var(--muted);margin-top:6px;line-height:1.5">31/12/2025 gồm 26.5 tỷ phải thu dài hạn EVNEPTC (mã 211), về 0 tại 30/09/2026. Phải thu EVN tăng gấp đôi năm 2025 khi ghi nhận DT truy thu theo giá chính thức TPĐ1/VPL A7; đã giảm 179 tỷ trong 9T/2026. Dự phòng phải thu KH 0.9 tỷ (TM7). Không có thông tin về tuổi nợ quá hạn trong BCTC.</div>
+    </div>
+    <div class="card">
+      <div class="ctitle">Dòng tiền 9T/2026 <span class="tag t-muted">tỷ đồng · B03 HN gián tiếp</span></div>
+      <div class="cw cw220"><canvas id="cfc2"></canvas></div>
+      <div style="font-size:10px;color:var(--muted);margin-top:6px;line-height:1.5">Chi đầu tư 1,258 tỷ được tài trợ chủ yếu bằng vay mới (1,234 tỷ, gồm 745.7 tỷ VPL GĐ2) và LCTT HĐKD. Tiền tăng ròng 21.1 tỷ. LCTT HĐKD 9T/2025 có phải thu tăng 598.3 tỷ (DT truy thu chưa thu tiền).</div>
+    </div>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <div class="ctitle">Các khoản phải thu khác cần theo dõi <span class="tag t-amber">Ngoài hoạt động bán điện</span></div>
+      <table class="htb">
+        <tr><th>Khoản mục (TM)</th><th>31/12/2024</th><th>31/12/2025</th><th>30/09/2026</th></tr>
+        <tr><td>Tạm ứng nhân viên NH (TM8/TM9a)</td><td>91.0</td><td>180.9</td><td>185.1</td></tr>
+        <tr><td>Tạm ứng nhân viên DH (TM8/TM9b)</td><td>—</td><td>12.8</td><td>14.6</td></tr>
+        <tr><td>Đặt cọc nhận chuyển nhượng CP (DA ĐMT)</td><td>—</td><td>15.0</td><td>15.0</td></tr>
+        <tr><td>Đặt cọc chi phí đền bù dự án</td><td>—</td><td>—</td><td>30.0</td></tr>
+        <tr><td>Cho vay NH (đã dự phòng 100%)</td><td>242.3</td><td>22.4</td><td>22.4</td></tr>
+        <tr><td>ĐT ĐHĐH bên LQ – Sơn Tín (DP 100%)</td><td>—</td><td>—</td><td>36.9</td></tr>
+        <tr><td>Trả trước người bán (TM8)</td><td>20.5</td><td>239.1</td><td>50.1</td></tr>
+      </table>
+      <div style="font-size:10px;color:var(--muted);margin-top:6px;line-height:1.5">Tạm ứng nhân viên 199.7 tỷ (NH + DH) tại 30/09/2026, bằng 2.9% VCSH; thuyết minh ghi mục đích "phục vụ hoạt động phát triển kinh doanh" (TM8 KT 2025), không nêu đối tượng, thời hạn hoàn ứng. Đặt cọc 15 tỷ cho các cá nhân để nhận chuyển nhượng CP một công ty dự án ĐMT (TM8 (iii)). Dự phòng 36.9 tỷ khoản đầu tư tại CTCP Giao dịch Hàng hóa Sơn Tín (BLQ) — đã trích 100% (TM6, TM32).</div>
+    </div>
+    <div class="card">
+      <div class="ctitle">Nhu cầu vốn đầu tư <span class="tag t-muted">TM15 Q3/2026</span></div>
+      <table class="htb">
+        <tr><th>Dự án dở dang</th><th>30/09/2026</th><th>01/01/2026</th></tr>
+        <tr><td>ĐG VPL Bến Tre GĐ2</td><td>1,152.8</td><td>9.9</td></tr>
+        <tr><td>ĐMT Tân Phước 1 (NQ 17A, 10/09/2026)</td><td>61.4</td><td>—</td></tr>
+        <tr><td>ĐMT Tân Phú Đông</td><td>56.3</td><td>—</td></tr>
+        <tr><td>TĐ Ea Tih (vay BIDV)</td><td>50.7</td><td>30.3</td></tr>
+        <tr><td>ĐMT Đức Huệ 2 (đã chuyển TSCĐ 738.9 tỷ)</td><td>—</td><td>611.3</td></tr>
+        <tr><td>Khác</td><td>17.1</td><td>14.7</td></tr>
+        <tr><td><b>Tổng</b></td><td><b>1,338.2</b></td><td>666.2</td></tr>
+      </table>
+      <div style="font-size:10px;color:var(--muted);margin-top:6px;line-height:1.5">Phải trả Goldwind 39.3 tỷ, Vestas 23.9 tỷ (TM19) — nhà cung cấp turbine. Tổng mức đầu tư, tiến độ COD và giá bán điện áp dụng cho VPL GĐ2, Tân Phước 1, Ea Tih: <b style="color:var(--amber)">chưa có trong BCTC</b> — cần lấy từ hồ sơ dự án / Báo cáo thường niên 2025.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ TAB 4 · CỔ ĐÔNG, NCI ═══════════ -->
+<div class="panel" id="panel-nci">
+  <div class="kpir k4">
+    <div class="kpi amber"><div class="kl">NCI / VCSH</div><div class="kv ca">23.1%</div><div class="ks cm">1,581 / 6,851 tỷ (mã 429)</div></div>
+    <div class="kpi green"><div class="kl">LN thuộc NCI</div><div class="kv cg">12.8%</div><div class="ks cm">9T/2026: 47.7 / 372.2 tỷ · FY2025: 25.2%</div></div>
+    <div class="kpi amber"><div class="kl">CP ưu đãi DEG</div><div class="kv ca">417.3 tỷ</div><div class="ks cm">MG còn lại sau khi mua lại 147.7 tỷ ngày 14/12/2026</div></div>
+    <div class="kpi green"><div class="kl">Cổ đông lớn nhất</div><div class="kv cg">Jera 35.1%</div><div class="ks cm">ĐT TTC 19.98% · SBT 6.85% (TM24b)</div></div>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <div class="ctitle">Cơ cấu cổ đông phổ thông <span class="tag t-muted">TM24b Q3/2026</span></div>
+      <div class="cw cw220"><canvas id="ncic1"></canvas></div>
+      <table class="htb" style="margin-top:8px">
+        <tr><th>Cổ đông</th><th>30/09/2026</th><th>01/01/2026</th></tr>
+        <tr><td>Jera Asia Vietnam Holdings</td><td>35.10%</td><td>35.10%</td></tr>
+        <tr><td>CTCP Đầu tư Thành Thành Công</td><td>19.98%</td><td>16.79%</td></tr>
+        <tr><td>CTCP Thành Thành Công – Biên Hòa (SBT)</td><td>6.85%</td><td>10.99%</td></tr>
+        <tr><td>CTCP XNK Bến Tre</td><td>6.33%</td><td>6.33%</td></tr>
+        <tr><td>CTCP KCN Thành Thành Công</td><td>3.83%</td><td>3.83%</td></tr>
+        <tr><td>CTCP Hàng Tiêu Dùng Biên Hòa</td><td>3.31%</td><td>5.28%</td></tr>
+        <tr><td>Khác</td><td>24.61%</td><td>21.68%</td></tr>
+      </table>
+      <div style="font-size:10px;color:var(--muted);margin-top:6px">SBT (khách hàng BIDV) giảm sở hữu GEG từ 10.99% xuống 6.85% trong 9T/2026 — liên quan theo dõi chéo với dashboard SBT.</div>
+    </div>
+    <div class="card">
+      <div class="ctitle">Công ty con có cổ đông không kiểm soát đáng kể <span class="tag t-muted">TM1 Q3/2026 · vay theo TM23</span></div>
+      <table class="htb">
+        <tr><th>Công ty con</th><th>Tỷ lệ lợi ích GEC</th><th>NCI</th><th>Dự án / vay liên quan</th></tr>
+        <tr><td>CTCP NL Điện gió Tiền Giang</td><td>54.93%</td><td>45.07%</td><td>Vay TPĐ1 + TPĐ2: 3,836 tỷ (44.6% tổng vay)</td></tr>
+        <tr><td>CTCP Thủy điện Gia Lai (GHC)</td><td>62.53%</td><td>37.47%</td><td>Hàm Phú 2 256.5 tỷ; 20.8 triệu CP GHC cầm cố cho TP</td></tr>
+        <tr><td>TNHH NL GHC / ĐMT Tân Phú Đông / NL Phong Hòa</td><td>62.5%</td><td>37.5%</td><td>Sở hữu qua GHC</td></tr>
+        <tr><td>CTCP Điện gió Ia Bang</td><td>84.72%</td><td>15.28%</td><td>Vay Ia Bang 958 tỷ</td></tr>
+        <tr><td>CTCP NL VPL</td><td>88.84%</td><td>11.16%</td><td>VPL GĐ1 + GĐ2: 1,646 tỷ</td></tr>
+        <tr><td>CTCP Điện TTC Đức Huệ – Long An</td><td>99.92%</td><td>0.08%</td><td>Đức Huệ 1 (VCB HCM 213.6) + Đức Huệ 2 409.8</td></tr>
+      </table>
+      <div style="font-size:10px;color:var(--muted);margin-top:8px;line-height:1.55">Khoản vay lớn nhất (TPĐ1, TPĐ2) nằm tại công ty con 54.93%: dòng tiền dư từ dự án về công ty mẹ qua cổ tức bị chia 45.07% cho NCI. Nghĩa vụ tại công ty mẹ (trái phiếu 530 tỷ, vay BIDV/VCB HCM, cổ tức ưu đãi DEG) phụ thuộc cổ tức từ công ty con sau khi các công ty con trả nợ dự án — <b>rủi ro thứ tự ưu tiên (structural subordination)</b>. BCTC riêng Q3/2026 (LNST Q3 38.0 tỷ vs HN 100.4 tỷ, CV 364/2026/CV-GEC) chưa bóc tách trong dashboard này.</div>
+      <div class="ctitle" style="margin-top:10px">Cổ phần ưu đãi DEG <span class="tag t-amber">Dòng tiền ra ngoài nợ vay</span></div>
+      <div class="drow"><span class="dk">31/12/2024 → 30/09/2026 (mã 411b)</span><span class="dv">642.0 → 565.0 tỷ</span></div>
+      <div class="drow"><span class="dk">Mua lại 2025 (LCTT KT 2025 mã 32)</span><span class="dv">83.1 tỷ</span></div>
+      <div class="drow"><span class="dk">Mua lại 14/12/2026 (BC 418/2026/CV-GEC)</span><span class="dv">14.77 triệu CP · 161.8 tỷ (10,955 đ/CP)</span></div>
+      <div class="drow"><span class="dk">Cổ tức ưu đãi 9T/2026 (TM24, TM31)</span><span class="dv">16.9 tỷ (chưa trả tại 30/09: TM20)</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ TAB 5 · STRESS TEST ═══════════ -->
+<div class="panel" id="panel-stress">
+  <div class="g23">
+    <div class="card">
+      <div class="ctitle">Giả định stress <span class="tag t-muted">gốc LTM 30/09/2026</span></div>
+      <div class="slr"><span class="sll">Sản lượng điện (cắt giảm công suất, thủy văn, gió)</span><input type="range" id="s_vol" min="-30" max="10" step="1" value="0" oninput="runStress()"><span class="slv" id="v_vol">0%</span></div>
+      <div class="slr"><span class="sll">Giá bán điện bình quân (rà soát FIT / giá chuyển tiếp)</span><input type="range" id="s_price" min="-30" max="5" step="1" value="0" oninput="runStress()"><span class="slv" id="v_price">0%</span></div>
+      <div class="slr"><span class="sll">Lãi suất vay ngân hàng thả nổi</span><input type="range" id="s_rate" min="0" max="400" step="25" value="0" oninput="runStress()"><span class="slv" id="v_rate">+0 bps</span></div>
+      <div class="slr"><span class="sll">Chi phí vận hành bằng tiền</span><input type="range" id="s_opex" min="-10" max="30" step="1" value="0" oninput="runStress()"><span class="slv" id="v_opex">0%</span></div>
+      <div class="slr"><span class="sll">EVN chậm thanh toán thêm</span><input type="range" id="s_dso" min="0" max="180" step="15" value="0" oninput="runStress()"><span class="slv" id="v_dso">+0 ngày</span></div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">
+        <button class="scbtn" onclick="preset(0,0,0,0,0)">Gốc</button>
+        <button class="scbtn" onclick="preset(-10,0,150,5,30)">Kịch bản 1: cắt giảm 10%, +150bps</button>
+        <button class="scbtn" onclick="preset(-15,-10,250,10,60)">Kịch bản 2: −15% SL, −10% giá, +250bps</button>
+        <button class="scbtn" onclick="preset(-20,-25,300,10,90)">Kịch bản 3: hồi tố giá −25%</button>
+      </div>
+      <div id="stressSignal"></div>
+      <div style="font-size:10px;color:var(--muted);margin-top:10px;line-height:1.55">
+        <b>Phương pháp:</b> DT bán điện LTM ước 2,586 tỷ (97.2% DT thuần, theo tỷ trọng 9T/2026 TM25). Sản lượng và giá tác động thẳng vào DT bán điện; chi phí vận hành bằng tiền LTM = DT − EBITDA = 672 tỷ, coi là cố định với sản lượng. Lãi suất áp dụng cho dư nợ ngân hàng 8,045 tỷ (loại trái phiếu, thuê TC). DSCR = (EBITDA − thuế đã nộp LTM 76.4 tỷ − vốn lưu động tăng do chậm thu) / (gốc DH đến hạn 644.6 + lãi vay). Thuế được giữ cố định (thận trọng). Gốc chưa gồm khoản vay mới cho VPL GĐ2 phần chưa giải ngân và Ea Tih.
+      </div>
+    </div>
+    <div class="card">
+      <div class="ctitle">Kết quả <span class="tag t-muted">tỷ đồng</span></div>
+      <div class="kpir k3">
+        <div class="kpi" id="k_icr"><div class="kl">ICR</div><div class="kv" id="o_icr">–</div><div class="ks cm">EBIT / lãi vay</div></div>
+        <div class="kpi" id="k_dscr"><div class="kl">DSCR 12T</div><div class="kv" id="o_dscr">–</div><div class="ks cm">Ngưỡng tham chiếu 1.20x</div></div>
+        <div class="kpi" id="k_lev"><div class="kl">Nợ ròng / EBITDA</div><div class="kv" id="o_lev">–</div><div class="ks cm">Ngưỡng tham chiếu 5.0x</div></div>
+      </div>
+      <table class="htb" id="stressTbl"></table>
+      <div class="cw cw200" style="margin-top:10px"><canvas id="stc1"></canvas></div>
+      <div style="font-size:10px;color:var(--muted);margin-top:6px">Biểu đồ: DSCR theo mức giảm DT bán điện (sản lượng × giá), giữ nguyên lãi suất và vốn lưu động.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ TAB 6 · CHỈ TIÊU THEO DÕI ═══════════ -->
+<div class="panel" id="panel-vars">
+  <div class="g3">
+    <div class="card">
+      <div class="ctitle">① Sản lượng & cắt giảm công suất</div>
+      <div style="font-size:11px;line-height:1.6">DT bán điện 9T/2026 giảm 14.9% (352 tỷ) trong khi giá vốn bán điện không đổi. Theo stress test, mỗi 1% giảm DT bán điện làm giảm ~25.9 tỷ EBITDA. BCTC không công bố sản lượng (kWh) theo nhà máy — <b style="color:var(--amber)">cần số liệu sản lượng từ CBTT/BCTN hoặc yêu cầu khách hàng cung cấp</b> để tách tác động sản lượng và giá.</div>
+    </div>
+    <div class="card">
+      <div class="ctitle">② Giá bán & hợp đồng mua bán điện với EVN</div>
+      <div style="font-size:11px;line-height:1.6">2025: TPĐ1 và trụ A7 VPL có giá chính thức, ghi nhận DT truy thu 2023-2024 (CV 96/2026/CV-GEC). Phải thu EVNEPTC 574.2 tỷ là khoản lớn nhất trên TSNH. BCTC không thuyết minh mức giá áp dụng từng nhà máy và không nêu khoản DT nào đang tạm tính — <b style="color:var(--amber)">chưa đủ dữ liệu để đánh giá rủi ro điều chỉnh giá hồi tố</b>.</div>
+    </div>
+    <div class="card">
+      <div class="ctitle">③ Lãi suất & tái tài trợ</div>
+      <div style="font-size:11px;line-height:1.6">Lãi vay LTM 662.5 tỷ trên dư nợ bình quân ~8,500 tỷ (~7.8%). +100 bps trên dư nợ ngân hàng 8,045 tỷ làm tăng ~80 tỷ lãi/năm, ICR LTM giảm từ 1.77x xuống ~1.58x. TP GEGH2427002 200 tỷ đáo hạn 28/06/2027.</div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ctitle">Danh mục ngưỡng theo dõi</div>
+    <div id="monitorList" style="display:grid;grid-template-columns:1fr 1fr;gap:8px"></div>
+  </div>
+</div>
+
+<!-- ═══════════ TAB 7 · CBTT ═══════════ -->
+<div class="panel" id="panel-cbtt">
+  <div class="card mb11">
+    <div class="ctitle">Công bố thông tin GEG <span class="tag t-muted">geccom.vn › Quan hệ nhà đầu tư</span>
+      <a href="https://geccom.vn/quan-he-nha-dau-tu" target="_blank" style="margin-left:auto;font-size:10px;color:var(--blue);text-decoration:none">Mở trang gốc ↗</a></div>
+    <div id="cbtt-status" style="font-size:11px;color:var(--muted);margin-bottom:8px">Đang tải…</div>
+    <div id="cbtt-analysis"></div>
+    <div id="cbtt-filters" style="display:flex;gap:5px;flex-wrap:wrap;margin:8px 0"></div>
+    <div id="cbtt-list"></div>
+  </div>
+</div>
+
+<div style="margin-top:14px;font-size:10px;color:var(--faint);text-align:center">
+  Nguồn gốc: BCTC hợp nhất kiểm toán 2025 (EY, ký 20/03/2026) và BCTC hợp nhất Q3/2026 tự lập (ký 27/10/2026), tải từ geccom.vn › Quan hệ nhà đầu tư › Báo cáo tài chính. Số liệu đọc từ bản scan; đối chiếu bản gốc trước khi dùng trong tờ trình. · <a href="index.html" style="color:var(--muted)">← Danh sách dashboard</a>
+</div>
+<style>
+.scbtn{font-size:10px;padding:4px 9px;border-radius:5px;background:var(--bg3);color:var(--text);border:1px solid var(--border2);cursor:pointer}
+.scbtn:hover{border-color:var(--teal)}
+.cbtt-item{display:flex;gap:10px;padding:7px 10px;border-bottom:1px solid var(--border);font-size:11px;align-items:flex-start}
+.cbtt-item:hover{background:rgba(255,255,255,.015)}
+.cbtt-date{min-width:78px;color:var(--muted);font-size:10px}
+.cbtt-fbtn{font-size:10px;padding:3px 8px;border-radius:4px;background:var(--bg3);color:var(--muted);border:1px solid var(--border);cursor:pointer}
+.cbtt-fbtn.on{color:var(--text);border-color:var(--teal)}
+</style>
+<script>
+Chart.defaults.color='#52566e';Chart.defaults.font.size=10;
+var gridC='rgba(255,255,255,.04)';
+function sw(n){
+  var ns=['overview','debt','cashflow','nci','stress','vars','cbtt'];
+  ns.forEach(function(x,i){
+    document.querySelectorAll('.tab')[i].classList.toggle('active',x===n);
+    document.getElementById('panel-'+x).classList.toggle('active',x===n);
+  });
+  if(n==='cbtt') loadCBTT();
+}
+function f0(v){return v.toLocaleString('en-US',{maximumFractionDigits:0})}
+function f1(v){return v.toLocaleString('en-US',{minimumFractionDigits:1,maximumFractionDigits:1})}
+
+/* ── Tổng quan ── */
+new Chart(document.getElementById('ovc1'),{type:'bar',data:{labels:['FY2024','FY2025','9T/2025','9T/2026','LTM 30/09/26'],
+  datasets:[
+    {label:'DT thuần',data:[2325.3,2998.9,2408.4,2069.4,2659.8],backgroundColor:'rgba(24,200,232,.55)',borderRadius:3},
+    {label:'EBITDA',data:[1771.6,2443.4,2034.7,1579.2,1987.8],backgroundColor:'rgba(31,200,122,.6)',borderRadius:3},
+    {label:'LNTT',data:[181.5,978.7,888.1,419.5,510.0],backgroundColor:'rgba(232,160,32,.7)',borderRadius:3}]},
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{boxWidth:8}}},scales:{x:{grid:{color:gridC}},y:{grid:{color:gridC},ticks:{callback:function(v){return f0(v)}}}}}});
+
+/* ── Nợ vay ── */
+new Chart(document.getElementById('dbc1'),{type:'doughnut',data:{labels:['VCB CN Gia Lai','VCB TP.HCM','BIDV CN Gia Định','Trái phiếu','OCB, thuê TC, khác'],
+  datasets:[{data:[7596.0,213.6,224.9,527.0,35.6],backgroundColor:['rgba(31,200,122,.7)','rgba(31,200,122,.35)','rgba(74,144,226,.8)','rgba(232,160,32,.75)','rgba(255,255,255,.15)'],borderWidth:0}]},
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'right',labels:{boxWidth:8}}}}});
+new Chart(document.getElementById('dbc2'),{type:'bar',data:{labels:['TPĐ1','TPĐ2','Ia Bang 1','VPL GĐ1','VPL GĐ2','Đức Huệ 2','Krông Pa','Hàm Phú 2'],
+  datasets:[{label:'30/09/2026',data:[2510,1326,958,900.3,745.7,409.8,361.5,256.5],backgroundColor:'rgba(24,200,232,.6)',borderRadius:3},
+            {label:'01/01/2026',data:[2790,1453,989,927.3,0,182.4,419.6,292],backgroundColor:'rgba(255,255,255,.15)',borderRadius:3}]},
+  options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{boxWidth:8}}},scales:{x:{grid:{color:gridC}},y:{grid:{display:false}}}}});
+
+/* ── Phải thu & dòng tiền ── */
+new Chart(document.getElementById('cfc1'),{type:'bar',data:{labels:['31/12/2024','31/12/2025','30/09/2026'],
+  datasets:[{label:'EVNEPTC (Cty Mua bán điện)',data:[311.0,694.9,574.2],backgroundColor:'rgba(24,200,232,.7)',stack:'a'},
+            {label:'EVNCPC',data:[85.6,111.0,55.6],backgroundColor:'rgba(74,144,226,.6)',stack:'a'},
+            {label:'EVNSPC',data:[7.2,6.8,3.6],backgroundColor:'rgba(155,127,232,.6)',stack:'a'},
+            {label:'Bên liên quan',data:[2.5,28.8,47.8],backgroundColor:'rgba(232,160,32,.6)',stack:'a'},
+            {label:'Khác',data:[8.5,8.7,14.1],backgroundColor:'rgba(255,255,255,.18)',stack:'a'}]},
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{boxWidth:8}}},scales:{x:{stacked:true,grid:{color:gridC}},y:{stacked:true,grid:{color:gridC}}}}});
+new Chart(document.getElementById('cfc2'),{type:'bar',data:{labels:['LN trước VLĐ','Δ Vốn lưu động','Lãi vay đã trả','Thuế, khác','LCTT HĐKD','Mua TSCĐ','Đầu tư khác ròng','Vay mới','Trả gốc vay','Khác HĐTC'],
+  datasets:[{label:'9T/2026, tỷ đồng',data:[1561.8,212.1,-510.5,-106.8,1156.6,-1258.0,-116.3,1234.3,-987.9,-7.5],
+    backgroundColor:function(c){var v=c.raw,i=c.dataIndex;return i===4?'rgba(24,200,232,.75)':v<0?'rgba(224,64,64,.6)':'rgba(31,200,122,.6)'},borderRadius:3}]},
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:{display:false},ticks:{font:{size:9}}},y:{grid:{color:gridC}}}}});
+
+/* ── NCI ── */
+new Chart(document.getElementById('ncic1'),{type:'doughnut',data:{labels:['Jera Asia','ĐT Thành Thành Công','SBT','XNK Bến Tre','KCN TTC','HTD Biên Hòa','Khác'],
+  datasets:[{data:[35.10,19.98,6.85,6.33,3.83,3.31,24.61],backgroundColor:['rgba(74,144,226,.8)','rgba(232,160,32,.8)','rgba(240,104,64,.7)','rgba(155,127,232,.6)','rgba(232,160,32,.45)','rgba(232,160,32,.3)','rgba(255,255,255,.15)'],borderWidth:0}]},
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'right',labels:{boxWidth:8}}}}});
+
+/* ── Stress test ── */
+var G={revE:2586.0,ebitda:1987.81,da:815.23,int:662.54,bank:8045.25,taxp:76.42,prin:644.56,nd:8089.07,opex:672.0};
+function gegStress(o){
+  var f=(1+o.vol/100)*(1+o.price/100);
+  var rev=G.revE*f, dRev=rev-G.revE;
+  var ebitda=G.ebitda+dRev-G.opex*o.opex/100;
+  var intr=G.int+G.bank*o.rate/10000;
+  var ebit=ebitda-G.da;
+  var wc=rev*1.08/365*o.dso;
+  return {rev:rev,dRev:dRev,ebitda:ebitda,int:intr,ebit:ebit,wc:wc,icr:ebit/intr,
+          dscr:(ebitda-G.taxp-wc)/(G.prin+intr),lev:(G.nd+wc)/ebitda};
+}
+function val(id){return +document.getElementById(id).value}
+function colorK(el,v,red,amb){el.className='kpi '+(v<red?'red':v<amb?'amber':'green')}
+function runStress(){
+  var o={vol:val('s_vol'),price:val('s_price'),rate:val('s_rate'),opex:val('s_opex'),dso:val('s_dso')};
+  document.getElementById('v_vol').textContent=(o.vol>0?'+':'')+o.vol+'%';
+  document.getElementById('v_price').textContent=(o.price>0?'+':'')+o.price+'%';
+  document.getElementById('v_rate').textContent='+'+o.rate+' bps';
+  document.getElementById('v_opex').textContent=(o.opex>0?'+':'')+o.opex+'%';
+  document.getElementById('v_dso').textContent='+'+o.dso+' ngày';
+  var r=gegStress(o),b=gegStress({vol:0,price:0,rate:0,opex:0,dso:0});
+  document.getElementById('o_icr').textContent=r.icr.toFixed(2)+'x';
+  document.getElementById('o_dscr').textContent=r.dscr.toFixed(2)+'x';
+  document.getElementById('o_lev').textContent=r.ebitda>0?r.lev.toFixed(2)+'x':'n/a';
+  colorK(document.getElementById('k_icr'),r.icr,1.0,1.5);
+  colorK(document.getElementById('k_dscr'),r.dscr,1.0,1.2);
+  var kl=document.getElementById('k_lev');kl.className='kpi '+(r.lev>6||r.ebitda<=0?'red':r.lev>5?'amber':'green');
+  var rows=[['DT bán điện',b.rev,r.rev],['EBITDA',b.ebitda,r.ebitda],['EBIT',b.ebit,r.ebit],['Chi phí lãi vay',b.int,r.int],['Vốn lưu động bị giữ thêm (EVN)',0,r.wc],['Gốc DH đến hạn 12T',G.prin,G.prin]];
+  var h='<tr><th>Khoản mục</th><th>Gốc LTM</th><th>Stress</th><th>Chênh lệch</th></tr>';
+  rows.forEach(function(x){var d=x[2]-x[1];h+='<tr><td>'+x[0]+'</td><td>'+f1(x[1])+'</td><td>'+f1(x[2])+'</td><td style="color:'+(Math.abs(d)<0.05?'var(--muted)':(x[0].indexOf('lãi')>=0||x[0].indexOf('Vốn')>=0)?(d>0?'var(--red)':'var(--green)'):(d<0?'var(--red)':'var(--green)'))+'">'+(d>0?'+':'')+f1(d)+'</td></tr>'});
+  document.getElementById('stressTbl').innerHTML=h;
+  var s=document.getElementById('stressSignal');
+  if(r.dscr<1||r.icr<1){s.style.background='rgba(224,64,64,.12)';s.style.color='var(--red)';s.textContent='🔴 Dòng tiền không đủ trả nợ gốc + lãi 12T (DSCR '+r.dscr.toFixed(2)+'x, ICR '+r.icr.toFixed(2)+'x)';}
+  else if(r.dscr<1.2||r.icr<1.5){s.style.background='rgba(232,160,32,.1)';s.style.color='var(--amber)';s.textContent='🟡 Dưới ngưỡng tham chiếu (DSCR 1.20x / ICR 1.50x)';}
+  else{s.style.background='rgba(31,200,122,.08)';s.style.color='var(--green)';s.textContent='🟢 Trên ngưỡng tham chiếu';}
+}
+function preset(v,p,r,o,d){document.getElementById('s_vol').value=v;document.getElementById('s_price').value=p;document.getElementById('s_rate').value=r;document.getElementById('s_opex').value=o;document.getElementById('s_dso').value=d;runStress();}
+runStress();
+(function(){var pv=[0,-5,-10,-15,-20,-25,-30],ds=[],ic=[];pv.forEach(function(p){var r=gegStress({vol:p,price:0,rate:0,opex:0,dso:0});ds.push(+r.dscr.toFixed(2));ic.push(+r.icr.toFixed(2));});
+new Chart(document.getElementById('stc1'),{type:'bar',data:{labels:pv.map(function(p){return p===0?'Gốc':p+'%'}),
+  datasets:[{label:'DSCR',data:ds,backgroundColor:function(c){var v=c.raw;return v<1?'rgba(224,64,64,.8)':v<1.2?'rgba(232,160,32,.8)':'rgba(31,200,122,.7)'},borderRadius:3},
+            {label:'ICR',data:ic,backgroundColor:'rgba(74,144,226,.45)',borderRadius:3}]},
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{boxWidth:8}}},scales:{x:{grid:{display:false}},y:{grid:{color:gridC},ticks:{callback:function(v){return v+'x'}}}}}});})();
+
+/* ── Danh mục theo dõi ── */
+var monitors=[
+  {c:'Hàng quý',n:'ICR (EBIT / chi phí lãi vay)',t:'< 1.5x cảnh báo · < 1.2x báo động. LTM 30/09/2026: 1.77x; Q3/2026 riêng: 1.58x',a:'Yêu cầu dự báo dòng tiền 12T theo nhà máy',col:'var(--amber)'},
+  {c:'Hàng quý',n:'DT bán điện so cùng kỳ',t:'Giảm > 19.7% DT bán điện LTM → ICR < 1.0x; giảm > 23.4% → DSCR < 1.0x (mô hình stress). 9T/2026: −14.9%',a:'Yêu cầu sản lượng kWh, giờ vận hành, tỷ lệ cắt giảm theo nhà máy',col:'var(--red)'},
+  {c:'Hàng quý',n:'Nợ ròng / EBITDA LTM',t:'> 5.0x cảnh báo. 30/09/2026: 4.07x (31/12/2025: 3.24x)',a:'Rà soát kế hoạch vay mới cho VPL GĐ2, Tân Phước 1, Ea Tih',col:'var(--amber)'},
+  {c:'Hàng quý',n:'Phải thu EVN & DSO',t:'DSO > 120 ngày hoặc phải thu EVNEPTC > 700 tỷ. 30/09/2026: 574.2 tỷ, DSO ≈ 80 ngày',a:'Đối chiếu biên bản xác nhận công nợ với EVNEPTC',col:'var(--teal)'},
+  {c:'Theo sự kiện',n:'TP GEGH2427002 200 tỷ đáo hạn 28/06/2027',t:'90 ngày trước đáo hạn chưa có nguồn trả/tái tài trợ',a:'Xác nhận nguồn trả; TSĐB 15 triệu CP Vija + TĐ H\'chan',col:'var(--red)'},
+  {c:'Theo sự kiện',n:'Dự án VPL GĐ2 – COD và giá bán',t:'XDCB 1,152.8 tỷ, vay VCB 745.7 tỷ tại 30/09/2026; tổng mức đầu tư và COD chưa có trong BCTC',a:'Thu thập hồ sơ dự án, HĐ mua bán điện, khung giá áp dụng',col:'var(--amber)'},
+  {c:'Hàng quý',n:'Tạm ứng nhân viên',t:'> 200 tỷ hoặc tăng > 10%/quý. 30/09/2026: 199.7 tỷ (NH 185.1 + DH 14.6)',a:'Yêu cầu danh sách đối tượng, mục đích, thời hạn hoàn ứng',col:'var(--amber)'},
+  {c:'Hàng quý',n:'Dòng tiền về công ty mẹ (BCTC riêng)',t:'LNST riêng Q3/2026 38.0 tỷ vs HN 100.4 tỷ (CV 364/2026/CV-GEC)',a:'Bóc tách cổ tức nhận từ công ty con vs nghĩa vụ trái phiếu, cổ tức ưu đãi',col:'var(--purple)'},
+  {c:'Theo sự kiện',n:'Mua lại CP ưu đãi DEG',t:'14/12/2026 chi 161.8 tỷ (14.77 triệu CP). Còn 41.73 triệu CP (MG 417.3 tỷ)',a:'Theo dõi lịch mua lại các năm sau và nguồn tiền',col:'var(--amber)'},
+  {c:'Hàng tháng',n:'LS tiết kiệm 12T VCB / LS cơ sở',t:'+100 bps → +80 tỷ lãi/năm, ICR LTM 1.77x → 1.58x',a:'Cập nhật stress test',col:'var(--blue)'},
+  {c:'Theo sự kiện',n:'Chính sách giá điện tái tạo (rà soát FIT, giá chuyển tiếp)',t:'BCTC không thuyết minh giá áp dụng từng nhà máy; không có dữ liệu để định lượng',a:'Theo dõi văn bản Bộ Công Thương/EVN; chạy kịch bản giá −10% đến −25%',col:'var(--red)'},
+  {c:'Theo sự kiện',n:'Thay đổi cổ đông lớn (Jera 35.1%, nhóm TTC)',t:'SBT giảm 10.99% → 6.85% trong 9T/2026',a:'Đánh giá tác động đến hỗ trợ tài chính, bảo lãnh nhóm',col:'var(--muted)'},
+];
+var ml=document.getElementById('monitorList');
+monitors.forEach(function(m){var d=document.createElement('div');
+  d.style.cssText='background:var(--bg3);border:1px solid var(--border);border-left:2px solid '+m.col+';border-radius:7px;padding:8px 10px';
+  d.innerHTML='<div style="display:flex;justify-content:space-between;margin-bottom:3px"><span style="font-size:11px;font-weight:600">'+m.n+'</span><span class="tag t-muted">'+m.c+'</span></div><div style="font-size:10px;color:var(--amber);margin-bottom:2px">Ngưỡng: '+m.t+'</div><div style="font-size:10px;color:var(--muted)">Hành động: '+m.a+'</div>';
+  ml.appendChild(d);});
+
+/* ════ CÔNG BỐ THÔNG TIN ════
+   Danh sách thô: data/geg-cbtt.json — GitHub Actions (.github/workflows/geg-cbtt.yml)
+   lấy từ geccom.vn (CBTT Bất thường / Đối tượng khác / Thông báo, BCTC quý, BCTC năm, ĐHĐCĐ) 2 lần/ngày. */
+var CBTT_ANALYSIS=[
+  {date:'18/12/2026',title:'Mua lại 14,766,000 CP ưu đãi của DEG, giá bình quân 10,955 đ/CP, tổng 161.76 tỷ (LNST chưa phân phối 153.67 + thặng dư 8.09), thanh toán 14/12/2026 theo HĐ 32/2026/HDMBCPUD/GEC-DEG; giữ làm cổ phiếu quỹ (BC 418/2026/CV-GEC).',cat:'von'},
+  {date:'30/10/2026',title:'BCTC HN Q3/2026: DT 9T 2,069 tỷ (−14.1%), LNTT 9T 419 tỷ (−52.8%), Q3 LNST 100.4 tỷ (+25.4%). Tổng vay 8,597 tỷ; XDCB 1,338 tỷ; phải thu EVN 633 tỷ.',cat:'bctc'},
+  {date:'22/05/2026',title:'QĐ 300/QĐ-XPHC Cục Thuế Gia Lai: khai sai thuế 2024-2025; truy thu GTGT 73.5 triệu, TNDN 68.7 triệu, phạt 34.9 triệu, chậm nộp ~3.9 triệu (CBTT 19/2026/CBTT-GEC) — không trọng yếu.',cat:'thue'},
+  {date:'30/03/2026',title:'BCTC HN kiểm toán 2025 (EY, chấp nhận toàn phần): DT 2,999 tỷ, LNST 946.8 tỷ (2024: 92.1). Nguyên nhân: giá chính thức TPĐ1, trụ A7 VPL kèm DT bổ sung 2023-2024; lãi chuyển nhượng CP Thủy điện Trường Phú (CV 96/2026/CV-GEC).',cat:'bctc'},
+];
+var cbttCats={
+  'von':{label:'Vốn / cổ phiếu / cổ tức',col:'var(--amber)'},
+  'trai-phieu':{label:'Trái phiếu / nợ',col:'var(--red)'},
+  'bctc':{label:'BCTC / kiểm toán',col:'var(--green)'},
+  'quan-tri':{label:'ĐHĐCĐ / HĐQT',col:'var(--blue)'},
+  'nhan-su':{label:'Nhân sự',col:'var(--blue)'},
+  'dau-tu':{label:'Dự án / đầu tư',col:'var(--purple)'},
+  'thue':{label:'Thuế / xử phạt',col:'var(--red)'},
+  'khac':{label:'Hành chính / khác',col:'var(--muted)'}
+};
+function catCBTT(t,src){t=(t||'').toLowerCase();src=(src||'').toLowerCase();
+  var has=function(){for(var i=0;i<arguments.length;i++){if(t.indexOf(arguments[i])!==-1)return true;}return false;};
+  if(has('trái phiếu','gegh','geg_bond','khoản vay','tín dụng'))return 'trai-phieu';
+  if(has('xử phạt','xphc','thuế'))return 'thue';
+  if(src.indexOf('báo cáo tài chính')!==-1||has('bctc','báo cáo tài chính','kiểm toán','soát xét'))return 'bctc';
+  if(has('cổ phiếu','cổ phần','cổ tức','vốn điều lệ','quyền biểu quyết','phát hành','mua lại'))return 'von';
+  if(has('bổ nhiệm','miễn nhiệm','kế toán trưởng','tổng giám đốc','nhân sự'))return 'nhan-su';
+  if(has('dự án','đầu tư','đmt','điện gió','thủy điện','công ty con'))return 'dau-tu';
+  if(src.indexOf('đhđcđ')!==-1||has('đhđcđ','đại hội','nghị quyết','nq hđqt','nq số','quyết định'))return 'quan-tri';
+  return 'khac';}
+var cbttAll=[],cbttFilter='all',cbttLoaded=false;
+function pdate(s){var p=(s||'').split('/');return p.length===3?p[2]+p[1]+p[0]:'0';}
+function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function safeLink(u){return /^https:\/\/(web-cdn\.)?geccom\.vn\//.test(u||'')?u:'';}
+function renderCBTT(){
+  var list=document.getElementById('cbtt-list'),fl=document.getElementById('cbtt-filters');
+  var counts={};cbttAll.forEach(function(x){counts[x.cat]=(counts[x.cat]||0)+1});
+  var h='<button class="cbtt-fbtn'+(cbttFilter==='all'?' on':'')+'" onclick="cbttFilter=\'all\';renderCBTT()">Tất cả ('+cbttAll.length+')</button>';
+  Object.keys(cbttCats).forEach(function(k){if(counts[k])h+='<button class="cbtt-fbtn'+(cbttFilter===k?' on':'')+'" onclick="cbttFilter=\''+k+'\';renderCBTT()">'+cbttCats[k].label+' ('+counts[k]+')</button>'});
+  fl.innerHTML=h;
+  var rows=cbttAll.filter(function(x){return cbttFilter==='all'||x.cat===cbttFilter});
+  list.innerHTML=rows.map(function(x){var c=cbttCats[x.cat]||cbttCats.khac,l=safeLink(x.link);
+    return '<div class="cbtt-item" style="border-left:2px solid '+c.col+'"><div class="cbtt-date">'+esc(x.date)+'<br><span style="font-size:9px">'+esc(x.src||'')+'</span></div><div style="flex:1">'+(x.analysis?'<b style="color:var(--teal)">Phân tích · </b>':'')+esc(x.title)+'</div>'+(l?'<a href="'+esc(l)+'" target="_blank" rel="noopener" style="font-size:10px;color:var(--blue);white-space:nowrap">PDF ↗</a>':'')+'</div>'}).join('');
+}
+function loadCBTT(){
+  if(cbttLoaded)return;cbttLoaded=true;
+  var st=document.getElementById('cbtt-status');
+  var ana=CBTT_ANALYSIS.map(function(x){return{date:x.date,title:x.title,link:'',cat:x.cat,src:'Phân tích',analysis:true}});
+  fetch('data/geg-cbtt.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()})
+  .then(function(j){var raw=(j&&j.items)||[];if(!raw.length)throw new Error('File rỗng');
+    cbttAll=ana.concat(raw.map(function(it){return{date:it.date,title:it.title,link:it.link,cat:catCBTT(it.title,it.cat_src),src:it.cat_src||''}}));
+    cbttAll.sort(function(a,b){return pdate(b.date).localeCompare(pdate(a.date))});
+    document.getElementById('cbtt-badge').textContent=raw.length;
+    var chk=j.checked_at?new Date(j.checked_at):null,age=chk?(Date.now()-chk.getTime())/864e5:99;
+    var txt='✅ '+raw.length+' tài liệu từ trang IR geccom.vn + '+ana.length+' mục phân tích'+(chk?' · kiểm tra lần cuối '+chk.toLocaleString('vi-VN'):'')+(j.seeded_manually?' · danh sách ban đầu nhập tay ngày 22/12/2026, chờ bộ lấy tin tự động chạy lần đầu':'');
+    if(age>3){txt='⚠️ Bộ lấy tin tự động chưa chạy '+Math.floor(age)+' ngày — có thể thiếu tin mới. '+txt;st.style.color='var(--amber)'}else st.style.color='var(--green)';
+    st.textContent=txt;renderCBTT();})
+  .catch(function(e){cbttAll=ana;document.getElementById('cbtt-badge').textContent=ana.length;st.style.color='var(--amber)';st.textContent='⚠️ Không đọc được data/geg-cbtt.json ('+e.message+') — chỉ hiển thị mục phân tích.';renderCBTT();});
+}
+fetch('data/geg-cbtt.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){document.getElementById('cbtt-badge').textContent=(j.items||[]).length}).catch(function(){});
+</script>
+</body>
+</html>

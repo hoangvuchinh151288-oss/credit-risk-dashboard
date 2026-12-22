@@ -7,12 +7,12 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#0c0e14;color:#dde1f0;font-family:'Segoe UI',sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center}
-.wrap{max-width:800px;width:100%;padding:40px 20px;text-align:center}
+.wrap{max-width:1100px;width:100%;padding:40px 20px;text-align:center}
 .label{font-size:11px;letter-spacing:2px;color:#6b7280;text-transform:uppercase;margin-bottom:16px}
 h1{font-size:32px;font-weight:700;margin-bottom:8px}
 h1 span{color:#1fc87a}
 .sub{color:#6b7280;font-size:14px;margin-bottom:48px}
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:20px;text-align:left}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;text-align:left}
 @media(max-width:600px){.cards{grid-template-columns:1fr}}
 .card{background:#161b27;border:1px solid #1e2535;border-radius:16px;padding:28px;text-decoration:none;color:inherit;display:block;transition:all .2s}
 .card:hover{border-color:#1fc87a44;transform:translateY(-2px);box-shadow:0 8px 32px rgba(31,200,122,.1)}
@@ -60,8 +60,21 @@ h1 span{color:#1fc87a}
       </div>
       <a href="vjc.html" class="btn">Mo Dashboard VJC &rarr;</a>
     </a>
+    <a href="geg.html" class="card">
+      <div class="card-icon">&#x1F32C;&#xFE0F;</div>
+      <div class="card-ticker">HOSE &middot; GEG</div>
+      <h2>Dien Gia Lai</h2>
+      <p>CTCP Dien Gia Lai &middot; Dien gio, dien mat troi, thuy dien &middot; Ban dien cho EVN &middot; Tong vay 8,597 ty (30/09/2026)</p>
+      <div class="pills">
+        <span class="pill pill-amber">ICR LTM 1.77x</span>
+        <span class="pill pill-amber">No rong/EBITDA 4.07x</span>
+        <span class="pill pill-red">VCB 88% du no</span>
+        <span class="pill pill-green">Phai thu EVN 633 ty</span>
+      </div>
+      <a href="geg.html" class="btn">Mo Dashboard GEG &rarr;</a>
+    </a>
   </div>
-  <div class="footer">Du lieu tu BCTC chinh thuc &middot; SBT: HY1 ND 2025-2026 (31/12/2025) &middot; VJC: Kiem toan 2025 (30/03/2026) &middot; CBTT tu dong cap nhat moi ngay 8:00 sang</div>
+  <div class="footer">Du lieu tu BCTC chinh thuc &middot; SBT: HY1 ND 2025-2026 (31/12/2025) &middot; VJC: Kiem toan 2025 (30/03/2026) &middot; GEG: Q3/2026 (30/09/2026) &middot; CBTT tu dong cap nhat moi ngay 8:00 sang</div>
 </div>
 </body>
 </html>

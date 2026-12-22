@@ -1,0 +1,41 @@
+name: Cập nhật CBTT GEG
+
+on:
+  schedule:
+    - cron: "45 2,11 * * *"   # 09:45 và 18:45 giờ Việt Nam
+  workflow_dispatch: {}        # cho phép bấm chạy tay trong tab Actions
+
+permissions:
+  contents: write
+
+concurrency:
+  group: geg-cbtt
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Cài Playwright
+        run: |
+          pip install playwright==1.47.0
+          python -m playwright install --with-deps chromium
+      - name: Lấy danh sách công bố thông tin
+        run: python scripts/fetch_geg_cbtt.py
+      - name: Commit nếu có thay đổi
+        run: |
+          if git diff --quiet -- data/geg-cbtt.json; then
+            echo "Không có thay đổi."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/geg-cbtt.json
+          git commit -m "CBTT GEG: cập nhật tự động $(TZ=Asia/Ho_Chi_Minh date '+%d/%m/%Y %H:%M')"
+          git pull --rebase
+          git push
