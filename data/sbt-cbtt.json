@@ -6,11 +6,18 @@
   "https://ttcagris.com.vn/quan-he-nha-dau-tu/cong-bo-thong-tin?year=2026&cate=2",
   "https://ttcagris.com.vn/quan-he-nha-dau-tu/cong-bo-thong-tin?year=2026&cate=3"
  ],
- "checked_at": "2027-01-01T01:39+07:00",
- "updated_at": "2027-01-01T01:39+07:00",
- "new_in_last_run": 2,
- "count": 293,
+ "checked_at": "2027-01-01T16:41+07:00",
+ "updated_at": "2027-01-01T16:41+07:00",
+ "new_in_last_run": 1,
+ "count": 294,
  "items": [
+  {
+   "date": "01/01/2027",
+   "time": "11:45 SA",
+   "title": "CBTT về Nghị quyết Hội đồng Quản trị thông qua các giao dịch với người có liên quan trong 6 tháng cuối niên độ 2026-2027.",
+   "link": "https://ttcagris.com.vn/media/20270101-%20SBT-%20Nghi%20quyet%20HDQT%20thong%20qua%20Giao%20dich%20voi%20NCLQ%206T%20cuoi%20FY2627.pdf",
+   "cat_src": "Bất thường"
+  },
   {
    "date": "31/12/2026",
    "time": "04:58 CH",
